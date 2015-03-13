@@ -10,9 +10,9 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
 
 ## Basics for developing with Eoulsan
 
-  - [[Developping Requirements|Requirements]] for Eoulsan developing
+  - [[Developping Requirements|Developping-Requirements]] for Eoulsan developing
   - Using [[Maven]] for creating and compiling an Eoulsan plug-in
-  - [[Contribute Core Eoulsan|Contribute]] to Eoulsan core with Git
+  - [[Contribute Core Eoulsan|Contribute-Core-Eoulsan]] to Eoulsan core with Git
   - Eoulsan core [[Coding Policy|coding policy]]
   - The [Eoulsan javadoc](http://transcriptome.ens.fr/eoulsan/apidocs/index.html) for API reference
   - The [source code](http://transcriptome.ens.fr/eoulsan/xref/index.html) in XRef format
@@ -23,9 +23,9 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
 
 Eoulsan is not only a Workflow engine, it also provide an object model in the `fr.ens.transcriptome.eoulsan.bio` package for handling NGS data. Eoulsan object model can be used in a standalone mode in your project without launching the Eoulsan workflow. You just had to put the **eoulsan.jar** file in your classpath. This [sample](EoulsanOMStandalone) show how to use the Eoulsan Object model without Eoulsan workflow engine.
 
-  - Handling [[Sequence|sequences]] and alphabets
+  - Handling [[sequences|Sequence]] and alphabets
   - [Sequence IO](SequenceIO)
-  - Handling [[Read Sequence|reads]] and FASTQ formats
+  - Handling [[reads|Read-Sequence]] and FASTQ formats
   - [Reads IO](ReadSequenceIO)
   - [[Filtering Reads|Filtering reads]]
   - Handling [GFF3 data](GFFEntry)
@@ -34,11 +34,11 @@ Eoulsan is not only a Workflow engine, it also provide an object model in the `f
 
 ## Support classes
 
-  - Accessing Eoulsan [[Settings Class|Settings]]
-  - The [[Eoulsan Runtime Class|Runtime]] object
-  - The [[Data File Class|DataFile]]
-  - The [[Context Class|Context]] object
-  - The [[Exceptions Class|exceptions]]
+  - Accessing Eoulsan [[Settings|Settings-Class]]
+  - The [[Runtime|Eoulsan-Runtime-Class]] object
+  - The [[DataFile|Data-File-Class|]]
+  - The [[Context|Context Class]] object
+  - The [[exceptions|Exceptions-Class]]
 
 ## Service Provider Interface modules
 
@@ -50,15 +50,15 @@ The Eoulsan code is very modular. There is two level of modularity in Eoulsan:
 
 The core SPI interface are essential to Eoulsan working, it allow to extend Eoulsan capacities for the user needs. To write an Eoulsan plug-in, the only way is to write one or more classes that implements the following interfaces. For a typical plug-in user usually only implements the `Step` and `DataFormat` interface.
 
-  - Writing a [[Writing Step Plugin|step]]. A `Step` is a class that is called to process data. There is a step of each element of the worflow to execute.
-  - Writing a [[Writing Data Format|data format]]. A `DataFormat` class define a data type that allow to the Eoulsan engine to check if all the necessary data is available before the starting of the workflow. It allow also easy access to the data inside a Step.
-  - Writing a [[Writing Protocol|protocol]]. A `Protocol` class allow define data access with custom URL like `genome://mouse` or `s3://mybucket/mydir/foobar`.
-  - Writing a [[Writing Action|a command (Action)]] for Eoulsan command line. The `Action` class allow user to define its own Eoulsan command like the built-in exec, awsexec or createdesign.
+  - Writing a [[step|Writing-Step-Plugin]]. A `Step` is a class that is called to process data. There is a step of each element of the worflow to execute.
+  - Writing a [[data format|Writing-Data-Format]]. A `DataFormat` class define a data type that allow to the Eoulsan engine to check if all the necessary data is available before the starting of the workflow. It allow also easy access to the data inside a Step.
+  - Writing a [[protocol|Writing-Protocol]]. A `Protocol` class allow define data access with custom URL like `genome://mouse` or `s3://mybucket/mydir/foobar`.
+  - Writing a [[a command (Action)|Writing-Action]] for Eoulsan command line. The `Action` class allow user to define its own Eoulsan command like the built-in exec, awsexec or createdesign.
 
 ### Step dedicated SPI interfaces
 
 To avoid code duplication and forbid the creation of too many step, some steps are modular. It allow quick development of steps that fulfil the custom needs of the user.  
 
-  - Writing a [[Filtering Reads|reads filter]] for the [readsfilter step](http://www.transcriptome.ens.fr/eoulsan/step-filterreads.html)
-  - Writing a [[Writing Mapper|mapper wrapper]] for the [mapreads step](http://www.transcriptome.ens.fr/eoulsan/step-mapreads.html)
+  - Writing a [[reads filter|Filtering-Reads]] for the [readsfilter step](http://www.transcriptome.ens.fr/eoulsan/step-filterreads.html)
+  - Writing a [[mapper wrapper|Writing-Mapper|]] for the [mapreads step](http://www.transcriptome.ens.fr/eoulsan/step-mapreads.html)
   - Writing a [SAM filter](WritingSAMFilter) for the [filtersam step](http://www.transcriptome.ens.fr/eoulsan/step-filterandmap.html)
