@@ -1,5 +1,3 @@
-# Requirement for Eoulsan Development
-
 # Eoulsan development requirements
 
 To develop an Eoulsan plugin, you need:
