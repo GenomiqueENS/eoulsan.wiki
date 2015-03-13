@@ -13,7 +13,7 @@ To develop an Eoulsan plugin, you need:
 ## Installation with Ubuntu packages
 
 If you use Ubuntu 11.10 (Oneiric Ocelot), you can install all the requirements with the next command line:
-```
+```shell
 $ sudo apt-get install openjdk-6-jdk maven2 eclipse-jdt
 ```
 
@@ -21,6 +21,6 @@ $ sudo apt-get install openjdk-6-jdk maven2 eclipse-jdt
 
 To compile Eoulsan, the default memory allocated by Maven is not enough. Your must set the environment variable `MAVEN_OPTS` to do this. To change this variable using bash use the built-in command `export` (512MiB or 1GiB is a good amount of memory of Maven):
 
-```
+```shell
 $ export MAVEN_OPTS=-Xmx1024m
 ```
