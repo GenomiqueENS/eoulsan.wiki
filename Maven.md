@@ -1,13 +1,11 @@
-# Creating and compiling an Eoulsan plug-in with Maven.
-
-# Introduction
+# Creating and compiling an Eoulsan plug-in with Maven
 
 Maven simplify the management of project dependencies. It is not mandatory to use Maven for writing Eoulsan plug-in but it is quite harder without.
 
 # Creating a new project
 
   - First we generate the skeleton of our plugin with Maven.
-```
+```bash
 $ mvn archetype:generate \
   -DarchetypeGroupId=org.apache.maven.archetypes \
   -DarchetypeArtifactId=maven-archetype-quickstart \
@@ -36,7 +34,7 @@ eoulsanplugin
 ```
 
   - Next edit the **pom.xml** at the root of the project to add the Eoulsan dependency and the ENS repository where Eoulsan dependency is available. Don't forget to set the version of Eoulsan that you want to use:
-```
+```xml
   <repositories>
     <repository>
       <snapshots>
@@ -66,7 +64,7 @@ eoulsanplugin
 
   - In the **pom.xml** add also a build section to set the compilation mode to java 1.6 and set the path of the java resources. The **src/main/java/files** folder is where the developer put resource files (e.g. binaries, R script...) and the **src/main/java/META-INF** directory is for the metadata of your plug-in.
 
-```
+```xml
   <build>
     <resources>
       <resource>
@@ -93,7 +91,7 @@ eoulsanplugin
 # Create Eclipse project file from Maven
 
   - Now you can generate an eclipse project with :
-```
+```bash
 $ mvn eclipse:eclipse  -DdownloadSources=true -DdownloadJavadocs=true
 ```
 
@@ -103,7 +101,7 @@ $ mvn eclipse:eclipse  -DdownloadSources=true -DdownloadJavadocs=true
 # Compile your project with Maven
 
 The compilation is quite simple, at the root of your project launch:
-```
+```bash
 $ mvn clean install
 ```
 This command line will clean the **target** directory before lauching the compilation. You will obtain a **myeoulsanplugin-0.1-alpha-1.jar** jar archive that contains your plug-in in the **target** directory
@@ -111,7 +109,7 @@ This command line will clean the **target** directory before lauching the compil
 # Creating documentation for your plug-in
 
 With Maven it is quite easy create a website for your plugin. Go to the [Maven site documentation](http://maven.apache.org/plugins/maven-site-plugin-2.3/index.html) to see how to write it. Once your documentation files are ready, you can generate it with the next command line:
-```
+```bash
 $ mvn site
 ```
 
