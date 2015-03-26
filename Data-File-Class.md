@@ -1,6 +1,6 @@
 # The DataFile class
 
-# The `DataFile` class
+**WARNING: This documentation is outdated and will soon be updated.**
 
 The `DataFile` class is one of the major class to use to develop with Eoulsan. As the Hadoop `Path` cannot be used in local mode, the `DataFile` class define an abstraction layer upon the `File` class (in local mode) and `Path` class (in Hadoop mode) that can be used in any mode.
 
