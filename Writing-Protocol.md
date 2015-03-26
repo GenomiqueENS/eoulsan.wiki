@@ -1,5 +1,7 @@
 # Writing DataProtocol
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 `DataProtocol`s allow `DataFile`s object to read and write data. It is a very lower layer of Eoulsan. 
