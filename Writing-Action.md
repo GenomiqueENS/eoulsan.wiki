@@ -1,5 +1,7 @@
 # Writing Action class
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 An `Action` is a command launched by the Eoulsan user on command line. For example in the next Eoulsan command:
