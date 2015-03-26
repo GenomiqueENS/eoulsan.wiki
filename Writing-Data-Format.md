@@ -1,5 +1,7 @@
 # How writing a DataFormat
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 `DataFormat` is an interface that allow define data to process. A `DataFormat` is always related to a `DataType`. As an example, a reads mapper can generate as output a SAM or BAM file. The content of the file is exactly the same but the format is different. In Eoulsan "language", the two output have the same `DataType` but not have the same `DataFormat`.
