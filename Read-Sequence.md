@@ -1,5 +1,7 @@
 # Handling reads
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 A `ReadSequence` is in Eoulsan an object that contains information about a read. It extend the `Sequence` class and add the following information :
