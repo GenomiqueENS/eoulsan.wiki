@@ -1,5 +1,7 @@
 # Eoulsan Developer Wiki
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 Eoulsan is a command line workflow engine for Next Generation Sequencing data analysis. It could be run either in standalone mode or in distributed mode using the Hadoop framework.
 
 This wiki contains all necessary information for developing plug-ins for Eoulsan.
@@ -7,8 +9,6 @@ This wiki contains all necessary information for developing plug-ins for Eoulsan
 User documentation is available on [Eoulsan website](http://transcriptome.ens.fr/eoulsan).
 
 *As of Feb 5, 2012, this wiki is in beta.*
-
-**WARNING: This documentation is outdated and will soon be updated**
 
 ## Basics for developing with Eoulsan
 
