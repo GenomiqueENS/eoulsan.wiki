@@ -1,6 +1,6 @@
 # Filtering reads.
 
-
+**WARNING: This documentation is outdated and will soon be updated.**
 
 Eoulsan defines a `ReadFilter` interface that allows to filter reads.
 
