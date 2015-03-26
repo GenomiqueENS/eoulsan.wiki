@@ -1,5 +1,7 @@
 # Contribute to Eoulsan core
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 Eoulsan use the Git as distributed revision control system for its code source. The main repository is on [Google code](http://code.google.com/p/eoulsan/source/checkout).  
 
 # Get a copy of the Eoulsan repository
