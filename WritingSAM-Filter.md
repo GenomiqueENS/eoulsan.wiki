@@ -1,5 +1,6 @@
 # Writing a SAM filter
 
+**WARNING: This documentation is outdated and will soon be updated.**
 
 Eoulsan defines a `ReadAlignmentsFilter` interface that allows to filter SAM alignments. 
 
