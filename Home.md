@@ -8,6 +8,8 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
 
 *As of Feb 5, 2012, this wiki is in beta.*
 
+**WARNING: This documentation is outdated and will soon be updated**
+
 ## Basics for developing with Eoulsan
 
   - [[Developping Requirements|Developping-Requirements]] for Eoulsan developing
