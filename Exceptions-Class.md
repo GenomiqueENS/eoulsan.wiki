@@ -1,5 +1,7 @@
 # Eoulsan exception
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Eoulsan Exceptions and error
 
 Eoulsan define 3 exceptions and errors:
