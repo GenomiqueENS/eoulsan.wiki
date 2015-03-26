@@ -1,5 +1,7 @@
 # Handling GFF3 entries
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 The `GFFEntry` is build to handle data from GFF3 files. The parsing and the writing of the GFF3 entries strictly follow the [GFF3 specification](http://www.sequenceontology.org/gff3.shtml). **Warning:** If the a GFF3 entry not follow the GFF3 specification an error will be thrown while parsing.
