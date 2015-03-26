@@ -1,5 +1,7 @@
 # Reading and writing files with GFF3 data
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 GFF3 files are read with the `GFFReader` class and written with the `GFFWriter` class. 
