@@ -1,4 +1,6 @@
-# Using Eoulsan object model without the Eoulsan worfklow engine
+# Using Eoulsan object model without the Eoulsan workflow engine
+
+**WARNING: This documentation is outdated and will soon be updated.**
 
 # Introduction
 
