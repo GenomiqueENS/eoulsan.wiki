@@ -1,6 +1,6 @@
 # The Context class
 
-# The `Context` class
+**WARNING: This documentation is outdated and will soon be updated.**
 
 The `Context` class is a very useful class. It is throw this class that `Step` developer interact with the Eoulsan framework.
 
