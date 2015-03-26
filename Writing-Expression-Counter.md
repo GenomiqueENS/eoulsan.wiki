@@ -1,5 +1,6 @@
 # Writing a wrapper on an expression counter.
 
+**WARNING: This documentation is outdated and will soon be updated.**
 
 Eoulsan defines an `ExpressionCounter` interface that allows to integrate an expression counter in the **expression** step. 
 
