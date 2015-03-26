@@ -1,5 +1,7 @@
 # The Eoulsan Settings class
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 The `Settings` object contains the global configuration of Eoulsan. Values of the `Settings` object can be set with:
