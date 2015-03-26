@@ -1,5 +1,6 @@
 # Writing a wrapper on a mapper.
 
+**WARNING: This documentation is outdated and will soon be updated.**
 
 Eoulsan defines a `SequenceReadsMapper` interface that allows to integrate a mapper in the **mapreads** step. 
 
