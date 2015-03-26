@@ -1,5 +1,7 @@
 # Creating and compiling an Eoulsan plug-in with Maven
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 Maven simplify the management of project dependencies. It is not mandatory to use Maven for writing Eoulsan plug-in but it is quite harder without.
 
 # Creating a new project
