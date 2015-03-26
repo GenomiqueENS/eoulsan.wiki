@@ -1,5 +1,7 @@
 # Eoulsan development requirements
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 To develop an Eoulsan plugin, you need:
 
   - A Linux 64 bit (x86-64) distribution (e.g. [Ubuntu](http://www.ubuntu.com/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/)...). You can develop on other system but your plug-in will not run with Eoulsan.
