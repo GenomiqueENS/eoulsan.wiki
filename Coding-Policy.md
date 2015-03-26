@@ -1,6 +1,6 @@
 # Eoulsan coding policy.
 
-# Coding policy
+**WARNING: This documentation is outdated and will soon be updated.**
 
 the following policy only applies to contributions to the Eoulsan itself (not for user plug-ins):
   - All source code files must be encoded in UTF-8
