@@ -1,5 +1,7 @@
 # Reading and writing files with Sequence data
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 Files with `Sequence` data can be read with a class implementing the `SequenceReader` interface and written with a class implementing the `SequenceWriter` interface. Currently only the [Fasta](http://en.wikipedia.org/wiki/FASTA_format) format is handled in Eoulsan.
