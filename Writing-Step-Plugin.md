@@ -1,5 +1,7 @@
 # Writing a step plug-in
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 This page show how writing a step plug-in for Eoulsan. The sample code here is a step for mapping reads with the Gsnap mapper in local mode. The executable of Gsnap is already bundled in Eoulsan (in **src/main/java/files/linux/amd64** source folder), so we don't talk here about gsnap compilation.
