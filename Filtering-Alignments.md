@@ -1,5 +1,7 @@
 # Filtering reads alignments
 
+**WARNING: This documentation is outdated and will soon be updated.**
+
 # Introduction
 
 Eoulsan define a `ReadAlignmentsFilter` interface that allow to filter reads alignments. To handle read alignments use the [picard](http://picard.sourceforge.net/) library.   
