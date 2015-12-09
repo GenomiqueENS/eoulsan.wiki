@@ -32,7 +32,8 @@ Here is a list of the supported galaxy tols tags by eoulsan:
 - for each`<param>` tag in `inputs` tag, you can define an input file 
 - `<outputs>` tag contains `data` tags, defining the output files of the galaxy step.
 - for each `<data>` tag in `outputs` tag, you can define an output file 
-- `<conditional>` tag is a container for conditional parameters in the tool ( must contain <when> tag sets ) - the command line is wrapped in an if-else statement. 
+- `<conditional>` tag is a container for conditional parameters in the tool (must contain `<when>` tag sets ).
+The command line is wrapped in an if-else statement. 
 
 *Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
 
