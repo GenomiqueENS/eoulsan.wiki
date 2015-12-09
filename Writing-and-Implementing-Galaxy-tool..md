@@ -27,12 +27,24 @@ The following code define a `xml` for galaxy.
 </tool>
 ```
 Here is a list of the supported galaxy .xml tags by eoulsan:
-```<tool>```
-```<command>```
-```<inputs>```
-```<param>```
-```<outputs>```
-```<data>```
+```
+<tool>
+```
+```
+<command>
+```
+```
+<inputs>
+```
+```
+<param>
+```
+```
+<outputs>
+```
+```
+<data>
+```
 
 # Galaxy tools limitations
 
