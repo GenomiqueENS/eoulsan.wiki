@@ -42,7 +42,8 @@ Eoulsan currently only supports the previously defined tags from galaxy tools xm
 `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more informations.
 
 # Galaxy tools using a Docker image
-Eoulsan also implements a docker file recognizer. You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
+Eoulsan also implements additional function to manage docker files.
+You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
 
 Here is an example:
 ```
