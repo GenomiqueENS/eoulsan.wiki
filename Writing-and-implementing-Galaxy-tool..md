@@ -24,7 +24,7 @@ The following code define a xml example for galaxy in eoulsan:
 </tool>
 ```
 
-Here is a list of the supported galaxy .xml tags by eoulsan:
+Here is a list of the supported galaxy tols tags by eoulsan:
 - `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
 - `<description>` tag obviously contains the tool's description.
 - `<command>` tag contains the command line of the tool you want to use. 
@@ -34,20 +34,13 @@ Here is a list of the supported galaxy .xml tags by eoulsan:
 - for each `<data>` tag in `outputs` tag, you can define an output file 
 - `<conditional>` tag is a container for conditional parameters in the tool ( must contain <when> tag sets ) - the command line is wrapped in an if-else statement. 
 
-  /** The Constant VERSION_TAG. */
-  private static final String VERSION_TAG = "version";
-
-  /** The Constant CONDITIONAL. */
-  private static final String CONDITIONAL = "conditional";
-
 *Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
 
 
 # Limitations
-Eoulsan only supports the previously defined tags from galaxy tools xml files at the moment.
+Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
 # Galaxy tools using a Docker image
-
-You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
+Eoulsan also implements a docker file recognizer. You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
 
 Here is an example:
 ```
