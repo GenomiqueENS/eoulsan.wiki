@@ -38,6 +38,7 @@ The command line is wrapped in an if-else statement.
 
 # Limitations
 Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
+
 `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more informations.
 
 # Galaxy tools using a Docker image
