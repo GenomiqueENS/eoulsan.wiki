@@ -7,10 +7,11 @@ Galaxy is an open, web-based platform for data intensive biomedical research. Wh
 
 For more information about galaxy tools: http://link/
 
-Eoulsan can interpret galaxytools to create a step in a pipeline.
+Eoulsan can interpret a galaxytools xml file to create step in a pipeline.
 
 # Galaxy tools tags
 
+Here is a list of the supported galaxy .xml tags by eoulsan
 # Galaxy tools limitations
 
 # Galaxy tools using a Docker image
