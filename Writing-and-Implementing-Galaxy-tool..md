@@ -4,7 +4,7 @@
 
 Galaxy is an open, web-based platform for data intensive biomedical research. Whether on the free public server or your own instance, you can perform, reproduce, and share complete analyses. 
 
-For more information about galaxy tools: http://link/
+For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
 
 Eoulsan can interpret a galaxytools xml file to create step in a pipeline.
 
@@ -27,10 +27,10 @@ The following code define a example `xml` for galaxy in eoulsan:
 ```
 Here is a list of the supported galaxy .xml tags by eoulsan:
 - `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
-- `<command>` tag, which contains the command line of the tool you want to use. 
-- `<inputs>` tag, contains `param` tags, defining the input files for the galaxy step.
+- `<command>` tag contains the command line of the tool you want to use. 
+- `<inputs>` tag contains `param` tags, defining the input files for the galaxy step.
 - for each`<param>` tag in `inputs` tag, you can define an input file 
-- `<outputs>` tag, contains `data` tags, defining the output files of the galaxy step.
+- `<outputs>` tag contains `data` tags, defining the output files of the galaxy step.
 - for each `<data>` tag in `outputs` tag, you can define an output file 
 
 *Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
