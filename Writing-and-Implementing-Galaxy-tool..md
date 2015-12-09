@@ -11,7 +11,7 @@ Eoulsan can interpret a galaxytools xml file to create step in a pipeline.
 
 # Galaxy tools tags
 
-The following code define a `xml` for galaxy.
+The following code define a example `xml` for galaxy in eoulsan:
 ```
 <tool id="bam2bedgraph" name="bam2bedgraph">
   <description>Convert bam files to bigwig file</description>
@@ -26,25 +26,15 @@ The following code define a `xml` for galaxy.
 
 </tool>
 ```
+
+Where
 Here is a list of the supported galaxy .xml tags by eoulsan:
-```
-<tool>
-```
-```
-<command>
-```
-```
-<inputs>
-```
-```
-<param>
-```
-```
-<outputs>
-```
-```
-<data>
-```
+- `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
+- `<command>` tag
+- `<inputs>` tag, contains `param` tags, defining the input files for the galaxy step.
+- `<param>` tag
+- `<outputs>` tag, contains `data` tags, defining the output files of the galaxy step.
+- `<data>` tag
 
 # Galaxy tools limitations
 
