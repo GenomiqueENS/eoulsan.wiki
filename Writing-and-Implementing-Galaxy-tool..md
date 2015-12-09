@@ -11,7 +11,29 @@ Eoulsan can interpret a galaxytools xml file to create step in a pipeline.
 
 # Galaxy tools tags
 
-Here is a list of the supported galaxy .xml tags by eoulsan
+The following code define a `xml` for galaxy.
+```
+<tool id="bam2bedgraph" name="bam2bedgraph">
+  <description>Convert bam files to bigwig file</description>
+  <command interpreter="docker" dockerimage="genomicpariscentre/deeptools:1.5.12">bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
+  <inputs>
+    <param format="bam" name="input_bam" type="data" label="Source file"/>
+    <param format="bai" name="input_bai" type="data" label="Source file"/>
+  </inputs>
+  <outputs>
+    <data format="bedgraph" name="output_bedgraph" />
+  </outputs>
+
+</tool>
+```
+Here is a list of the supported galaxy .xml tags by eoulsan:
+```<tool>```
+```<command>```
+```<inputs>```
+```<param>```
+```<outputs>```
+```<data>```
+
 # Galaxy tools limitations
 
 # Galaxy tools using a Docker image
@@ -27,11 +49,7 @@ A `DataType` object contains the following information:
   - A flag to indicate if the `DataType` can be provided by the design file
   - The name of the column in the design file that provide the `DataType`
 
-The following code define a `DataType` for reads.
-```
-/** Reads datatype. **/
-  public static final DataType READS = new AbstractDataType() {
-```
+
 
 ## Registering a !DataType
 
