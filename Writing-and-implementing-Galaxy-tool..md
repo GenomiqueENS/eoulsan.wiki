@@ -38,7 +38,7 @@ Here is a list of the supported galaxy .xml tags by eoulsan:
 
 
 # Limitations
-Eoulsan only supports the previously definied tags from galaxy tools xml files
+Eoulsan only supports the previously defined tags from galaxy tools xml files at the moment.
 # Galaxy tools using a Docker image
 
 You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
@@ -73,7 +73,8 @@ An alternative, in the `workflow.xml` file
 ```
 
 *Note: Those parameter can even be a link to a repository.*
-Example:
+
+Here is an example:
 
 ```
 main.format.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats
