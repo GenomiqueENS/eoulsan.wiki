@@ -26,13 +26,19 @@ The following code define a xml example for galaxy in eoulsan:
 
 Here is a list of the supported galaxy .xml tags by eoulsan:
 - `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
+- `<description>` tag obviously contains the tool's description.
 - `<command>` tag contains the command line of the tool you want to use. 
 - `<inputs>` tag contains `param` tags, defining the input files for the galaxy step.
 - for each`<param>` tag in `inputs` tag, you can define an input file 
 - `<outputs>` tag contains `data` tags, defining the output files of the galaxy step.
 - for each `<data>` tag in `outputs` tag, you can define an output file 
+- `<conditional>` tag is a container for conditional parameters in the tool ( must contain <when> tag sets ) - the command line is wrapped in an if-else statement. 
 
+  /** The Constant VERSION_TAG. */
+  private static final String VERSION_TAG = "version";
 
+  /** The Constant CONDITIONAL. */
+  private static final String CONDITIONAL = "conditional";
 
 *Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
 
