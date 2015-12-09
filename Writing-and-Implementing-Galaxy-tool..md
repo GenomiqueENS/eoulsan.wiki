@@ -1,4 +1,3 @@
-<DEV>
 # How to write and Implement a Galaxytool
 
 # Introduction
@@ -15,7 +14,7 @@ The following code define a example `xml` for galaxy in eoulsan:
 ```
 <tool id="bam2bedgraph" name="bam2bedgraph">
   <description>Convert bam files to bigwig file</description>
-  <command interpreter="docker" dockerimage="genomicpariscentre/deeptools:1.5.12">bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
+  <command>bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
   <inputs>
     <param format="bam" name="input_bam" type="data" label="Source file"/>
     <param format="bai" name="input_bai" type="data" label="Source file"/>
@@ -26,21 +25,25 @@ The following code define a example `xml` for galaxy in eoulsan:
 
 </tool>
 ```
-
-Where
-Here is a list of the supported galaxy .xml tags by eoulsan:
+Were is a list of the supported galaxy .xml tags by eoulsan:
 - `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
-- `<command>` tag
+- `<command>` tag, which contains the command line of the tool you want to use. 
 - `<inputs>` tag, contains `param` tags, defining the input files for the galaxy step.
-- `<param>` tag
+- for each`<param>` tag in `inputs` tag, you can define an input file 
 - `<outputs>` tag, contains `data` tags, defining the output files of the galaxy step.
 - `<data>` tag
+
+*Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
 
 # Galaxy tools limitations
 
 # Galaxy tools using a Docker image
 
-
+You can execute a command through a docker image, using `interpreter="docker"` and `dockerimage` elements in `command``tag.
+Here is an example:
+```
+<command interpreter="docker" dockerimage="genomicpariscentre/deeptools:1.5.12">bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
+```
 *Note: Actually `DataType` and `DataFormat` are implemented using hand written java classes but in a future version of Eoulsan, this objects will be defined using XML files.*
 
 A `DataType` object contains the following information:
