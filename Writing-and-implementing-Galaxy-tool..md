@@ -4,13 +4,11 @@
 
 Galaxy is an open, web-based platform for data intensive biomedical research. Whether on the free public server or your own instance, you can perform, reproduce, and share complete analyses. 
 
-For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
-
-Eoulsan can interpret a galaxytools xml file to create step in a pipeline.
+Eoulsan can interpret a galaxytools xml file to create step in a pipeline. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
 
 # Galaxy tools tags
 
-The following code define a example `xml` for galaxy in eoulsan:
+The following code define a xml example for galaxy in eoulsan:
 ```
 <tool id="bam2bedgraph" name="bam2bedgraph">
   <description>Convert bam files to bigwig file</description>
@@ -39,11 +37,11 @@ Here is a list of the supported galaxy .xml tags by eoulsan:
 *Note: variable in `command` need to refer to `inputs` and `outputs` and undefined `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more information*
 
 
-# Galaxy tools limitations
-
+# Limitations
+Eoulsan only supports the previously definied tags from galaxy tools xml files
 # Galaxy tools using a Docker image
 
-You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command``tag.
+You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
 
 Here is an example:
 ```
@@ -52,7 +50,7 @@ Here is an example:
 </command>
 ```
 # Localisation of Galaxy tools and formats.
-To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|dataformat section]] `xml`files need to be specified to Eoulsan.
+To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|dataformat section]] xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
@@ -74,7 +72,8 @@ An alternative, in the `workflow.xml` file
         </parameter>
 ```
 
-*Note: Those parameter can even be a link to a repository. Example:*
+*Note: Those parameter can even be a link to a repository.*
+Example:
 
 ```
 main.format.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats
@@ -82,10 +81,4 @@ main.galaxy.tool.path=https://raw.githubusercontent.com/GenomicParisCentre/eouls
 ```
 
 ## Registering a !DataType
-
-As the use of the `DataFormatService` service class is mandatory with `DataFormat`, all the `DataFormat` classes must be registered by adding the full name of the class in the **`fr.ens.transcriptome.eoulsan.data.DataFormat`* text file in the **META-INF/services** directory. See the [[Writing Step Plugin|Writing a step plugin section]] for more information:
-```
-fr.ens.transcriptome.eoulsan.data.ReadsFastqDataFormat
-```
-
-As a example for a **reads_fastq** `DataFormat` and the sample number 3 of the design file, Eoulsan will look for : **reads_3.fq** or its compressed versions (**reads_3.fq.gz**, **reads_3.fq.bz2**).
+ the **META-INF/services** directory. 
