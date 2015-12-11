@@ -38,7 +38,7 @@ Here is a list of the supported galaxy tools tags by eoulsan:
 # Limitations
 Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
 
-`dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|https://github.com/GenomicParisCentre/eoulsan/wiki/Writing-and-implementing-a-Galaxy-format]] for more informations.
+`dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] for more informations.
 
 # Galaxy tools using a Docker image
 Eoulsan also implements additional function to manage docker images.
@@ -51,7 +51,7 @@ Here is an example:
 </command>
 ```
 # Files locations
-To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Writing-and-implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
+To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
