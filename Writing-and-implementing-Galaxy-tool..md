@@ -32,8 +32,7 @@ Here is a list of the supported galaxy tools tags by eoulsan:
 - for each`<param>` tag in `inputs` tag, you can define an input file 
 - `<outputs>` tag contains `data` tags, defining the output files of the galaxy step.
 - for each `<data>` tag in `outputs` tag, you can define an output file 
-- `<conditional>` tag is a container for conditional parameters in the tool (must contain `<when>` tag sets ).
-The command line is wrapped in an if-else statement. 
+- `<conditional>` tag is a container for conditional parameters (must contain `<when>` tag and command line is then wrapped in an if-else statement).
 
 
 # Limitations
@@ -51,7 +50,7 @@ Here is an example:
    bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph
 </command>
 ```
-# Localisation of Galaxy tools and formats.
+# Files locations
 To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|dataformat section]] xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
