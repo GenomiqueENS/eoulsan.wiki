@@ -9,7 +9,7 @@ Eoulsan can interpret a galaxytools xml file to [[create step in a pipeline|http
 
 Furthermore, unknown`dataformat` need to be defined to Eoulsan.
 
-# Galaxy format file
+# Galaxy format file tags
 
 The following code define a xml example for galaxy dataformat file in eoulsan:
 ```
