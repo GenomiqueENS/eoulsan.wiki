@@ -81,6 +81,3 @@ Here is an example:
 main.format.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats
 main.galaxy.tool.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/galaxytools
 ```
-
-## Registering a !DataType
- the **META-INF/services** directory. 
