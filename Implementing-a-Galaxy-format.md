@@ -5,7 +5,7 @@
 Galaxy is an open, web-based platform for data intensive biomedical research. Whether on the free public server or your own instance, you can perform, reproduce, and share complete analyses.
 
 
-Eoulsan can interpret a galaxytools xml file to [[create step in a pipeline|https://github.com/GenomicParisCentre/eoulsan/wiki/Writing-and-implementing-Galaxy-tool.]]. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
+Eoulsan can interpret a galaxytools xml file to [[create step in a pipeline|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-Galaxy-tool.]]. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
 
 Furthermore, unknown`dataformat` need to be defined to Eoulsan.
 
@@ -42,7 +42,7 @@ Eoulsan currently only supports the previously defined tags from galaxy format x
 
 
 # Files locations
-To allow Eoulsan to recognize and use the galaxy tool. The location of [[galaxy tools|https://github.com/GenomicParisCentre/eoulsan/wiki/Writing-and-implementing-Galaxy-tool.]] and formats xml files need to be specified to Eoulsan.
+To allow Eoulsan to recognize and use the galaxy tool. The location of [[galaxy tools|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-Galaxy-tool.]] and formats xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
