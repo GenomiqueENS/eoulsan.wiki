@@ -1,4 +1,4 @@
-# Writing and implementing a Galaxy format
+# Implementing a Galaxy format
 
 # Introduction
 
