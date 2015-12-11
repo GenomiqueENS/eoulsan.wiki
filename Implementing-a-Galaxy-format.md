@@ -33,8 +33,7 @@ Here is a list of the supported galaxy format tags by eoulsan:
 - `<description>` tag obviously contains the format's description.
 - `<name>` tag.
 - `<extensions>` tag contains the extension for the file to be recognized as the dataformat
-- `<toolshedgalaxy>`
-- `<extension>` 
+- `<toolshedgalaxy>` links the `dataformat` and the galaxy tool where the format is used, to eoulsan. should contain an `<extension>` to name the format. 
 
 
 # Limitations
@@ -42,7 +41,7 @@ Eoulsan currently only supports the previously defined tags from galaxy format x
 
 
 # Files locations
-To allow Eoulsan to recognize and use the galaxy tool. The location of [[galaxy tools|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-Galaxy-tool.]] and formats xml files need to be specified to Eoulsan.
+The location of [[galaxy tools|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-Galaxy-tool.]] and formats xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
