@@ -13,48 +13,36 @@ Furthermore, unknown`dataformat` need to be defined to Eoulsan.
 
 The following code define a xml example for galaxy dataformat file in eoulsan:
 ```
-<tool id="bam2bedgraph" name="bam2bedgraph">
-  <description>Convert bam files to bigwig file</description>
-  <command>bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
-  <inputs>
-    <param format="bam" name="input_bam" type="data" label="Source file"/>
-    <param format="bai" name="input_bai" type="data" label="Source file"/>
-  </inputs>
-  <outputs>
-    <data format="bedgraph" name="output_bedgraph" />
-  </outputs>
+<dataformat>
+  <name>bigwig_bw</name>
+  <description>bigwig format</description>
+  <alias>bigwig</alias>
+  <prefix>bigwig</prefix>
+  <extensions>
+  	<extension default="true">.bw</extension>
+  </extensions>
 
-</tool>
+  <toolshedgalaxy>
+  	<extension>bigwig</extension> 	
+  </toolshedgalaxy>
+</dataformat>
 ```
 
-Here is a list of the supported galaxy tools tags by eoulsan:
-- `<tool>` tag, has two mandatory elements `id` and `name`, which are necessary for eoulsan. 
-- `<description>` tag obviously contains the tool's description.
-- `<command>` tag contains the command line of the tool you want to use. 
-- `<inputs>` tag contains `param` tags, defining the input files for the galaxy step.
-- for each`<param>` tag in `inputs` tag, you can define an input file 
-- `<outputs>` tag contains `data` tags, defining the output files of the galaxy step.
-- for each `<data>` tag in `outputs` tag, you can define an output file 
-- `<conditional>` tag is a container for conditional parameters (must contain `<when>` tag and command line is then wrapped in an if-else statement).
+Here is a list of the supported galaxy format tags by eoulsan:
+- `<dataformat>` which is necessary for eoulsan. 
+- `<description>` tag obviously contains the format's description.
+- `<name>` tag.
+- `<extensions>` tag contains the extension for the file to be recognized as the dataformat
+- `<toolshedgalaxy>`
+- `<extension>` 
 
 
 # Limitations
-Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
+Eoulsan currently only supports the previously defined tags from galaxy format xml files.
 
-`dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|dataformat section]] for more informations.
 
-# Galaxy tools using a Docker image
-Eoulsan also implements additional function to manage docker images.
-You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
-
-Here is an example:
-```
-<command interpreter="docker" dockerimage="genomicpariscentre/deeptools:1.5.12">
-   bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph
-</command>
-```
 # Files locations
-To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|dataformat section]] xml files need to be specified to Eoulsan.
+To allow Eoulsan to recognize and use the galaxy tool. The location of [[galaxy tools|https://github.com/GenomicParisCentre/eoulsan/wiki/Writing-and-implementing-Galaxy-tool.]] and formats xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
@@ -84,6 +72,3 @@ Here is an example:
 main.format.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats
 main.galaxy.tool.path=https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/galaxytools
 ```
-
-## Registering a !DataType
- the **META-INF/services** directory. 
