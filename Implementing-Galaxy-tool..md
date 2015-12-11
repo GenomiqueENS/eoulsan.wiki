@@ -1,4 +1,4 @@
-# Writing and implementing a Galaxy tool
+# Implementing a Galaxy tool
 
 # Introduction
 
