@@ -51,7 +51,7 @@ Here is an example:
 </command>
 ```
 # Files locations
-To allow Eoulsan to recognize and use the galaxy tool. The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
+The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
