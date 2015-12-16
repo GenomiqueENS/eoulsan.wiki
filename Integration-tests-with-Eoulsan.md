@@ -82,7 +82,7 @@ env.var.SCRIPTS_TEST_PATH=`pwd -P`/scripts
 
 
 The test folder includes: 
-- a configuration file (`test.conf` - mandatory name), if the file name is different, the test is skipped.
+- a mandatory `test.conf` configuration file, if the file name is different, the test is skipped.
 - all input files needed to run the application, 
 - a directory `expected_<version-number>` with all expected files to compare, they can be generated with a referenced version on the application or the script (if this directory is missing, the execution stops).
 
