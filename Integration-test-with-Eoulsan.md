@@ -4,7 +4,7 @@
 
 Publication of a new version of the application implies that the code must be checked and validated with unitary tests. 
 Integration or functional tests are created to reinforce analysis with one or several data sets, but manual launching is slow and fastidious. 
-We chose to automate this operation. The open source software [[Jenkins|www.jenkins-ci.org]] is installed on an Apache2 server, it can launch tests, compile results and save the history. 
+We chose to automate this operation. The open source software [[Jenkins|http://www.jenkins-ci.org/]] is installed on an Apache2 server, it can launch tests, compile results and save the history. 
 
 The integration test is implemented in the software Eoulsan 2.0 with test-ng library java. 
 The principle is very simple: an application is running and the output files are compared to the expected files.
