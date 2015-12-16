@@ -28,6 +28,7 @@ $EOULSAN_PATH/eoulsan.sh it -testconf /path/to/configuration/file/it/it_global.c
 mvn clean install -Dit.conf.path=/path/to/configuration/file/it/it_global.conf -Dit.application.path=./targetdist/eoulsan-1.3-SNAPSHOT -Dit.test.name=testname
 ```
 
+
 The integration test works with a very simple tree view:
 ```
 	$DIR/it_global.conf
@@ -36,7 +37,7 @@ The integration test works with a very simple tree view:
 The `it_global.conf` is a global configuration file which defines main path directories and common options for tests.
 
 The test folder includes: 
-- a configuration file (test.conf - mandatory name), if the file name is different, the test is skipped.
+- a configuration file (`test.conf` - mandatory name), if the file name is different, the test is skipped.
 - all input files needed to run the application, 
 - a directory `expected_<version-number>` with all expected files to compare, they can be generated with a referenced version on the application or the script. If this directory is missing, the execution stops.
 	`$DIR/output/<application_version_timestamp>`: for each execution:
@@ -45,4 +46,4 @@ The test folder includes:
 
 It is possible to run additional shell scripts before and/or after the application. If they are set in the global configuration file, the scripts will relate to all executed tests.
 
-For more details, you can see the example available here. The script run.sh executes several commands: in the first step expected data are generated for all tests, in the second step the integration tests are run several times.
+For more details, you can see the example available here. The script `run.sh` executes several commands: in the first step expected data are generated for all tests, in the second step the integration tests are run several times.
