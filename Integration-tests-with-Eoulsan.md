@@ -14,7 +14,7 @@ Several comparisons are available:
 - check presence or absence of certain files;
 - possibility to exclude some comparison files.
 
-# Create an integration test
+# Creating an integration test
 
 To create an integration test, we should create a global configuration file and a directory per test.
 Eoulsan launches a set of integration tests and indicates an application (the last committed version for example) as following :
