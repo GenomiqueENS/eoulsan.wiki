@@ -9,9 +9,9 @@ We chose to automate this operation. The open source software [[Jenkins|http://w
 The integration test is implemented in the software Eoulsan 2.0 with test-ng library java. 
 The principle is very simple: an application is running and the output files are compared to the expected files.
 Several comparisons are available:
-- comparison of the contents, with a specific file comparator for fastq, sam, bam, or text and binary;
-- comparison of the size files (): xls, pdf, html files;
-- check presence or absence of certain files;
+- comparison of the contents, with a specific file comparator for fastq, sam, bam, or text and binary
+- comparison of the size files: xls, pdf, html, ...
+- check presence or absence of certain files
 - possibility to exclude some comparison files.
 
 # Creating an integration test
@@ -37,6 +37,49 @@ $DIR/output/<application_version_timestamp>
 $DIR/log/
 ```
 The `it_global.conf` is a global configuration file which defines main path directories and common options for tests.
+Example of it_global.conf:
+```
+##########################
+## Integration tests configuration for eoulsan analysis.
+
+## General parameters
+# input.directory=${DIR_IT_PATH}input
+
+log.directory=${DIR_IT_PATH}/log
+
+tests.directory=${DIR_IT_PATH}/tests
+
+output.analysis.directory=${DIR_IT_PATH}/output
+
+# Parameters can be override by test.conf
+command.to.launch.application=${application.path}/eoulsan.sh -conf eoulsan.conf -log eoulsan.log -loglevel all exec param.xml design.txt
+command.to.get.application.version=${application.path}/eoulsan.sh -version | cut -d ' ' -f 1,3 | tr ' ' '_'
+
+# Parameters completed by test.conf
+files.to.compare=**/*global.txt
+excluded.files.to.compare=
+
+# if IT succeeded, delete file matching on pattern(s)
+success.it.delete.file=false
+files.to.remove=**/*.sam **/*.fq **/expression*.txt
+
+difference.length.percent.in.comparaison.accepted=0.02
+
+# pre / post script execute for each test
+# pretreatment script : before script from test.conf
+pre.global.script=${SCRIPTS_TEST_PATH}/pre_global_script_example.sh
+
+# posttreatment script : after script from test.conf
+post.global.script=${SCRIPTS_TEST_PATH}/post_global_script_example.py
+
+# Set environment variables
+# syntax setenv.VARIABLE_NAME=VALUE
+env.var.EOULSAN_VERSION=`${application.path}/eoulsan.sh -version | cut -d ' ' -f 1,3 | tr ' ' '_'`
+env.var.DIR_IT_PATH=`pwd -P`
+env.var.PROGRAMMES_PATH=`pwd -P`/bin/
+env.var.SCRIPTS_TEST_PATH=`pwd -P`/scripts
+```
+
 
 The test folder includes: 
 - a configuration file (`test.conf` - mandatory name), if the file name is different, the test is skipped.
@@ -45,6 +88,4 @@ The test folder includes:
 
 For each execution of the test produce `$DIR/output/<application_version_timestamp>`and one `log` file per execution.
 
-It is possible to run additional shell scripts before and/or after the application. If they are set in the global configuration file, the scripts will relate to all executed tests.
-
-For more details, you can see the example available here. The script `run.sh` executes several commands: in the first step expected data are generated for all tests, in the second step the integration tests are run several times.
+*Note: It is possible to run additional shell scripts before and/or after the application. If they are set in the global configuration file, the scripts will relate to all executed tests.*
