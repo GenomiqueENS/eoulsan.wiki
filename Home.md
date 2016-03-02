@@ -28,6 +28,11 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
   - [Downloading sources](http://transcriptome.ens.fr/eoulsan/download-src.html)
   - The [Eoulsan website](http://transcriptome.ens.fr/eoulsan)
 
+## Eoulsan code organization
+
+- [[Code organization|Code-organization]]
+
+
 ## Eoulsan Object model for handling NGS data
 
 Eoulsan is not only a Workflow engine, it also provide an object model in the `fr.ens.transcriptome.eoulsan.bio` package for handling NGS data. Eoulsan object model can be used in a standalone mode in your project without launching the Eoulsan workflow. You just had to put the **eoulsan.jar** file in your classpath. This [sample](EoulsanOMStandalone) show how to use the Eoulsan Object model without Eoulsan workflow engine.
