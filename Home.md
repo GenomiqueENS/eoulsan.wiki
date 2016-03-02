@@ -13,7 +13,7 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
 ## Basics for developing with Eoulsan
 
   - [[Developping Requirements|Developping-Requirements]] for Eoulsan developing **[Updated for 2.0-beta1]**
-  - Using [[Maven]] for creating and compiling an Eoulsan plug-in
+  - Using [[Maven]] for creating and compiling an Eoulsan plug-in **[Updated for 2.0-beta1]**
   - [[Contribute Core Eoulsan|Contribute-Core-Eoulsan]] to Eoulsan core with Git **[Updated for 2.0-beta1]**
   - Eoulsan core [[Coding Policy|coding policy]] **[Updated for 2.0-beta1]**
   - The [Eoulsan javadoc](http://transcriptome.ens.fr/eoulsan2/apidocs/index.html) for API reference
