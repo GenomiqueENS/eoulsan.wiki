@@ -51,3 +51,42 @@ Like any Java project, the Eoulsan code is divided in packages. The Eoulsan pack
 - <tt>fr.ens.biologie.genomique.eoulsan.bio.readsfilters</tt>: Classes to filter FASTQ entries
 
 ### Module packages
+
+Modules bundled in Eouslsan are gathered in the <tt>fr.ens.biologie.genomique.eoulsan.module.*</tt> packages:
+
+- <tt>fr.ens.biologie.genomique.eoulsan.module</tt>: This package contains core module that are not related to a bioinformatic task (e.g. import, design, merger, splitter...)
+- <tt>fr.ens.biologie.genomique.eoulsan.module.diffana</tt>: Normalization and differential analysis module package
+- <tt>fr.ens.biologie.genomique.eoulsan.module.expression</tt>: Expression computation module package (e.g. HTSeq-count)
+- <tt>fr.ens.biologie.genomique.eoulsan.module.expression.local</tt>: Expression computation module package, local mode implementation
+- <tt>fr.ens.biologie.genomique.eoulsan.module.expression.hadoop</tt>: Expression computation module package, Hadoop mode implementation
+- <tt>fr.ens.biologie.genomique.eoulsan.module.fastqc</tt>: FastQC module package
+- <tt>fr.ens.biologie.genomique.eoulsan.module.generators</tt>: Generator packages
+- <tt>fr.ens.biologie.genomique.eoulsan.module.mapping</tt>: FASTQ mapping package
+- <tt>fr.ens.biologie.genomique.eoulsan.module.mapping.local</tt>: FASTQ mapping package, local mode implementation
+- <tt>fr.ens.biologie.genomique.eoulsan.module.mapping.hadoop</tt>: FASTQ mapping package, Hadoop mode implementation
+
+The module classes communicate with the workflow engine using the classes of the <tt>fr.ens.biologie.genomique.eoulsan.core</tt> package:
+- <tt>FileNaming</tt>: Class that define the name of the output files of the workflow
+- <tt>InputPort</tt>: Class that define an input port of a module
+- <tt>InputPorts</tt>: Class that define all the input ports of a module
+- <tt>InputPortsBuilder</tt>: Helper class that simplify the creation of input ports
+- <tt>OutputPort</tt>: Class that define an output port of a module
+- <tt>OutputPorts</tt>: Class that define all the output ports of a module
+- <tt>OutputPortsBuilder</tt>: Helper class that simplify the creation of output ports
+- <tt>Module</tt>: Interface that define a module
+- <tt>Modules</tt>: Class that contains utility methods to print/throw warning/exception if a module parameter is deprecated/renamed...
+- <tt>Parameter</tt>: This class define a module parameter
+- <tt>Step</tt>: This interface define a Step (= module + parameters + connected ports)
+- <tt>StepConfigurationContext</tt>: Step configuration interface used when configuring a module
+- <tt>TaskContext</tt>: Context created when executing a task
+- <tt>TaskStatus</tt>: Interface used by a module to communicate with the workflow when executing a task
+- <tt>TaskResult</tt>: Interface used to define the result of a task
+- <tt>Workflow</tt>: This interface contains information about the workflow like all the steps of the workflow
+
+The module classes **must not** use the related classes to the internal implementation of the workflow engine located in the following packages because the API may change:
+- <tt>fr.ens.biologie.genomique.eoulsan.core.workflow</tt>: Internal classes of the workflow engine
+- <tt>fr.ens.biologie.genomique.eoulsan.core.schedulers</tt>: Eoulsan scheduler classes
+- <tt>fr.ens.biologie.genomique.eoulsan.core.schedulers.cluster</tt>: Job scheduler classes (e.g. SLURM, TORQUE)
+
+
+
