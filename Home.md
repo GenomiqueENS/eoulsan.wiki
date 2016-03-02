@@ -31,6 +31,7 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
 ## Eoulsan code organization
 
 - [[Code organization|Code-organization]] **[Updated for 2.0-beta1]**
+- [[Concepts|Concepts]] **[Updated for 2.0-beta1]**
 
 
 ## Eoulsan Object model for handling NGS data
