@@ -1,7 +1,9 @@
-This page presents the Eoulsan code organization that can be useful for a Eoulsan plugin developer. This page don't show information about internal organisation of Eoulsan like the workflow engine. Like any Java project, the Eoulsan code is divided in packages. The Eoulsan package can be gathered in several categories:
+This page presents the Eoulsan code organization that can be useful for a Eoulsan plugin developer. This page don't show information about internal organisation of Eoulsan like the workflow engine.
+
+Like any Java project, the Eoulsan code is divided in packages. The Eoulsan package can be gathered in several categories:
 
 
-## Common packages
+### Common packages
 
 - <tt>fr.ens.biologie.genomique.eoulsan</tt>: the main Eoulsan package.
  - <tt>Main</tt>: The main class of Eoulsan, store the command line arguments
@@ -29,6 +31,23 @@ This page presents the Eoulsan code organization that can be useful for a Eoulsa
  
 
 
-## Bio packages
+### Bio packages
 
-## Module packages
+- <tt>fr.ens.biologie.genomique.eoulsan.bio</tt>:
+ - <tt>Alphabets</tt>: Define RNA and DNA alphabets
+ - <tt>FastqFormat</tt>: Enum that handle all the FASTQ formats and conversion
+ - <tt>GenomeDescription</tt>: Store Genome information (chromosomes names and sizes, checksum)
+ - <tt>GenomicArray</tt>: Class used by Java HTSeq-count implementation
+ - <tt>GenomicInterval</tt>: Genomic interval
+ - <tt>GFFEntry</tt>: GFF3 entry
+ - <tt>IlluminaReadId</tt>: Illumina FASTQ Id parser
+ - <tt>ReadSequence</tt>: FASTQ entry
+ - <tt>Sequence</tt>: FASTQ entry
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.readsmappers</tt>: Classes to map FASTQ files using mappers (e.g. Bowtie, STAR...)
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.io</tt>: Classes to read and write bio object
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.io.hadoop</tt>: Classes to read and write bio object for hadoop map/reduce tasks
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.alignmentsfilters</tt>: Classes to filter SAM entries
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.expressioncounters</tt>: Classes to count expression (e.g. HTSeq-count Java implementation)
+- <tt>fr.ens.biologie.genomique.eoulsan.bio.readsfilters</tt>: Classes to filter FASTQ entries
+
+### Module packages
