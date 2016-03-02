@@ -88,5 +88,11 @@ The module classes **must not** use the related classes to the internal implemen
 - <tt>fr.ens.biologie.genomique.eoulsan.core.schedulers</tt>: Eoulsan scheduler classes
 - <tt>fr.ens.biologie.genomique.eoulsan.core.schedulers.cluster</tt>: Job scheduler classes (e.g. SLURM, TORQUE)
 
+### Other useful packages
+
+- <tt>fr.ens.biologie.genomique.eoulsan.translators</tt>: This package contains classes managing additional annotation (e.g. biomart) and generation XLSX or ODS files with links to websites.
+- <tt>fr.ens.biologie.genomique.eoulsan.splitermergers</tt>: This packages contains classes that allow or split and merge some file formats. It is very useful when using Eoulsan in clusterexec mode.
+- <tt>fr.ens.biologie.genomique.eoulsan.requirements</tt>: This package define a module requirement (e.g. Docker image, executable or Rserve server)
+- <tt>fr.ens.biologie.genomique.eoulsan.actions</tt>: This package contains all the Eoulsan action classes (e.g. exec, clusterexec, createdesign...)
 
 
