@@ -100,14 +100,44 @@ The parallelization mode is the method to use by the workflow engine to schedule
 ## Step execution process
 
 ### StepConfigurationContext
+
+The <tt>StepConfigurationContext</tt> interface allow to access to the step configuration inside a <tt>Module.configure()</tt> method.
+
 ### TaskContext
+
+The <tt>TaskContext</tt> contains all the information of a <tt>StepConfigurationContext</tt> object. It contains all the required method to get the input and output data of a <tt>Task</tt> inside a <tt>Module.execute()</tt> method.
+
 ### TaskStatus
+
+The <tt>TaskStatus</tt> is an interface used to inform the workflow about the progress of a task inside a <tt>Module.execute()</tt> method. The <tt>TaskStatus</tt> also contains the methods to create <tt>TaskResult</tt> objects.
+
 ### TaskResult
+
+The <tt>TaskStatus</tt> object contains the results of a task. This objects are creating using methods from the <tt>TaskStatus</tt> interface. A <tt>TaskStatus</tt> can be successful or not, in this last case it can contains an exception and its stacktrace.
 
 ## Special modules
 
-### Generator
-### Checker
+Eoulsan is coming with modules are dedicated to special tasks.
+
+### Generators
+
+A generator is a module that can automatically generate some data if another data exist in the workflow. As an example if there is a genome in FASTA format in your workflow and if there is a mapping step, a generator module will be added to the workflow to create the genome index for the mapper.
+
+In Eoulsan 2.0-beta1, Eoulsan is bundled with the following generators:
+- <tt>GenomeDescriptionGeneratorModule</tt>: Generate a genome description file from a genome in FASTA format
+- <tt>GenomeMapperIndexGeneratorModule</tt>: Generate a mapper index from a genome in FASTA format
+- <tt>GFFFastaGeneratorModule</tt>: Generate a genome in FASTA form a GFF3 file if its contains the genome sequence
+
+### Checkers
+
+A checker is a class that allow to check if a file in a data format is valid. The checkers are executed by the checker step at the beginning of a workflow.
+
+In Eoulsan 2.0-beta1, Eoulsan is bundled with the following checker:
+- <tt>GenomeChecker</tt>: Check if the genome sequence is valid
+- <tt>GFFChecker</tt>:  Check if the GFF3 annotation file is valid
+- <tt>ReadsChecker</tt>: Check if reads files in FASTQ are valid
+
+
 ### Splitter and mergers
 ### Galaxy tool
 
