@@ -85,7 +85,17 @@ In addition Eoulsan contains some storage protocols that allow to avoid data dup
 ## Other concepts
 
 ### Requirement
+
+A requirement is feature that is necessary for a module to execute a task. A requirement can be as an example a Docker image, an executable in the PATH or a functional RServe serve. A requirement can be optional.
+
+A module informs the worflow of its requirements by overriding the <tt>Module.getRequirements()</tt> method.
+
 ### Parallelization mode
+
+The parallelization mode is the method to use by the workflow engine to schedule the execution module tasks. There 3 parallelization modes:
+- standard: the maximum running task at one time is equals to the number of processor of the system.
+- own  parallelization: in this mode, the workflow will wait that all running tasks ends before execute a task. Only one task will be executed at one time. Ususaly this method is used for reads mapper (e.g. Bowtie) because this tools are multi-threaded and can use all the available cores of the system.
+- no parallelization: this internal mode allow to immediately execute a task. This mode can be use for very short tasks (few seconds).
 
 ## Step execution process
 
