@@ -99,6 +99,14 @@ The parallelization mode is the method to use by the workflow engine to schedule
 
 ## Step execution process
 
+1. First <tt>Step</tt> object is created with the values of the workflow file
+1. An instance of requested <tt>Module</tt> is create for each step
+1. The <tt>Module.configure()</tt> method is called for each step
+1. the workflow get the list of the requirement of the workflow by calling the <tt>Module.getRequirement()</tt> of all the step modules
+1. For each step, the workflow read the value of <tt>Module.getInputPorts()</tt>, <tt>Module.getOutputPorts()</tt> and create links between steps
+1. The workflow starts and will create tasks for each steps and then will execute the <tt>Module.execute()</tt> for each task
+
+
 ### StepConfigurationContext
 
 The <tt>StepConfigurationContext</tt> interface allow to access to the step configuration inside a <tt>Module.configure()</tt> method.
