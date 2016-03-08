@@ -9,7 +9,7 @@ Eoulsan can interpret a galaxytools xml file to create step in a pipeline. For m
 # Galaxy tools tags
 
 The following code define a xml example for galaxy in eoulsan:
-```
+```xml
 <tool id="bam2bedgraph" name="bam2bedgraph">
   <description>Convert bam files to bigwig file</description>
   <command>bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph</command>
@@ -45,7 +45,7 @@ Eoulsan also implements additional function to manage docker images.
 You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag.
 
 Here is an example:
-```
+```xml
 <command interpreter="docker" dockerimage="genomicpariscentre/deeptools:1.5.12">
    bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph
 </command>
@@ -62,7 +62,7 @@ main.galaxy.tool.path=/home/firmo/tests/galaxy/eoulsan-tools/galaxytools
 
 An alternative, in the `workflow.xml` file
 
-```
+```xml
         <parameter>
 	        <name>main.galaxy.tool.path</name>
 	        <value>/home/firmo/tests/galaxy/eoulsan-tools/galaxytools</value>
