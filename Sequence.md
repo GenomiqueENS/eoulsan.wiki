@@ -10,7 +10,7 @@ A `Sequence` in Eoulsan is an Object that contains the following information:
   - An alphabet
   - A sequence
 
-The Javadoc of the `Sequence` class is available [here](http://transcriptome.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/Sequence.html).
+The Javadoc of the `Sequence` class is available [here](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/Sequence.html).
 
 ## Create a sequence
 

@@ -9,7 +9,7 @@ A `ReadSequence` is in Eoulsan an object that contains information about a read.
   - a FASTQ format
   - a quality sequence
 
-The Javadoc of the `ReadSequence` class is available [here](http://transcriptome.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/ReadSequence.html).
+The Javadoc of the `ReadSequence` class is available [here](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/ReadSequence.html).
 
 ## Creating a `ReadSequence`
 
@@ -117,7 +117,7 @@ irid.isFiltered(); // true
 irid.getPairMember(); // 1
 ```
 
-All the fields of the Illumina id can be accessed, see the [javadoc](http://transcriptome.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/IlluminaReadId.html) about `IlluminaReadId` for more informations.
+All the fields of the Illumina id can be accessed, see the [javadoc](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/IlluminaReadId.html) about `IlluminaReadId` for more informations.
 
 ## FASTQ export and parsing
 

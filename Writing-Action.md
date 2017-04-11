@@ -74,4 +74,4 @@ My action arguments: ["bar"]("foo",)
 
 ## Parsing command line arguments
 
-We use the [apache common CLI](http://commons.apache.org/cli/) API to parse arguments of built-in `Action`s. We strongly advise you to do it also. You can see the source of the classes of the `fr.ens.transcriptome.eoulsan.actions` [here](http://transcriptome.ens.fr/eoulsan/xref/fr/ens/transcriptome/eoulsan/actions/package-summary.html).
+We use the [apache common CLI](http://commons.apache.org/cli/) API to parse arguments of built-in `Action`s. We strongly advise you to do it also. You can see the source of the classes of the `fr.ens.transcriptome.eoulsan.actions` [here](http://outils.genomique.biologie.ens.fr/eoulsan/xref/fr/ens/transcriptome/eoulsan/actions/package-summary.html).

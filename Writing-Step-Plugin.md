@@ -8,7 +8,7 @@ This page show how writing a step plug-in for Eoulsan. The sample code here is a
 
 ## How writing a plugin
 
-  - In the package com.example create a class named `GsnapExampleStep` that extends `AbstractStep`. All the code of the step is in this source file. You can download it [here](http://transcriptome.ens.fr/eoulsan/GsnapExampleStep.java).
+  - In the package com.example create a class named `GsnapExampleStep` that extends `AbstractStep`. All the code of the step is in this source file. You can download it [here](http://outils.genomique.biologie.ens.fr/eoulsan/GsnapExampleStep.java).
 ```
 package com.example;
 

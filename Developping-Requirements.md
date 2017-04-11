@@ -1,21 +1,12 @@
 # Eoulsan development requirements
 
-**WARNING: This documentation is outdated and will soon be updated.**
-
 To develop an Eoulsan plugin, you need:
 
   - A Linux 64 bit (x86-64) distribution (e.g. [Ubuntu](http://www.ubuntu.com/), [Debian](http://www.debian.org/), [Fedora](http://fedoraproject.org/)...). You can develop on other system but your plug-in will not run with Eoulsan.
-  - A [Java 6](http://www.oracle.com/technetwork/java/index.html) SDK
-  - [Maven](http://maven.apache.org/) 2.2.x
+  - A [Java 7](http://www.oracle.com/technetwork/java/index.html) SDK
+  - [Maven](http://maven.apache.org/) 3.2.x
   - An IDE like [Eclipse](http://www.eclipse.org/) (Optional)
   - An Internet connection to connect to git and maven repositories
-
-## Installation with Ubuntu packages
-
-If you use Ubuntu 11.10 (Oneiric Ocelot), you can install all the requirements with the next command line:
-```shell
-$ sudo apt-get install openjdk-6-jdk maven2 eclipse-jdt
-```
 
 ## Maven configuration
 

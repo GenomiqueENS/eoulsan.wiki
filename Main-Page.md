@@ -6,7 +6,7 @@ Eoulsan is a command line workflow engine for Next Generation Sequencing data an
 
 This wiki contains all necessary information for developing plug-ins for Eoulsan.
 
-User documentation is available on [Eoulsan website](http://transcriptome.ens.fr/eoulsan).
+User documentation is available on [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan).
 
 *As of Feb 5, 2012, this wiki is in beta.*
 
@@ -16,10 +16,10 @@ User documentation is available on [Eoulsan website](http://transcriptome.ens.fr
   - Using [[Maven]] for creating and compiling an Eoulsan plug-in
   - [[Contribute Core Eoulsan|Contribute]] to Eoulsan core with Git
   - Eoulsan core [[Coding Policy|coding policy]]
-  - The [Eoulsan javadoc](http://transcriptome.ens.fr/eoulsan/apidocs/index.html) for API reference
-  - The [source code](http://transcriptome.ens.fr/eoulsan/xref/index.html) in XRef format
-  - [Downloading sources](http://transcriptome.ens.fr/eoulsan/download-src.html)
-  - The [Eoulsan website](http://transcriptome.ens.fr/eoulsan)
+  - The [Eoulsan javadoc](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html) for API reference
+  - The [source code](http://outils.genomique.biologie.ens.fr/eoulsan/xref/index.html) in XRef format
+  - [Downloading sources](http://outils.genomique.biologie.ens.fr/eoulsan/download-src.html)
+  - The [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan)
 
 ## Eoulsan Object model for handling NGS data
 
@@ -61,6 +61,6 @@ The core SPI interface are essential to Eoulsan working, it allow to extend Eoul
 
 To avoid code duplication and forbid the creation of too many step, some steps are modular. It allow quick development of steps that fulfil the custom needs of the user.  
 
-  - Writing a [[Filtering Reads|reads filter]] for the [readsfilter step](http://www.transcriptome.ens.fr/eoulsan/step-filterreads.html)
-  - Writing a [[Writing Mapper|mapper wrapper]] for the [mapreads step](http://www.transcriptome.ens.fr/eoulsan/step-mapreads.html)
-  - Writing a [SAM filter](WritingSAMFilter) for the [filtersam step](http://www.transcriptome.ens.fr/eoulsan/step-filterandmap.html)
+  - Writing a [[Filtering Reads|reads filter]] for the [readsfilter step](http://www.outils.genomique.biologie.ens.fr/eoulsan/step-filterreads.html)
+  - Writing a [[Writing Mapper|mapper wrapper]] for the [mapreads step](http://www.outils.genomique.biologie.ens.fr/eoulsan/step-mapreads.html)
+  - Writing a [SAM filter](WritingSAMFilter) for the [filtersam step](http://www.outils.genomique.biologie.ens.fr/eoulsan/step-filterandmap.html)

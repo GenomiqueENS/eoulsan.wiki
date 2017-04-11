@@ -22,7 +22,7 @@ Protocols available in vanilla Eoulsan:
 
 The implementation used for a protocol is not always the same in local and hadoop mode. As an example, the s3 protocol is implemented using the Amazon Java SDK in local mode and use Hadoop built-in support in `Path` class. 
 
-The Javadoc of the `DataFile` class is available [here](http://transcriptome.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/data/DataFile.html).
+The Javadoc of the `DataFile` class is available [here](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/data/DataFile.html).
 
 # Creating `DataFile` object
 

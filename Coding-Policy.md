@@ -38,7 +38,7 @@ the following policy only applies to contributions to the Eoulsan itself (not fo
  - or to join the Eoulsan Google group, visit the home page
  - at:
  **
- - http://www.transcriptome.ens.fr/eoulsan
+ - http://www.outils.genomique.biologie.ens.fr/eoulsan
  **
  **/
 
@@ -70,7 +70,7 @@ To automatically add the Eoulsan header to a new class in Eclipse, either you ch
  - or to join the Eoulsan Google group, visit the home page
  - at:
  **
- - http://www.transcriptome.ens.fr/eoulsan
+ - http://www.outils.genomique.biologie.ens.fr/eoulsan
  **
  **/
 

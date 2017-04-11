@@ -44,7 +44,7 @@ eoulsanplugin
       </snapshots>
       <id>ens</id>
       <name>ENS repository</name>
-      <url>http://transcriptome.ens.fr/maven2</url>
+      <url>http://outils.genomique.biologie.ens.fr/maven2</url>
     </repository>
   </repositories>
         

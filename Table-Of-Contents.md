@@ -4,10 +4,10 @@
     - [[Maven]]
     - [[Contribute Core Eoulsan|Contribute]]
     - [[Coding Policy|Coding policy]]
-    - [Eoulsan javadoc](http://transcriptome.ens.fr/eoulsan/apidocs/index.html)
-    - [Source code XRef](http://transcriptome.ens.fr/eoulsan/xref/index.html)
-    - [Downloading sources](http://transcriptome.ens.fr/eoulsan/download-src.html)
-    - [Eoulsan website](http://transcriptome.ens.fr/eoulsan)
+    - [Eoulsan javadoc](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html)
+    - [Source code XRef](http://outils.genomique.biologie.ens.fr/eoulsan/xref/index.html)
+    - [Downloading sources](http://outils.genomique.biologie.ens.fr/eoulsan/download-src.html)
+    - [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan)
   - Eoulsan Object model
     - [Using the OM outside the workflow engine](EoulsanOMStandalone)
     - [[Sequence|sequences]]

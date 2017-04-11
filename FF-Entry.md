@@ -7,7 +7,7 @@
 The `GFFEntry` is build to handle data from GFF3 files. The parsing and the writing of the GFF3 entries strictly follow the [GFF3 specification](http://www.sequenceontology.org/gff3.shtml). **Warning:** If the a GFF3 entry not follow the GFF3 specification an error will be thrown while parsing.
 
 
-The Javadoc of the `GFFEntry` class is available [here](http://transcriptome.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/GFFEntry.html).
+The Javadoc of the `GFFEntry` class is available [here](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html?fr/ens/transcriptome/eoulsan/bio/GFFEntry.html).
 
 # Creating a `GFFEntry` object
 
