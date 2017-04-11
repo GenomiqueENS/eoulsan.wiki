@@ -12,14 +12,27 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
 
 ## Basics for developing with Eoulsan
 
-  - [[Developping Requirements|Developping-Requirements]] for Eoulsan developing
-  - Using [[Maven]] for creating and compiling an Eoulsan plug-in
-  - [[Contribute Core Eoulsan|Contribute-Core-Eoulsan]] to Eoulsan core with Git
-  - Eoulsan core [[Coding Policy|coding policy]]
+  - [[Developping Requirements|Developping-Requirements]] for Eoulsan developing **[Updated for 2.0-beta1]**
+  - Using [[Maven]] for creating and compiling an Eoulsan plug-in **[Updated for 2.0-beta1]**
+  - [[Contribute Core Eoulsan|Contribute-Core-Eoulsan]] to Eoulsan core with Git **[Updated for 2.0-beta1]**
+  - Eoulsan core [[Coding Policy|coding policy]] **[Updated for 2.0-beta1]**
+  - The [Eoulsan javadoc](http://outils.genomique.biologie.ens.fr/eoulsan2/apidocs/index.html) for API reference
+  - The [source code](http://outils.genomique.biologie.ens.fr/eoulsan2/xref/index.html) in XRef format
+  - [Downloading sources](http://outils.genomique.biologie.ens.fr/eoulsan2/download-src.html)
+  - The [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan2)
+
+## Eoulsan 1.x links
+
   - The [Eoulsan javadoc](http://outils.genomique.biologie.ens.fr/eoulsan/apidocs/index.html) for API reference
   - The [source code](http://outils.genomique.biologie.ens.fr/eoulsan/xref/index.html) in XRef format
   - [Downloading sources](http://outils.genomique.biologie.ens.fr/eoulsan/download-src.html)
   - The [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan)
+
+## Eoulsan code organization
+
+- [[Code organization|Code-organization]] **[Updated for 2.0-beta1]**
+- [[Concepts|Concepts]] **[Updated for 2.0-beta1]**
+
 
 ## Eoulsan Object model for handling NGS data
 

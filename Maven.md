@@ -1,7 +1,3 @@
-# Creating and compiling an Eoulsan plug-in with Maven
-
-**WARNING: This documentation is outdated and will soon be updated.**
-
 Maven simplify the management of project dependencies. It is not mandatory to use Maven for writing Eoulsan plug-in but it is quite harder without.
 
 # Creating a new project
@@ -35,7 +31,7 @@ eoulsanplugin
                     └── AppTest.java
 ```
 
-  - Next edit the **pom.xml** at the root of the project to add the Eoulsan dependency and the ENS repository where Eoulsan dependency is available. Don't forget to set the version of Eoulsan that you want to use:
+  - Next edit the **pom.xml** at the root of the project to add the Eoulsan dependency and the ENS repository where Eoulsan dependency is available. We recommand to use JUnit 4.11 instead of JUnit 3.8.1. Don't forget to set the version of Eoulsan that you want to use:
 ```xml
   <repositories>
     <repository>
@@ -52,19 +48,19 @@ eoulsanplugin
     <dependency>
       <groupId>fr.ens.transcriptome</groupId>
       <artifactId>eoulsan</artifactId>
-      <version>1.1</version>
+      <version>2.0-alpha7</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>3.8.1</version>
+      <version>4.11</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
 ```
 
-  - In the **pom.xml** add also a build section to set the compilation mode to java 1.6 and set the path of the java resources. The **src/main/java/files** folder is where the developer put resource files (e.g. binaries, R script...) and the **src/main/java/META-INF** directory is for the metadata of your plug-in.
+  - In the **pom.xml** add also a build section to set the compilation mode to java 7 and set the path of the java resources. The **src/main/java/files** folder is where the developer put resource files (e.g. binaries, R script...) and the **src/main/java/META-INF** directory is for the metadata of your plug-in.
 
 ```xml
   <build>
@@ -82,8 +78,8 @@ eoulsanplugin
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
-          <source>1.6</source>
-          <target>1.6</target>
+          <source>1.7</source>
+          <target>1.7</target>
         </configuration>
       </plugin>
     </plugins>
@@ -110,7 +106,7 @@ This command line will clean the **target** directory before lauching the compil
 
 # Creating documentation for your plug-in
 
-With Maven it is quite easy create a website for your plugin. Go to the [Maven site documentation](http://maven.apache.org/plugins/maven-site-plugin-2.3/index.html) to see how to write it. Once your documentation files are ready, you can generate it with the next command line:
+With Maven it is quite easy create a website for your plugin. Go to the [Maven site documentation](http://maven.apache.org/components/plugins/maven-site-plugin/) to see how to write it. Once your documentation files are ready, you can generate it with the next command line:
 ```bash
 $ mvn site
 ```

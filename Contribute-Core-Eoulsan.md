@@ -1,17 +1,11 @@
-# Contribute to Eoulsan core
-
-**WARNING: This documentation is outdated and will soon be updated.**
-
-Eoulsan use the Git as distributed revision control system for its code source. The main repository is on [Google code](http://code.google.com/p/eoulsan/source/checkout).  
+Eoulsan use the Git as distributed revision control system for its code source. The main repository is on [GitHub](https://github.com/GenomicParisCentre/eoulsan).  
 
 # Get a copy of the Eoulsan repository
 
 You can get a local copy of the eoulsan repository with this command:
 ```bash
-$ git clone https://code.google.com/p/eoulsan/
+$ git clone https://github.com/GenomicParisCentre/eoulsan.git
 ```
-
-To push your changes on Google code repository, you must authenticate with your Google Account and your generated googlecode.com password.
 
 
 # Creating Eclipse project files
