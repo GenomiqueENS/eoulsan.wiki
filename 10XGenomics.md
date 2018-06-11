@@ -10,12 +10,12 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 
 | Step name | Inputs | Output | Optional | Details |
 | -------- | -------- | -------- | -------- | -------- | 
-| fastqc   | fastq (reads 1 and reads 2)   | _none_ | yes | |
-| filterreads | fastq (reads 1 and reads 2)| Filtered fastq files | yes | |
-| umiwhitelist   | fastq (reads 1)  | whitelist.txt | no |Find cells barcodes whitelist |
-| umiextract |fastq (reads 1 and reads 2) + whitelist.txt | extracted fastq (reads 2 extracted)| no | Extract CB/UMI|
-| starindexgenerator | fastq (reads 2 extracted) | Star index | yes (if index available) | Create STAR index |
-| mapreads | fastq (reads 2 extracted) | BAM | no | Mapping |
+| fastqc   | fastq (R1 and R2)   | _none_ | yes | |
+| filterreads | fastq (R1 and R2)| Filtered fastq files | yes | |
+| umiwhitelist   | fastq (R1)  | whitelist.txt | no |Find cells barcodes whitelist |
+| umiextract |fastq (R1 and R2) + whitelist.txt | extracted fastq (R2 extracted)| no | Extract CB/UMI|
+| starindexgenerator | fastq (R2 extracted) | Star index | yes (if index available) | Create STAR index |
+| mapreads | fastq (R2 extracted) | BAM | no | Mapping |
 | filtersam | SAM | SAM | yes | Filter SAM files |
 | featurecounts | BAM + GTF | BAM | no | Assign reads to genes |
 | multiqc | Log files | Html report | yes | [Multiqc](http://multiqc.info/) |
