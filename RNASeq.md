@@ -79,6 +79,157 @@ The workflow file contains the list of the steps that will be executed by Eoulsa
 
 At least, there is a global section in the workflow file that override the values of Eoulsan configuration file. This section is useful to set for example the path of the temporary directory to use.
 
+### Workflow step: filter the reads
+
+This step allow to remove bad quality reads. The following configuration example will trim polyN reads and remove all the read with a mean quality lower to 12. For more information about the `filterreads` module see the [[reference documentation|http://outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html]]. 
+
+```XML
+<!-- Filter reads -->
+<step skip="false">
+  <module>filterreads</module>
+  <parameters>
+    <parameter>
+      <name>trim.length.threshold</name>
+      <value>11</value>
+    </parameter>
+    <parameter>
+      <name>quality.threshold</name>
+      <value>12</value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+### Workflow step: map the reads
+
+This step allow to map FASTQ read. The following configuration example will use bowtie 1 with the `-k 2 --best` parameter. Eoulsan is bundled with many mappers (Bowtie, Bowtie2, BWA, Minimap, Gmap/Gsnap, STAR...). For more information about the `mapreads` module see the [[reference documentation|http://outils.genomique.biologie.ens.fr/eoulsan/module-mapreads.html]]. Note that with STAR or Minimap2, custom indexes can used. To create this custom indexes, you need to add a dedicated step (the [[starindexgenerator module|http://outils.genomique.biologie.ens.fr/eoulsan/module-createstarmapperindex.html]] for STAR and the [[minimap2indexgenerator module|http://outils.genomique.biologie.ens.fr/eoulsan/module-createminimap2mapperindex.html]] for Minimap2.
+
+```XML
+<!-- Map reads -->
+<step skip="false">
+  <module>mapreads</module>
+  <parameters>
+    <parameter>
+      <name>mapper</name>
+      <value>bowtie</value>
+    </parameter>
+    <parameter>
+      <name>mapper.arguments</name>
+      <value>-k 2 --best</value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+### Workflow step: filter the alignments
+
+In this step, we will remove all SAM entries that are unmapped or multimatches. Like the `filterreads` module, this step is highly configurable with additional plugins. For more information about the `filtersam` module see the [[reference documentation|http://outils.genomique.biologie.ens.fr/eoulsan/module-filtersam.html]]. 
+
+```XML
+<!-- SAM filter -->
+<step skip="false">
+  <module>filtersam</module>
+  <parameters>
+    <parameter>
+      <name>removeunmapped</name>
+      <value></value>
+    </parameter>
+    <parameter>
+      <name>removemultimatches</name>
+      <value></value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+### Workflow step: compute the expression
+
+This step allow to compute the expression of the gene/transcripts. Currently only the `htseq-count` counter is implemented in Eoulsan. Most of the option of this module are the standard options of HTSeq-count. For more information about this module, see the [HTSeq-count|http://htseq.readthedocs.io/en/master/count.html] and [module|http://outils.genomique.biologie.ens.fr/eoulsan/module-expression.html] documentation.
+
+```XML
+<!-- Expression -->
+<step skip="false">
+  <module>expression</module>
+  <parameters>
+    <parameter>
+      <name>counter</name>
+      <value>htseq-count</value>
+    </parameter>
+    <parameter>
+      <name>genomic.type</name>
+      <value>gene</value>
+    </parameter>
+    <parameter>
+      <name>attribute.id</name>
+      <value>ID</value>
+    </parameter>
+    <parameter>
+      <name>stranded</name>
+      <value>no</value>
+    </parameter>
+    <parameter>
+      <name>overlap.mode</name>
+      <value>union</value>
+    </parameter>
+    <parameter>
+      <name>remove.ambiguous.cases</name>
+      <value>false</value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+### Workflow step: normalization
+
+With this step, the expression data will be normalized. The only parameter here is `r.execution.mode` and allow to choose the method to use for launching R (local, RServe or Docker). We recommand you to use docker.
+
+**Note:** You must define the `main.docker.uri` parameter in your global section of your workflow file (or in your configuration file) to enable docker. Usually the value of this parameter id `unix:///var/run/docker.sock`.
+
+```XML
+<!-- Normalization -->
+<step skip="false">
+  <module>normalization</module>
+  <parameters>
+    <parameter>
+      <name>r.execution.mode</name>
+        <value>docker</value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+### Workflow step: differential analysis
+
+This step allow to launch the differential analysis. Here this analysis is launched without biological replicates. For more information about the `diffana` module see the [[reference documentation|http://outils.genomique.biologie.ens.fr/eoulsan/module-diffana.html]]. 
+
+```XML
+<!-- Diffana -->
+<step skip="false">
+  <module>diffana</module>
+  <parameters>
+    <parameter>
+      <name>disp.est.method</name>
+      <value>blind</value>
+    </parameter>
+    <parameter>
+      <name>disp.est.sharing.mode</name>
+      <value>fit-only</value>
+    </parameter>
+    <parameter>
+      <name>disp.est.fit.type</name>
+      <value>parametric</value>
+    </parameter>
+    <parameter>
+      <name>r.execution.mode</name>
+      <value>docker</value>
+    </parameter>
+  </parameters>
+</step>
+```
+
+
+
+
 Step 4: launch the analysis
 ---------------------------
 
