@@ -49,7 +49,21 @@ wget ???
 eoulsan.sh exec workflow-local.xml design.txt
 ```
 
+Step 1: obtaining the data
+--------------------------
+We provide in this section some samples files to test Eoulsan. The dataset is from a 10x Genomics experiment of a mixture of 100 cells from human and mouse. To download it: 
+```bash
+wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
+tar -xf hgmm_100_fastqs.tar;
+```
+You will get a directory called "fastqs". It contains data from 8 sequencing lanes, with three files for each lane: a read 1 file (R1), a read 2 file (R2) and a file containing the Sample Barcodes (Index). We don't need the sample barcodes files. To process the analysis, you nee to merge all reads 1 files into one single file (same for reads 2). 
 
+Step 2: create the design file
+------------------------------
+Step 3: create the workflow file
+--------------------------------
+Step 4: launch the analysis
+---------------------------
 
 
 
