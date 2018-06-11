@@ -1,4 +1,4 @@
-# Eoulsan Developer Wiki
+# Developer Wiki
 
 **WARNING: This documentation is outdated and will soon be updated.**
 
