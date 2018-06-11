@@ -8,21 +8,21 @@ This tutorial uses an example dataset, supplied by 10x Genomics. You can find ot
 
 This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
-| Step name | Inputs | Output | Optional | Details |
-| -------- | -------- | -------- | -------- | -------- | 
-| fastqc   | fastq (R1 and R2)   | _none_ | yes | |
-| filterreads | fastq (R1 and R2)| Filtered fastq files | yes | |
-| umiwhitelist   | fastq (R1)  | whitelist.txt | no |Find cells barcodes whitelist |
-| umiextract |fastq (R1 and R2) + whitelist.txt | extracted fastq (R2 extracted)| no | Extract CB/UMI|
-| starindexgenerator | fastq (R2 extracted) | Star index | yes (if index available) | Create STAR index |
-| mapreads | fastq (R2 extracted) | BAM | no | Mapping |
-| filtersam | SAM | SAM | yes | Filter SAM files |
-| featurecounts | BAM + GTF | BAM | no | Assign reads to genes |
-| multiqc | Log files | Html report | yes | See [Multiqc](http://multiqc.info/) |
-| sam2bam | SAM | BAM | no | Convert SAM to BAM files |
-| umicount | BAM | counts.tsv | no | Count unique reads per genes per cell |
+| Step | Module | Inputs | Output |
+| -------- | -------- | -------- | -------- |  
+| Fastqc | fastqc*   | FASTQ (R1, R2)  | _none_ |
+| Filter reads | filterreads* | FASTQ (R1, R2)| FASTQ (R1, R2) | 
+| Find cell barcodes whitelist | umiwhitelist | FASTQ (R1)  | TXT | 
+| Extract CB/UMI from R1 to R2 | umiextract |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
+| Create STAR index | starindexgenerator* | FASTQ (R2) | Star index | 
+| Reads mapping | mapreads | FASTQ (R2) | BAM |
+| Filter SAM files | filtersam* | SAM | SAM | 
+| Assign reads to genes | featurecounts | BAM + GTF | BAM | 
+| [Multiqc](http://multiqc.info/) | multiqc* | Log files | HTML | 
+| Convert SAM to BAM files |sam2bam | SAM | BAM | 
+| Count unique reads per genes per cell | umicount | BAM | TSV | 
 
-
+* Optional steps
 
 
 
