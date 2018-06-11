@@ -27,14 +27,11 @@ $ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples
   wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genome.fasta.bz2 && \
   wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/annotation.gff.bz2
   
-
 # Step 2: create the design file
 $ eoulsan.sh createdesign *.fq.bz2 genome.fasta.bz2 annotation.gff.bz2
 
-
 # Step 3: create the workflow file or use an existing one
 $ wget http://outils.genomique.biologie.ens.fr/eoulsan2/workflow-local.xml
-
 
 # Step 4: launch the analysis
 $ eoulsan.sh exec workflow-local.xml design.txt
@@ -100,4 +97,4 @@ Once started and before starting analysis, Eoulsan will check if:
  - The input files are valid (fasta and annotation files)
  - A genome mapper index is needed. In this case, a step to generate this index is automatically added
 
-If successful, you will obtain a new directory name like eoulsan-20110310-101235 with log files about the analysis. Results files are stored in the current directory of the user.
+If successful, you will obtain a new directory name like `eoulsan-20110310-101235` with log files about the analysis. Results files are stored in the current directory of the user.
