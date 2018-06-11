@@ -36,8 +36,8 @@ TL;DR
 wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
 mkdir data
-cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_100_R1.fastq.gz;
-cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_100_R2.fastq.gz;
+cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
+cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
   
 # Step 2: create the design file
 eoulsan.sh createdesign -p data/*.fq.gz genome.fasta.bz2 annotation.gff.bz2
@@ -56,7 +56,19 @@ We provide in this section some samples files to test Eoulsan. The dataset is fr
 wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
 ```
-You will get a directory called "fastqs". It contains data from 8 sequencing lanes, with three files for each lane: a read 1 file (R1), a read 2 file (R2) and a file containing the Sample Barcodes (Index). We don't need the sample barcodes files. To process the analysis, you nee to merge all reads 1 files into one single file (same for reads 2). 
+You will get a directory called "fastqs". It contains data from 8 sequencing lanes, with three files for each lane: a read 1 file (R1), a read 2 file (R2) and a file containing the Illumina indexes. We don't need the indexes files. To process the analysis, you need to merge all reads 1 files into one single file (same for reads 2):
+```bash
+mkdir data
+cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
+cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
+```
+Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26bp. This corresponds to the cell barcode's 16bp, followed by the UMI's 10 bp. In the R2, you will find reads that are 98bp long. See [10x Genomics](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) support for more information on these reads length. 
+
+```bash
+cd data
+zcat hgmm_R1.fastq.gz | head 
+zcat hgmm_R2.fastq.gz | head 
+```
 
 Step 2: create the design file
 ------------------------------
