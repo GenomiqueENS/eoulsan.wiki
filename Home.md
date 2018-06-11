@@ -16,6 +16,7 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
 ## Standard analysis workflows for Eoulsan
 
   - [[Analysis of bulk RNA-Seq data|RNASeq]]
+  - [[Analysis of bulk RNA-Seq long read data (Nanopore)|NanoporeRNASeq]]
   - [[Analysis of ChIP-Seq data|ChIPSeq]]
   - [[Analysis of Single cell RNA-Seq data using a SmartSeq2 protocol|SmartSeq2]]
   - [[Analysis of Single cell RNA-Seq data using a 10X Genomics Chromium protocol|10XGenomics]]
