@@ -9,11 +9,11 @@ This tutorial uses an example dataset, supplied by 10x Genomics. You can find ot
 This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
 | Step name | Inputs | Output | Optional | Details |
-| -------- | -------- | -------- |
+| -------- | -------- | -------- | -------- | -------- | 
 | fastqc   | fastq (reads 1 and reads 2)   | _none_ | yes | |
 | filterreads | fastq (reads 1 and reads 2)| Filtered fastq files | yes | |
 | umiwhitelist   | fastq (reads 1)  | whitelist.txt | no |Find cells barcodes whitelist |
-| umiextract |fastq (reads 1 and reads 2) + whitelist.txt | no | extracted fastq (reads 2 extracted)| Extract CB/UMI|
+| umiextract |fastq (reads 1 and reads 2) + whitelist.txt | extracted fastq (reads 2 extracted)| no | Extract CB/UMI|
 | starindexgenerator | fastq (reads 2 extracted) | Star index | yes (if index available) | Create STAR index |
 | mapreads | fastq (reads 2 extracted) | BAM | no | Mapping |
 | filtersam | SAM | SAM | yes | Filter SAM files |
