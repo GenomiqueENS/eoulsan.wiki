@@ -1,6 +1,6 @@
 Eoulsan is a command line workflow engine for Next Generation Sequencing data analysis. Eoulsan is able to execute many high throughput sequencing workflows like RNA-Seq, ChIP-Seq or scRNASeq. It could be run either in standalone mode or in distributed mode using the Hadoop framework or a more standard job scheduler.
 
-This wiki contains all necessary information for using and developing plug-ins for Eoulsan.
+This wiki contains all necessary information for using Eoulsan and developing plug-ins.
 
 User documentation is available on [Eoulsan website](http://outils.genomique.biologie.ens.fr/eoulsan).
 
