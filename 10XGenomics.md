@@ -33,20 +33,20 @@ TL;DR
 ```bash
 
 # Step 1: get data 
-$ wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
+wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
 mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_100_R1.fastq.gz;
 cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_100_R2.fastq.gz;
   
 # Step 2: create the design file
-$ eoulsan.sh createdesign -p data/*.fq.gz genome.fasta.bz2 annotation.gff.bz2
+eoulsan.sh createdesign -p data/*.fq.gz genome.fasta.bz2 annotation.gff.bz2
 
 # Step 3: create the workflow file or use an existing one
-$ wget ???
+wget ???
 
 # Step 4: launch the analysis
-$ eoulsan.sh exec workflow-local.xml design.txt
+eoulsan.sh exec workflow-local.xml design.txt
 ```
 
 
