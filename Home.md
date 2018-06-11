@@ -1,4 +1,4 @@
-# Eoulsan Developer Wiki
+# Developer Wiki
 
 Eoulsan is a command line workflow engine for Next Generation Sequencing data analysis. It could be run either in standalone mode or in distributed mode using the Hadoop framework.
 
