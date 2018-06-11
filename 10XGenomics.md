@@ -18,7 +18,7 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 | mapreads | fastq (R2 extracted) | BAM | no | Mapping |
 | filtersam | SAM | SAM | yes | Filter SAM files |
 | featurecounts | BAM + GTF | BAM | no | Assign reads to genes |
-| multiqc | Log files | Html report | yes | [Multiqc](http://multiqc.info/) |
+| multiqc | Log files | Html report | yes | See [Multiqc](http://multiqc.info/) |
 | sam2bam | SAM | BAM | no | Convert SAM to BAM files |
 | umicount | BAM | counts.tsv | no | Count unique reads per genes per cell |
 
