@@ -104,7 +104,7 @@ _As of June 12th 2018, this part is in progress_
 ### Step 3.1: Fastqc
 See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
-```bash
+```XML
 <!-- FastQC of non filtered reads -->
          	<step id="step1fastqc" skip="false">
                  	<module>fastqc</module>
@@ -112,7 +112,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.2: Filter reads
-```bash
+```XML
 <!-- Filter reads: remove low quality reads -->
         	<step id="step2filterreads"  skip="false" discardoutput="asap">
                 <module>filterreads</module>
@@ -130,7 +130,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.3: Find cell barcodes whitelist
-```bash
+```XML
 <!-- Extract cell barcodes and identify the most likely true barcodes using the 'knee' method. -->
 		<step id="step3whitelist" skip="false" requiredprocs="8">
                                 <module>umiwhitelist</module>
@@ -139,7 +139,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.4: Extract cell barcodes and UMI from R1 to R2
-```bash
+```XML
 <!-- Extract UMI barcode from a read and add it to the read name, leaving any sample barcode in place.  -->
                 <step id="step4extract" dataproduct="match" skip="false">
                                 <module>umiextract</module>
@@ -148,7 +148,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.5: Create STAR index
-```bash
+```XML
 <!-- Create STAR index -->
 		<!-- This step may be skipped if needed (long time running). In this case, the step "mapreads" will automatically generate an index. -->
       	   	<step id="step5createstarindex" skip="false" requiredprocs="8">
@@ -176,7 +176,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.6: Reads mapping
-```bash
+```XML
 <!-- Map reads -->
          	<step id="step6mapreads" skip="false" discardoutput="asap" requiredprocs="8">
                 	<module>mapreads</module>
@@ -194,7 +194,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.7: Filter SAM files
-```bash
+```XML
 <!-- MutliQC of filtered and mapped reads -->
         	<step id="step7multiqc" skip="false">
                 	<module>multiqc</module>
@@ -212,7 +212,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ```
 
 ### Step 3.8: Assign reads to genes
-```bash
+```XML
 <!-- Quality filter of SAM files -->
                 <step id="step8filtersam"  skip="false">
                         <module>filtersam</module>
@@ -232,7 +232,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.9: Multiqc 
 See [Multiqc](http://multiqc.info/)
 
-```bash
+```XML
 <!-- Assign reads to genes -->
                 <step id="step9featurecounts" requiredprocs="8" skip="false">
                         <module>featurecounts</module>
@@ -247,7 +247,7 @@ See [Multiqc](http://multiqc.info/)
 </step>
 ```
 ### Step 3.10: Convert SAM to BAM files
-```bash
+```XML
  <step id="step10samtobam" skip="false">
                         <module>sam2bam</module>
                            <inputs>
@@ -261,7 +261,7 @@ See [Multiqc](http://multiqc.info/)
 </step>
 ```
 ### Step 3.11: Count unique reads per genes and per cell
-```bash
+```XML
 <!-- Count UMIs per gene per cell -->                        
                 <step id="step11umicounts" skip="false">
                         <module>umicount</module>
