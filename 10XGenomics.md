@@ -5,7 +5,7 @@ This tutorial will guide you through a full analysis of single-cell RNA seq data
 
 Before starting, you may want to check: 
 - How to [install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
-- How does it work (_link to home_)
+- [[How does it work|Concepts]]
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). 
 
@@ -33,15 +33,18 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 ```bash
 
 # Step 1: get data 
-# FASTQ files
+
+### FASTQ files
 wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
 mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
 cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
-# Reference genome
+
+### Reference genome
 wget ??? genome.fasta.bz2
-# Annotation files
+
+### Annotation files
 wget ??? annotation.gff.bz2
 wget ??? annotation.gtf.bz2
   
