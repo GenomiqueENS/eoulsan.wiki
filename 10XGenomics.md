@@ -99,22 +99,176 @@ wget ???
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
+_As of June 12th 2018, this part is in progress_
+
 ### Step 3.1: Fastqc
 See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+```bash
+<!-- FastQC of non filtered reads -->
+         	<step id="step1fastqc" skip="false">
+                 	<module>fastqc</module>
+</step>
+```
+
 ### Step 3.2: Filter reads
+```bash
+<!-- Filter reads: remove low quality reads -->
+        	<step id="step2filterreads"  skip="false" discardoutput="asap">
+                <module>filterreads</module>
+                	<parameters>
+            			<parameter>
+                			<name>illuminaid</name>
+                			<value></value>
+            			</parameter>
+                        	<parameter>
+                                	<name>quality.threshold</name>
+                                	<value>30</value>
+                        	</parameter>
+              		</parameters>
+</step>
+```
+
 ### Step 3.3: Find cell barcodes whitelist
+```bash
+<!-- Extract cell barcodes and identify the most likely true barcodes using the 'knee' method. -->
+		<step id="step3whitelist" skip="false" requiredprocs="8">
+                                <module>umiwhitelist</module>
+                                <parameters></parameters>
+</step>
+```
+
 ### Step 3.4: Extract cell barcodes and UMI from R1 to R2
+```bash
+<!-- Extract UMI barcode from a read and add it to the read name, leaving any sample barcode in place.  -->
+                <step id="step4extract" dataproduct="match" skip="false">
+                                <module>umiextract</module>
+                                <parameters></parameters>
+</step>
+```
+
 ### Step 3.5: Create STAR index
+```bash
+<!-- Create STAR index -->
+		<!-- This step may be skipped if needed (long time running). In this case, the step "mapreads" will automatically generate an index. -->
+      	   	<step id="step5createstarindex" skip="false" requiredprocs="8">
+                	<module>starindexgenerator</module>
+                 	<parameters>
+                         	<!-- The overhang value must be greater than the length of the reads -->
+                        	<parameter>
+                                	<name>overhang</name>
+                                	<value>100</value>
+                        	</parameter>
+                        	<parameter>
+                                	<name>use.gtf.file</name>
+                                	<value>true</value>
+                        	</parameter>
+                         	<parameter>
+                                 	<name>gtf.feature.exon</name>
+                                 	<value>exon</value>
+                         	</parameter>
+                         	<parameter>
+                                 	<name>gtf.tag.exon.parent.transcript</name>
+                                	<value>Parent</value>
+                         	</parameter>
+                	 </parameters>
+</step>
+```
+
 ### Step 3.6: Reads mapping
+```bash
+<!-- Map reads -->
+         	<step id="step6mapreads" skip="false" discardoutput="asap" requiredprocs="8">
+                	<module>mapreads</module>
+                 	<parameters>
+                        	 <parameter>
+                                	<name>mapper</name>
+                                 	<value>star</value>
+                         	</parameter>
+                         	<parameter>
+                                 	<name>mapper.arguments</name>
+                                	<value>--outSAMunmapped Within</value>
+                         	</parameter>
+                 	</parameters>
+</step>
+```
+
 ### Step 3.7: Filter SAM files
+```bash
+<!-- MutliQC of filtered and mapped reads -->
+        	<step id="step7multiqc" skip="false">
+                	<module>multiqc</module>
+                	<parameters>
+                        	<parameter>
+                               		<name>reports</name>
+                               		<value>fastqc,mapreads</value>
+                        	</parameter>
+                        	<parameter>
+                               		<name>use.docker</name>
+                               		<value>false</value>
+                        	</parameter>
+                	</parameters>
+</step> 
+```
+
 ### Step 3.8: Assign reads to genes
+```bash
+<!-- Quality filter of SAM files -->
+                <step id="step8filtersam"  skip="false">
+                        <module>filtersam</module>
+                        <parameters>
+                                <parameter>
+                                        <name>removeunmapped</name>
+                                        <value>true</value>
+                                </parameter>
+                                <parameter>
+                                        <name>removemultimatches</name>
+                                        <value>true</value>
+                                </parameter>
+                        </parameters>
+</step>
+```
+
 ### Step 3.9: Multiqc 
 See [Multiqc](http://multiqc.info/)
+
+```bash
+<!-- Assign reads to genes -->
+                <step id="step9featurecounts" requiredprocs="8" skip="false">
+                        <module>featurecounts</module>
+                        <inputs>
+                                <input>
+                                        <port>input</port>
+                                        <fromstep>step8filtersam</fromstep>
+                                        <fromport>output</fromport>
+                                </input>
+                        </inputs>        
+                        <parameters></parameters>
+</step>
+```
 ### Step 3.10: Convert SAM to BAM files
+```bash
+ <step id="step10samtobam" skip="false">
+                        <module>sam2bam</module>
+                           <inputs>
+                                <input>
+                                        <port>input</port>
+                                        <fromstep>step9featurecounts</fromstep>
+                                        <fromport>outputsam</fromport>
+                                </input>
+                        </inputs>
+                        <parameters></parameters>
+</step>
+```
 ### Step 3.11: Count unique reads per genes and per cell
-
+```bash
+<!-- Count UMIs per gene per cell -->                        
+                <step id="step11umicounts" skip="false">
+                        <module>umicount</module>
+                        <parameters></parameters>
+</step>
+```
  
-
 
 Step 4: launch the analysis
 ---------------------------
