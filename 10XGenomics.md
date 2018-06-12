@@ -87,7 +87,7 @@ Step 2: create the design file
 ------------------------------
 In an empty directory, copy the reads, genome and annotation files, then you can create a design file with the next command:
 ```bash
-$ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
+eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
 ```
 You can modify the design file (`design.txt`) to add additional information. Note that Eoulsan handles automatically compressed files. 
 
