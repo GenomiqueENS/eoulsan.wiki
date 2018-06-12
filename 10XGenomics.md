@@ -13,17 +13,17 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 
 | Step | Module | Inputs | Output |
 | -------- | -------- | -------- | -------- |  
-| [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)* | fastqc | FASTQ (R1, R2)  | _none_ |
-| [Filter reads*](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-32-filter-reads) | filterreads | FASTQ (R1, R2)| FASTQ (R1, R2) | 
-| Find cell barcodes whitelist | umiwhitelist | FASTQ (R1)  | TXT | 
-| Extract CB/UMI from R1 to R2 | umiextract |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
-| Create STAR index* | starindexgenerator| FASTQ (R2) | Star index | 
-| Reads mapping | mapreads | FASTQ (R2) | BAM |
+| [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | fastqc | FASTQ (R1, R2)  | _none_ |
+| [Filter reads](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-32-filter-reads)* | filterreads | FASTQ (R1, R2)| FASTQ (R1, R2) | 
+| [Find cell barcodes whitelist](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-33-find-cell-barcodes-whitelist) | umiwhitelist | FASTQ (R1)  | TXT | 
+| [Extract CB/UMI from R1 to R2](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-34-extract-cell-barcodes-and-umi-from-r1-to-r2) | umiextract |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
+| [Create STAR index](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-35-create-star-index)* | starindexgenerator| FASTQ (R2) | Star index | 
+| [Reads mapping](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-36-reads-mapping) | mapreads | FASTQ (R2) | BAM |
 | [Multiqc](http://multiqc.info/)* | multiqc | Log files | HTML | 
-| Filter SAM files* | filtersam | SAM | SAM | 
-| Assign reads to genes | featurecounts | BAM + GTF | BAM | 
-| Convert SAM to BAM files |sam2bam | SAM | BAM | 
-| Count unique reads per genes per cell | umicount | BAM | TSV | 
+| [Filter SAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-37-filter-sam-files)* | filtersam | SAM | SAM | 
+| [Assign reads to genes](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-38-assign-reads-to-genes) | featurecounts | BAM + GTF | BAM | 
+| [Convert SAM to BAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-310-convert-sam-to-bam-files) |sam2bam | SAM | BAM | 
+| [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-311-count-unique-reads-per-genes-and-per-cell) | umicount | BAM | TSV | 
 
 \* Optional steps
 
@@ -100,6 +100,7 @@ wget ???
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
 ### Step 3.1: Fastqc
+See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.2: Filter reads
 ### Step 3.3: Find cell barcodes whitelist
 ### Step 3.4: Extract cell barcodes and UMI from R1 to R2
@@ -108,6 +109,7 @@ The workflow file contains the list of the steps that will be executed by Eoulsa
 ### Step 3.7: Filter SAM files
 ### Step 3.8: Assign reads to genes
 ### Step 3.9: Multiqc 
+See [Multiqc](http://multiqc.info/)
 ### Step 3.10: Convert SAM to BAM files
 ### Step 3.11: Count unique reads per genes and per cell
 
