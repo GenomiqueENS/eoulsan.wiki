@@ -1,7 +1,7 @@
-Single-cell RNA-seq (scRNA-seq) analysis using SMART-seq2 data
+Single-cell RNA-seq (scRNA-seq) tutorial: SMART-seq2 data
 ====================
-  
-This tutorial outlines an analysis for single-cell analysis using SMART-seq2 data. The following is required before going further:
+
+The following is required before going further:
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
@@ -26,14 +26,14 @@ Processing SMART-seq2 data (from read filtering to gene expression counting) is 
 | Filter bad quality cells | [saturation-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) | TSV | TSV |
 | Normalization (no spike-ins) | [scpoolednormalization](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Spikeless-Pooled-Normalization) | TSV | TSV |
 
-TL;DR
------
+# Short version
+
 ```bash
 
-# Step 1: get the data
-$ wget 
-  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genome.fasta.bz2 && \
-  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/annotation.gff.bz2
+# Step 1: download the data
+$ wget && \
+  wget genome.fasta.bz2 && \
+  wget annotation.gff.bz2
   
 # Step 2: create the design file
 $ eoulsan.sh createdesign *.fq.bz2 genome.fasta.bz2 annotation.gff.bz2
@@ -45,3 +45,133 @@ $ wget
 $ eoulsan.sh exec workflow-local.xml design.txt
 ```
 
+# Long version
+
+Step 1: getting the data
+--------------------------
+We provide in this section some sample files to test an Eoulsan single-cell RNA seq workflow on SMART-seq2 data. [INFO on DATASET]. To download it: 
+```bash
+wget
+```
+
+For clarity, the reads should be put in a separate folder called "data" here.
+```bash
+$ mkdir data
+$ cat  > 
+$ cat  > 
+```
+
+Step 2: create the design file
+------------------------------
+You can create a design file with the following command:
+```bash
+eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
+```
+You can modify the design file (`design.txt`) to add additional information. Note: Eoulsan automatically handles compressed files.
+
+Step 3: create the workflow file
+--------------------------------
+To create a workflow file, the best solution is to reuse an existing on and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
+```bash
+wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml
+```
+The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, check the documentation of the built-in steps for the list of available parameters for each step.
+
+### Step 3.1: Fastqc
+See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+```XML
+<!-- FastQC of non filtered reads -->
+    <step discardoutput="NO" id="step1unfilteredfastqc" skip="false">
+      <name>fastqc</name>
+      <inputs/>
+      <parameters/>
+    </step>
+```
+
+### Step 3.2: Filter reads
+```XML
+<!-- Remove low quality reads -->
+    <step discardoutput="NO" id="step2filterreads" skip="false">
+      <name>filterreads</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>illuminaid</name>
+          <value/>
+        </parameter>
+        <parameter>
+          <name>trimpolynend</name>
+          <value/>
+        </parameter>
+        <parameter>
+          <name>length.minimal.length.threshold</name>
+          <value>40</value>
+        </parameter>
+        <parameter>
+          <name>quality.threshold</name>
+          <value>30</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.3: Generate STAR index
+```XML
+<!-- STAR index generation -->
+    <step discardoutput="ASAP" id="step3starindexgenerator" skip="false">
+      <name>starindexgenerator</name>
+      <inputs>
+        <input>
+          <port>annotation</port>
+          <fromstep>importgtf</fromstep>
+          <fromport>output</fromport>
+        </input>
+      </inputs>
+      <parameters>
+        <parameter>
+          <name>overhang</name>
+          <value>100</value>
+        </parameter>
+        <parameter>
+          <name>features.file.format</name>
+          <value>gtf</value>
+        </parameter>
+        <parameter>
+          <name>use.gtf.file</name>
+          <value>true</value>
+        </parameter>
+        <parameter>
+          <name>gtf.feature.exon</name>
+          <value>exon</value>
+        </parameter>
+        <parameter>
+          <name>gtf.tag.exon.parent.transcript</name>
+          <value>transcript_id</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.4: Generate STAR index
+```XML
+<!-- Map reads -->
+    <step discardoutput="ASAP" id="step4mapreads" skip="false">
+      <name>mapreads</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>mapper</name>
+          <value>star</value>
+        </parameter>
+        <parameter>
+          <name>mapper.version</name>
+          <value>2.5.2b</value>
+        </parameter>
+        <parameter>
+          <name>mapper.arguments</name>
+          <value>--outSAMunmapped Within</value>
+        </parameter>
+      </parameters>
+    </step>
+```
