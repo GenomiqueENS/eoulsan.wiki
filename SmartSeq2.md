@@ -153,7 +153,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
     </step>
 ```
 
-### Step 3.4: Generate STAR index
+### Step 3.4: Map the reads to the reference genome
 ```XML
 <!-- Map reads -->
     <step discardoutput="ASAP" id="step4mapreads" skip="false">
@@ -171,6 +171,94 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
         <parameter>
           <name>mapper.arguments</name>
           <value>--outSAMunmapped Within</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.5: Filter mapping 
+```XML
+<!-- Filter mapping -->
+    <step discardoutput="ASAP" id="step5filtersam" skip="false">
+      <name>filtersam</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>removeunmapped</name>
+          <value>true</value>
+        </parameter>
+        <parameter>
+          <name>removemultimatches</name>
+          <value>true</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.6: Mapping's quality control 
+```XML
+<!-- Mapping quality control -->
+    <step discardoutput="NO" id="step6filteredsamqc" skip="false">
+      <name>fastqc</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>input.format</name>
+          <value>sam</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.7: SAM file conversion 
+```XML
+<!-- Convert SAM file to BAM -->
+    <step discardoutput="NO" id="step7sam2bam" skip="false">
+      <name>sam2bam</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>compression.level</name>
+          <value>5</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.9: Expression couting 
+```XML
+<!-- Expression counting with HTSeq-count -->
+    <step discardoutput="NO" id="step8expression" skip="false">
+      <name>expression</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>counter</name>
+          <value>htseq-count</value>
+        </parameter>
+        <parameter>
+          <name>features.file.format</name>
+          <value>gtf</value>
+        </parameter>
+        <parameter>
+          <name>genomic.type</name>
+          <value>exon</value>
+        </parameter>
+        <parameter>
+          <name>attribute.id</name>
+          <value>transcript_id</value>
+        </parameter>
+        <parameter>
+          <name>stranded</name>
+          <value>no</value>
+        </parameter>
+        <parameter>
+          <name>overlap.mode</name>
+          <value>intersection-nonempty</value>
+        </parameter>
+        <parameter>
+          <name>remove.ambiguous.cases</name>
+          <value>false</value>
         </parameter>
       </parameters>
     </step>
