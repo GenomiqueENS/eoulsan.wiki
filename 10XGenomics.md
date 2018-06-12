@@ -5,7 +5,7 @@ This tutorial will guide you through a full analysis of single-cell RNA seq data
 
 Before starting, you may want to check: 
 - [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
-- [[How does Eoulsan work|Presentation]]
+- [[How does Eoulsan work|Introduction]]
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). 
 
@@ -93,10 +93,16 @@ You can modify the design file (`design.txt`) to add additional information. Not
 
 Step 3: create the workflow file
 --------------------------------
-To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can download an existing workflow to analyse this data with the following command:
+To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
 ```bash
 wget ???
 ```
+The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. Some modules are only available in local mode (like differential analysis) or in distributed mode, see the modules page for more details. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
+
+There is a global section in the workflow file that override the values of Eoulsan configuration file. This section is useful to set for example the path of the temporary directory to use.
+
+[_in progress_]
+
 
 Step 4: launch the analysis
 ---------------------------
