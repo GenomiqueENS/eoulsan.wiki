@@ -4,7 +4,7 @@ Single-cell RNA Seq tutorial: 10x Genomics
 This tutorial will guide you through a full analysis of single-cell RNA seq data obtained from 10x Genomics protocol. 
 
 Before starting, you may want to check: 
-- [[How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
+- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
 - [[How does it work|Concepts]]
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). 
