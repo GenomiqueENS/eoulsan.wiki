@@ -1,5 +1,5 @@
 
-This page presents the Eoulsan concepts.
+This page browses some concepts that you may come across when using Eoulsan.
 
 ## Step core concepts
 
