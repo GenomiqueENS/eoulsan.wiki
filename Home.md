@@ -32,6 +32,6 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
   See the [[FAQ]] page.
 
 
-## Basics to develop with Eoulsan
+## Basics to develop plug-ins for Eoulsan
   See the [[Developer documentation|HomeDeveloper]].
 
