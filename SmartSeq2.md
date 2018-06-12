@@ -7,10 +7,9 @@ The following is required before going further:
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
 *  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html) ;
 *  A workflow file (XML file) ;
-*  A design file (TXT file) ;
-*  (optional) A configuration file (TXT file).
+*  A design file (TXT file).
 
-Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). Only the normalization steps and the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now, the 10x expression files aren't compatible yet with the tools implemented in Eoulsan).
+Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). The normalization and cell quality control steps as well as the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with the [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now [12th June, 2018], the 10x expression files aren't compatible yet with the tools implemented in Eoulsan).
 
 | Step | Module used | Inputs | Output |
 | -------- | -------- | --------  | -------- |
@@ -54,7 +53,7 @@ We provide in this section some sample files to test an Eoulsan single-cell RNA 
 wget
 ```
 
-For clarity, the reads should be put in a separate folder called "data" here.
+For clarity and less clutter, the reads should be put in a separate folder (called "data" here).
 ```bash
 $ mkdir data
 $ cat  > 
@@ -71,17 +70,17 @@ You can modify the design file (`design.txt`) to add additional information. Not
 
 Step 3: create the workflow file
 --------------------------------
-To create a workflow file, the best solution is to reuse an existing on and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
+To create a workflow file, the best solution is to reuse an existing one and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
 ```bash
 wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml
 ```
-The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, check the documentation of the built-in steps for the list of available parameters for each step.
+The workflow file contains the list of the steps that will be executed by Eoulsan. Each step has parameters and is related to a module to be executed. For each step you can change, add or remove parameters as well as inputs (although Eoulsan takes as input the previous step's output). Parameters are specific to a module, check the [documentation](http://outils.genomique.biologie.ens.fr/eoulsan2/modules.html) of the built-in modules for the list of available parameters.
 
-### Step 3.1: Fastqc
-See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+### Step 3.1: FastQC
+See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
 ```XML
-<!-- FastQC of non filtered reads -->
+<!-- FastQC of unfiltered reads -->
     <step discardoutput="NO" id="step1unfilteredfastqc" skip="false">
       <name>fastqc</name>
       <inputs/>
