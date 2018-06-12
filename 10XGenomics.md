@@ -97,9 +97,7 @@ To create a workflow file, the best solution is to reuse an existing workflow fi
 ```bash
 wget ???
 ```
-The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. Some modules are only available in local mode (like differential analysis) or in distributed mode, see the modules page for more details. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
-
-There is a global section in the workflow file that override the values of Eoulsan configuration file. This section is useful to set for example the path of the temporary directory to use.
+The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
 [_in progress_]
 
