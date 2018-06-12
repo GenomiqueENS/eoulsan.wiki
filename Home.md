@@ -28,7 +28,7 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
   - [[Using Eoulsan with a job scheduler|UsingJobScheduler]]
 
 
-### Frequent asked questions
+## Frequent asked questions
   See the [[FAQ]] page.
 
 
