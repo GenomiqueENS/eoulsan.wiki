@@ -1,7 +1,7 @@
 Single-cell RNA-seq (scRNA-seq) tutorial: SMART-seq2 data
 ====================
 
-The following is required before going further:
+The following is required before going any further:
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
