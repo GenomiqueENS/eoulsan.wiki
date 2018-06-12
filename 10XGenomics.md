@@ -19,9 +19,9 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 | Extract CB/UMI from R1 to R2 | umiextract |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
 | Create STAR index* | starindexgenerator| FASTQ (R2) | Star index | 
 | Reads mapping | mapreads | FASTQ (R2) | BAM |
+| [Multiqc](http://multiqc.info/)* | multiqc | Log files | HTML | 
 | Filter SAM files* | filtersam | SAM | SAM | 
 | Assign reads to genes | featurecounts | BAM + GTF | BAM | 
-| [Multiqc](http://multiqc.info/)* | multiqc | Log files | HTML | 
 | Convert SAM to BAM files |sam2bam | SAM | BAM | 
 | Count unique reads per genes per cell | umicount | BAM | TSV | 
 
@@ -99,7 +99,19 @@ wget ???
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
-[_in progress_]
+### Step 3.1: Fastqc
+### Step 3.2: Filter reads
+### Step 3.3: Find cell barcodes whitelist
+### Step 3.4: Extract cell barcodes and UMI from R1 to R2
+### Step 3.5: Create STAR index
+### Step 3.6: Reads mapping
+### Step 3.7: Filter SAM files
+### Step 3.8: Assign reads to genes
+### Step 3.9: Multiqc 
+### Step 3.10: Convert SAM to BAM files
+### Step 3.11: Count unique reads per genes and per cell
+
+ 
 
 
 Step 4: launch the analysis
