@@ -70,7 +70,7 @@ mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
 cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
 ```
-Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26bp. This corresponds to the cell barcode's 16bp, followed by the UMI's 10 bp. In the R2, you will find reads that are 98bp long. See [10x Genomics](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) support for more information on these reads length. 
+Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26bp. This corresponds to the cell barcode's 16bp, followed by the UMI's 10 bp. In the R2, you will find reads that are 98bp long. See [10x Genomics support](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) for more information on these reads length. 
 
 ```bash
 cd data
@@ -82,12 +82,34 @@ zcat hgmm_R2.fastq.gz | head
 
 Step 2: create the design file
 ------------------------------
+In an empty directory, copy the reads, genome and annotation files, then you can create a design file with the next command:
+```bash
+$ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
+```
+You can modify the design file (`design.txt`) to add additional information. Note that Eoulsan handles automatically compressed files. 
+
 Step 3: create the workflow file
 --------------------------------
+To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can download an existing workflow to analyse this data with the following command:
+```bash
+wget ???
+```
+
 Step 4: launch the analysis
 ---------------------------
+Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
+```bash
+eoulsan.sh exec workflow-local.xml design.txt
+```
 
+Before starting the analysis, Eoulsan will check if:
+- the design file and workflow file are valid
+- the input files are valid (fasta and annotation files)
+- modules called in the workflow do exist 
+- the order of the steps is correct (in terms of inputs / outputs needed for each step)
+- a genome mapper index is needed. In this case, a step to generate this index is automatically added.
 
+If successful, you will obtain a new directory named `eoulsan-YearMonthDay-Time` with log files about the analysis. Results files are stored in the current directory of the user.
 
 
 
