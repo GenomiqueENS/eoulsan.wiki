@@ -1,4 +1,4 @@
-Single-cell RNA Seq tutorial: 10x Genonmics 
+Single-cell RNA Seq tutorial: 10x Genomics 
 ================
 
 This tutorial will guide you through a full analysis of single-cell RNA seq data obtained from 10x Genomics protocol. 
@@ -28,7 +28,7 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 \* Optional steps
 
 
-TL;DR
+Short version
 -----
 ```bash
 
