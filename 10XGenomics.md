@@ -112,7 +112,7 @@ Before starting the analysis, Eoulsan will check if:
 - the order of the steps is correct (in terms of inputs / outputs needed for each step)
 - a genome mapper index is needed. In this case, a step to generate this index is automatically added.
 
-If successful, you will obtain a new directory named `eoulsan-YearMonthDay-Time` with log files about the analysis. Results files are stored in the current directory of the user.
+If successful, you will obtain a new directory named `eoulsan-YearMonthDay-Time` with log files about the analysis. Result files are stored in the current directory.
 
 
 
