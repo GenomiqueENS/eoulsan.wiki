@@ -77,7 +77,7 @@ wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/mas
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step has parameters and is related to a module to be executed. For each step you can change, add or remove parameters as well as inputs (although Eoulsan takes as input the previous step's output). Parameters are specific to a module, check the [documentation](http://outils.genomique.biologie.ens.fr/eoulsan2/modules.html) of the built-in modules for the list of available parameters.
 
 ### Step 3.1: FastQC
-See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 
 ```XML
 <!-- FastQC of unfiltered reads -->
@@ -188,7 +188,8 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
     </step>
 ```
 
-### Step 3.6: Mapping's quality control 
+### Step 3.6: Mapping quality control
+A genome viewer software can also be used to check if the reads align mainly to exonic regions.
 ```XML
 <!-- Mapping quality control -->
     <step discardoutput="NO" id="step6filteredsamqc" skip="false">
