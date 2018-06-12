@@ -77,9 +77,9 @@ Let's have a look at the content of the reads files.  In the R1, you will see th
 
 ```bash
 cd data
-# R1: cell barcodes (26bp) + UMI (10bp)
+# R1: cell barcodes (16bp) + UMI (10bp)
 zcat hgmm_R1.fastq.gz | head 
-# R2: UMI (98 bp)
+# R2: read (98 bp)
 zcat hgmm_R2.fastq.gz | head 
 ```
 
@@ -195,26 +195,8 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
 ### Step 3.7: Filter SAM files
 ```XML
-<!-- MutliQC of filtered and mapped reads -->
-        	<step id="step7multiqc" skip="false">
-                	<module>multiqc</module>
-                	<parameters>
-                        	<parameter>
-                               		<name>reports</name>
-                               		<value>fastqc,mapreads</value>
-                        	</parameter>
-                        	<parameter>
-                               		<name>use.docker</name>
-                               		<value>false</value>
-                        	</parameter>
-                	</parameters>
-</step> 
-```
-
-### Step 3.8: Assign reads to genes
-```XML
 <!-- Quality filter of SAM files -->
-                <step id="step8filtersam"  skip="false">
+                <step id="step7filtersam"  skip="false">
                         <module>filtersam</module>
                         <parameters>
                                 <parameter>
@@ -229,12 +211,10 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 </step>
 ```
 
-### Step 3.9: Multiqc 
-See [Multiqc](http://multiqc.info/)
-
+### Step 3.8: Assign reads to genes
 ```XML
 <!-- Assign reads to genes -->
-                <step id="step9featurecounts" requiredprocs="8" skip="false">
+                <step id="step8featurecounts" requiredprocs="8" skip="false">
                         <module>featurecounts</module>
                         <inputs>
                                 <input>
@@ -245,6 +225,26 @@ See [Multiqc](http://multiqc.info/)
                         </inputs>        
                         <parameters></parameters>
 </step>
+```
+
+### Step 3.9: Multiqc 
+See [Multiqc](http://multiqc.info/)
+
+```XML
+<!-- MutliQC of filtered and mapped reads -->
+        	<step id="step9multiqc" skip="false">
+                	<module>multiqc</module>
+                	<parameters>
+                        	<parameter>
+                               		<name>reports</name>
+                               		<value>fastqc,mapreads</value>
+                        	</parameter>
+                        	<parameter>
+                               		<name>use.docker</name>
+                               		<value>false</value>
+                        	</parameter>
+                	</parameters>
+</step> 
 ```
 ### Step 3.10: Convert SAM to BAM files
 ```XML
