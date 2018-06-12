@@ -28,19 +28,25 @@ This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/b
 \* Optional steps
 
 
-Short version
------
+# Short version
+
 ```bash
 
 # Step 1: get data 
+# FASTQ files
 wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
 mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
 cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
+# Reference genome
+wget ??? genome.fasta.bz2
+# Annotation files
+wget ??? annotation.gff.bz2
+wget ??? annotation.gtf.bz2
   
 # Step 2: create the design file
-eoulsan.sh createdesign -p data/*.fq.gz genome.fasta.bz2 annotation.gff.bz2
+eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2
 
 # Step 3: create the workflow file or use an existing one
 wget ???
@@ -48,13 +54,12 @@ wget ???
 # Step 4: launch the analysis
 eoulsan.sh exec workflow-local.xml design.txt
 ```
+
 # Long version
-## Long
-### Long 2
 
 Step 1: obtaining the data
 --------------------------
-We provide in this section some samples files to test Eoulsan. The dataset is from a 10x Genomics experiment of a mixture of 100 cells from human and mouse. To download it: 
+We provide in this section some samples files to test Eoulsan single-cell RNA seq workflow on 10x Genomics data. The dataset is from a 10x Genomics experiment of a mixture of 100 cells from human and mouse. To download it: 
 ```bash
 wget http://cf.10xgenomics.com/samples/cell-exp/1.3.0/hgmm_100/hgmm_100_fastqs.tar;
 tar -xf hgmm_100_fastqs.tar;
@@ -69,7 +74,9 @@ Let's have a look at the content of the reads files.  In the R1, you will see th
 
 ```bash
 cd data
+# R1: cell barcodes (26bp) + UMI (10bp)
 zcat hgmm_R1.fastq.gz | head 
+# R2: UMI (98 bp)
 zcat hgmm_R2.fastq.gz | head 
 ```
 
