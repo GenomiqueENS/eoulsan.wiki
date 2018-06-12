@@ -121,13 +121,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 <!-- STAR index generation -->
     <step discardoutput="ASAP" id="step3starindexgenerator" skip="false">
       <name>starindexgenerator</name>
-      <inputs>
-        <input>
-          <port>annotation</port>
-          <fromstep>importgtf</fromstep>
-          <fromport>output</fromport>
-        </input>
-      </inputs>
+      <inputs/>
       <parameters>
         <parameter>
           <name>overhang</name>
