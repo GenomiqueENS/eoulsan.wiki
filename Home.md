@@ -7,11 +7,11 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
 
 ## Basics to use Eoulsan
 
-  - [[Eoulsan presentation|Presentation]]
+  - [[Introduction to Eoulsan|Introduction]]
   - What is a [[design file|Design]]?
   - What is a [[workflow file|Workflow]]?
   - How to [[launch an analysis|Analysis]]?
-  - [[Eoulsan glossary|Concepts]]
+  - A [[glossary|Glossary]] on Eoulsan terms and concepts
 
 
 ## Standard analysis workflows for Eoulsan
