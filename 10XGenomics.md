@@ -35,6 +35,8 @@ Here is a concise view of the steps of the workflow:
 
 \* Optional steps
 
+You can find a [10x Genomics workflow demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo) in the [single cell dedicated GitHub](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq). 
+
 
 # Short version
 
@@ -110,7 +112,7 @@ The workflow file contains the list of the steps that will be executed by Eoulsa
 _As of June 12th 2018, this part is in progress_
 
 ### Step 3.1: Fastqc
-See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+This step returns a HTML report on the sequencing reads quality. FastQC provides a simple way to do some quality control checks on raw sequence data coming from high throughput sequencing pipelines. It provides a modular set of analyses which you can use to give a quick impression of whether your data has any problems of which you should be aware before doing any further analysis. For more information, see the [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) website. 
 
 ```XML
 <!-- FastQC of non filtered reads -->
@@ -118,6 +120,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
        <module>fastqc</module>
 </step>
 ```
+You can add this step before and after any step that manipulate raw sequencing reads (FASTQ, BAM, SAM) to check the data quality (before or after filtering). To get a typical output of this report within Eoulsan workflow, see the [demo fastqc folder](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step1fastqc_output)
 
 ### Step 3.2: Filter reads
 ```XML
