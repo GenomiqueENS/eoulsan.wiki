@@ -20,6 +20,7 @@ The following is required before going any further:
 *  A design file (TXT file).
 
 Here is a concise view of the steps of the workflow:
+
 | Step | Module | Inputs | Output |
 | -------- | -------- | -------- | -------- |  
 | [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | fastqc | FASTQ (R1, R2)  | _none_ |
