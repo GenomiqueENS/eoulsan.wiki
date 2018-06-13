@@ -2,7 +2,7 @@ This tutorial will guide you through a full analysis of single-cell RNA seq (scR
 
 Before starting, you may want to check: 
 - [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
-- [[How to use Eoulsan for the first time|Introduction]]
+- [[What should I know when I use Eoulsan for the first time|Introduction]]
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
