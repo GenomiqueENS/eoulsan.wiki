@@ -255,3 +255,66 @@ A genome viewer software can also be used to check if the reads align mainly to 
       </parameters>
     </step>
 ```
+
+### Step 3.9: MultiQC 
+```XML
+<!-- Aggregate data quality checking -->
+    <step discardoutput="NO" id="step9multiQC" skip="false">
+      <name>multiqc</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>reports</name>
+          <value>fastqc,mapreads,expression</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+### Step 3.10: Prepare files for downstream analysis 
+```XML
+<!-- Merge expression matrices -->
+    <step discardoutput="NO" id="mergeMatrices" skip="false">
+      <name>matrixcreator</name>
+      <inputs/>
+      <parameters/>
+    </step>
+
+<!-- Extract cellular metadata -->
+    <step discardoutput="NO" id="extractCellMetadata" skip="false">
+      <name>reducer</name>
+      <inputs/>
+      <parameters/>
+    </step>
+```
+
+The parameters set here should correspond to the ones set for expression counting.
+```XML
+<!-- Extract feature metadata -->
+    <step discardoutput="NO" id="extractFeatureMetadata" skip="false">
+      <name>featuresmetadataextractor</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>genomic.type</name>
+          <value>exon</value>
+        </parameter>
+        <parameter>
+          <name>attribute.id</name>
+          <value>transcript_id</value>
+        </parameter>
+        <parameter>
+          <name>mitochondrial.tag</name>
+          <value>MT</value>
+        </parameter>
+        <parameter>
+          <name>spike.tag</name>
+          <value>ERCC</value>
+        </parameter>
+        <parameter>
+          <name>features.file.format</name>
+          <value>gtf</value>
+        </parameter>
+      </parameters>
+    </step>
+```
