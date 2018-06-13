@@ -50,7 +50,7 @@ Step 1: getting the data
 --------------------------
 We provide in this section some sample files to test an Eoulsan single-cell RNA seq workflow on SMART-seq2 data. [INFO on DATASET]. To download it: 
 ```bash
-wget
+$ wget
 ```
 
 For clarity and less clutter, the reads should be put in a separate folder (called "data" here).
@@ -64,7 +64,7 @@ Step 2: create the design file
 ------------------------------
 You can create a design file with the following command:
 ```bash
-eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
+$ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
 ```
 You can modify the design file (`design.txt`) to add additional information. Note: Eoulsan automatically handles compressed files.
 
@@ -72,7 +72,7 @@ Step 3: create the workflow file
 --------------------------------
 To create a workflow file, the best solution is to reuse an existing one and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
 ```bash
-wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml
+$ wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step has parameters and is related to a module to be executed. For each step you can change, add or remove parameters as well as inputs (although Eoulsan takes as input the previous step's output). Parameters are specific to a module, check the [documentation](http://outils.genomique.biologie.ens.fr/eoulsan2/modules.html) of the built-in modules for the list of available parameters.
 
@@ -81,7 +81,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 
 ```XML
 <!-- FastQC of unfiltered reads -->
-    <step discardoutput="NO" id="step1unfilteredfastqc" skip="false">
+    <step discardoutput="NO" id="step1unfilteredFastQC" skip="false">
       <name>fastqc</name>
       <inputs/>
       <parameters/>
@@ -91,7 +91,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 ### Step 3.2: Filter reads
 ```XML
 <!-- Remove low quality reads -->
-    <step discardoutput="NO" id="step2filterreads" skip="false">
+    <step discardoutput="NO" id="step2filterReads" skip="false">
       <name>filterreads</name>
       <inputs/>
       <parameters>
@@ -118,7 +118,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 ### Step 3.3: Generate STAR index
 ```XML
 <!-- STAR index generation -->
-    <step discardoutput="ASAP" id="step3starindexgenerator" skip="false">
+    <step discardoutput="ASAP" id="step3starIndexGenerator" skip="false">
       <name>starindexgenerator</name>
       <inputs/>
       <parameters>
@@ -149,7 +149,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 ### Step 3.4: Map the reads to the reference genome
 ```XML
 <!-- Map reads -->
-    <step discardoutput="ASAP" id="step4mapreads" skip="false">
+    <step discardoutput="ASAP" id="step4mapReads" skip="false">
       <name>mapreads</name>
       <inputs/>
       <parameters>
@@ -172,7 +172,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 ### Step 3.5: Filter mapping 
 ```XML
 <!-- Filter mapping -->
-    <step discardoutput="ASAP" id="step5filtersam" skip="false">
+    <step discardoutput="ASAP" id="step5filterSAM" skip="false">
       <name>filtersam</name>
       <inputs/>
       <parameters>
@@ -192,7 +192,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 A genome viewer software can also be used to check if the reads align mainly to exonic regions.
 ```XML
 <!-- Mapping quality control -->
-    <step discardoutput="NO" id="step6filteredsamqc" skip="false">
+    <step discardoutput="NO" id="step6filteredSAMqc" skip="false">
       <name>fastqc</name>
       <inputs/>
       <parameters>
@@ -207,7 +207,7 @@ A genome viewer software can also be used to check if the reads align mainly to 
 ### Step 3.7: SAM file conversion 
 ```XML
 <!-- Convert SAM file to BAM -->
-    <step discardoutput="NO" id="step7sam2bam" skip="false">
+    <step discardoutput="NO" id="step7samToBAM" skip="false">
       <name>sam2bam</name>
       <inputs/>
       <parameters>
