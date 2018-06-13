@@ -14,7 +14,7 @@ User documentation is available on [Eoulsan website](http://outils.genomique.bio
   - A [[glossary|Glossary]] on Eoulsan terms and concepts
 
 
-## Standard analysis workflows for Eoulsan
+## Tutorials
 
   - [[Analysis of bulk RNA-Seq data|RNASeq]]
   - [[Analysis of bulk RNA-Seq long read data (Nanopore)|NanoporeRNASeq]]
