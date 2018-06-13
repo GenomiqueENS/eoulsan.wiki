@@ -1,6 +1,3 @@
-Single-cell RNA Seq tutorial: 10x Genomics 
-================
-
 This tutorial will guide you through a full analysis of single-cell RNA seq data obtained from 10x Genomics protocol. 
 
 Before starting, you may want to check: 
