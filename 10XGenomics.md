@@ -11,6 +11,15 @@ This tutorial uses an example dataset, supplied by 10x Genomics. You can find ot
 
 This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
+The following is required before going any further:
+*  A dataset (FASTQ files) ;
+*  A reference genome (FASTA file) ;
+*  A transcriptome annotation (GFF, GFF3, or GTF file) ;
+*  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html) ;
+*  A workflow file (XML file) ;
+*  A design file (TXT file).
+
+Here is a concise view of the steps of the workflow:
 | Step | Module | Inputs | Output |
 | -------- | -------- | -------- | -------- |  
 | [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | fastqc | FASTQ (R1, R2)  | _none_ |
@@ -106,15 +115,15 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
 ```XML
 <!-- FastQC of non filtered reads -->
-         	<step id="step1fastqc" skip="false">
-                 	<module>fastqc</module>
+<step id="step1fastqc" skip="false">
+       <module>fastqc</module>
 </step>
 ```
 
 ### Step 3.2: Filter reads
 ```XML
 <!-- Filter reads: remove low quality reads -->
-        	<step id="step2filterreads"  skip="false" discardoutput="asap">
+<step id="step2filterreads"  skip="false" discardoutput="asap">
                 <module>filterreads</module>
                 	<parameters>
             			<parameter>
@@ -132,26 +141,26 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.3: Find cell barcodes whitelist
 ```XML
 <!-- Extract cell barcodes and identify the most likely true barcodes using the 'knee' method. -->
-		<step id="step3whitelist" skip="false" requiredprocs="8">
-                                <module>umiwhitelist</module>
-                                <parameters></parameters>
+<step id="step3whitelist" skip="false" requiredprocs="8">
+       <module>umiwhitelist</module>
+       <parameters></parameters>
 </step>
 ```
 
 ### Step 3.4: Extract cell barcodes and UMI from R1 to R2
 ```XML
 <!-- Extract UMI barcode from a read and add it to the read name, leaving any sample barcode in place.  -->
-                <step id="step4extract" dataproduct="match" skip="false">
-                                <module>umiextract</module>
-                                <parameters></parameters>
+<step id="step4extract" dataproduct="match" skip="false">
+       <module>umiextract</module>
+       <parameters></parameters>
 </step>
 ```
 
 ### Step 3.5: Create STAR index
 ```XML
 <!-- Create STAR index -->
-		<!-- This step may be skipped if needed (long time running). In this case, the step "mapreads" will automatically generate an index. -->
-      	   	<step id="step5createstarindex" skip="false" requiredprocs="8">
+<!-- This step may be skipped if needed (long time running). In this case, the step "mapreads" will automatically generate an index. -->
+<step id="step5createstarindex" skip="false" requiredprocs="8">
                 	<module>starindexgenerator</module>
                  	<parameters>
                          	<!-- The overhang value must be greater than the length of the reads -->
@@ -178,7 +187,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.6: Reads mapping
 ```XML
 <!-- Map reads -->
-         	<step id="step6mapreads" skip="false" discardoutput="asap" requiredprocs="8">
+<step id="step6mapreads" skip="false" discardoutput="asap" requiredprocs="8">
                 	<module>mapreads</module>
                  	<parameters>
                         	 <parameter>
@@ -196,7 +205,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.7: Filter SAM files
 ```XML
 <!-- Quality filter of SAM files -->
-                <step id="step7filtersam"  skip="false">
+<step id="step7filtersam"  skip="false">
                         <module>filtersam</module>
                         <parameters>
                                 <parameter>
@@ -214,7 +223,7 @@ See [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 ### Step 3.8: Assign reads to genes
 ```XML
 <!-- Assign reads to genes -->
-                <step id="step8featurecounts" requiredprocs="8" skip="false">
+<step id="step8featurecounts" requiredprocs="8" skip="false">
                         <module>featurecounts</module>
                         <inputs>
                                 <input>
@@ -232,7 +241,7 @@ See [Multiqc](http://multiqc.info/)
 
 ```XML
 <!-- MutliQC of filtered and mapped reads -->
-        	<step id="step9multiqc" skip="false">
+<step id="step9multiqc" skip="false">
                 	<module>multiqc</module>
                 	<parameters>
                         	<parameter>
@@ -248,7 +257,7 @@ See [Multiqc](http://multiqc.info/)
 ```
 ### Step 3.10: Convert SAM to BAM files
 ```XML
- <step id="step10samtobam" skip="false">
+<step id="step10samtobam" skip="false">
                         <module>sam2bam</module>
                            <inputs>
                                 <input>
@@ -263,7 +272,7 @@ See [Multiqc](http://multiqc.info/)
 ### Step 3.11: Count unique reads per genes and per cell
 ```XML
 <!-- Count UMIs per gene per cell -->                        
-                <step id="step11umicounts" skip="false">
+<step id="step11umicounts" skip="false">
                         <module>umicount</module>
                         <parameters></parameters>
 </step>
