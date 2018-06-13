@@ -153,7 +153,7 @@ The 10x Genomics protocol uses cell barcodes (CB) to identify single cells. Thos
 As an output, you will get knee plots and a whitelist (text file). See the [demo whitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step4whitelist_output) folder for an example output. 
 
 The whitelist contains a list of all the accepted CB. It has four columns:
-- Column 1: "True" CB
+- Column 1: "true" CB
 - Column 2: list of CBs within a edit distance of the "True" CB (in column 1) 
 - Column 3: number of UMI (or reads) assigned to the corresponding "True" CB (in column 1)
 - Column 4: number of UMI (or reads) assigned to the others CBs (in column 2)
