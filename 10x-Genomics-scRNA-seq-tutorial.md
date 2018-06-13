@@ -56,7 +56,7 @@ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/g
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91.gff.bz2
   
 # Step 2: create the design file
-eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2
+eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2
 
 # Step 3: create the workflow file or use an existing one
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/workflow-scnrnaseq-chromium.xml
@@ -104,7 +104,7 @@ Step 2: create the design file
 ------------------------------
 In an empty directory, copy the reads, genome and annotation files, then you can create a design file with the next command:
 ```bash
-eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
+eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2
 ```
 You can modify the design file (`design.txt`) to add additional information. Note that Eoulsan handles automatically compressed files. 
 
