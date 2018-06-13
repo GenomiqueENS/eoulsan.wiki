@@ -9,7 +9,7 @@ Before starting, you may want to check:
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
-The following inputs are required to run a full workflow (you can download those files by following the instructions in this tutorial):
+Some files are required to run a full workflow (you can download those files by following the instructions in this tutorial):
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
