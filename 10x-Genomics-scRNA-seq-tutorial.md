@@ -42,7 +42,7 @@ Here is a concise view of the steps of the workflow:
 # Step 1: get data 
 
 ### FASTQ files
-wget wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/hgmm_100_fastqs.tar
+wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/hgmm_100_fastqs.tar
 tar -xf hgmm_100_fastqs.tar
 mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
