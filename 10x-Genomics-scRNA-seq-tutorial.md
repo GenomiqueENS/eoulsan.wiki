@@ -13,7 +13,6 @@ There are some requirements to run a full workflow (you can download those files
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
-*  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html) ;
 *  A workflow file (XML file) ;
 *  A design file (TXT file).
 
