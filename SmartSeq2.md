@@ -5,9 +5,7 @@ The following is required before going any further:
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
-*  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html) ;
-*  A workflow file (XML file) ;
-*  A design file (TXT file).
+*  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html).
 
 Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). The normalization and cell quality control steps as well as the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with the [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now [12th June, 2018], the 10x expression files aren't compatible yet with the tools implemented in Eoulsan).
 
@@ -16,8 +14,8 @@ Processing SMART-seq2 data (from read filtering to gene expression counting) is 
 | Samples' quality check with FastQC | [fastqc](http://outils.genomique.biologie.ens.fr/eoulsan2/module-fastqc.html) | FASTQ | HTML |
 | Filter raw FASTQ files | [filterreads](http://outils.genomique.biologie.ens.fr/eoulsan2/module-filterreads.html) | FASTQ  | FASTQ |
 | Map the reads using STAR | [mapreads](http://outils.genomique.biologie.ens.fr/eoulsan2/module-mapreads.html) | FASTQ  | SAM |
-| Remove unmapped and multimatched SAM entries | [filtersam](http://outils.genomique.biologie.ens.fr/eoulsan2/module-filteralignments.html) | SAM  | SAM |
-| Count aligments with HTSeq-count | [expression](http://outils.genomique.biologie.ens.fr/eoulsan2/module-expression.html) | SAM | TSV |
+| Remove unmapped and multimapped reads | [filtersam](http://outils.genomique.biologie.ens.fr/eoulsan2/module-filteralignments.html) | SAM  | SAM |
+| Count alignments with HTSeq-count | [expression](http://outils.genomique.biologie.ens.fr/eoulsan2/module-expression.html) | SAM | TSV |
 | Merge expression matrices (1 per cell) into one "genes x cells" matrix | [matrixcreator](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Matrix-Creator) | TSV | TSV |
 | Aggregate quality checking with MultiQC | [multiqc](http://outils.genomique.biologie.ens.fr/eoulsan2/module-multiqc.html) | LOG | HTML |
 | Extract cells' metadata | [reducer](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) | TXT | TSV |
@@ -48,17 +46,16 @@ $ eoulsan.sh exec workflow-local.xml design.txt
 
 Step 1: getting the data
 --------------------------
-We provide in this section some sample files to test an Eoulsan single-cell RNA seq workflow on SMART-seq2 data. [INFO on DATASET]. To download it: 
-```bash
-$ wget
-```
-
-For clarity and less clutter, the reads should be put in a separate folder (called "data" here).
+We provide in this section some sample files to test an Eoulsan single-cell RNA-seq workflow on SMART-seq2 data. [INFO on DATASET]. To download it: 
 ```bash
 $ mkdir data
-$ cat  > 
-$ cat  > 
+$ cd data
+$ wget
+$ cd ..
 ```
+
+For clarity and less clutter, the reads are stored in a separate folder (named "data" here).
+
 
 Step 2: create the design file
 ------------------------------
@@ -66,15 +63,16 @@ You can create a design file with the following command:
 ```bash
 $ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
 ```
-You can modify the design file (`design.txt`) to add additional information. Note: Eoulsan automatically handles compressed files.
+You can modify the `design.txt` file to add additional information.
+Note: Eoulsan automatically handles compressed files.
 
 Step 3: create the workflow file
 --------------------------------
-To create a workflow file, the best solution is to reuse an existing one and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can also download it with the following command:
+To create a workflow file, the best solution is to reuse an existing one and adapt it to your needs. You can copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml). You can download it with the following command:
 ```bash
 $ wget https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml
 ```
-The workflow file contains the list of the steps that will be executed by Eoulsan. Each step has parameters and is related to a module to be executed. For each step you can change, add or remove parameters as well as inputs (although Eoulsan takes as input the previous step's output). Parameters are specific to a module, check the [documentation](http://outils.genomique.biologie.ens.fr/eoulsan2/modules.html) of the built-in modules for the list of available parameters.
+The workflow file contains the list of steps executed by Eoulsan. Each step has parameters and is related to a module to be executed. For each step you can change, add or remove parameters as well as inputs (although Eoulsan takes as input the previous step's output). Parameters are specific to a module, check the [documentation](http://outils.genomique.biologie.ens.fr/eoulsan2/modules.html) of the built-in modules for the list of available parameters.
 
 ### Step 3.1: FastQC
 See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
