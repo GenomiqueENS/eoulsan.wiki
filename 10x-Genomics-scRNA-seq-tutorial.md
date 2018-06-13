@@ -154,8 +154,8 @@ As an output, you will get knee plots and a whitelist (text file). See the [demo
 
 The whitelist contains a list of all the accepted CB. It has four columns:
 - Column 1: "true" CB
-- Column 2: list of CBs within a edit distance of the "True" CB (in column 1) 
-- Column 3: number of UMI (or reads) assigned to the corresponding "True" CB (in column 1)
+- Column 2: list of CBs within a edit distance of the "true" CB (in column 1) 
+- Column 3: number of UMI (or reads) assigned to the corresponding "true" CB (in column 1)
 - Column 4: number of UMI (or reads) assigned to the others CBs (in column 2)
 
 E.g:
