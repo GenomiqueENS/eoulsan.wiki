@@ -16,8 +16,8 @@ Processing SMART-seq2 data (from read filtering to gene expression counting) is 
 | Map the reads using STAR | [mapreads](http://outils.genomique.biologie.ens.fr/eoulsan2/module-mapreads.html) | FASTQ  | SAM |
 | Remove unmapped and multimapped reads | [filtersam](http://outils.genomique.biologie.ens.fr/eoulsan2/module-filteralignments.html) | SAM  | SAM |
 | Count alignments with HTSeq-count | [expression](http://outils.genomique.biologie.ens.fr/eoulsan2/module-expression.html) | SAM | TSV |
-| Merge expression matrices (1 per cell) into one "genes x cells" matrix | [matrixcreator](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Matrix-Creator) | TSV | TSV |
 | Aggregate quality checking with MultiQC | [multiqc](http://outils.genomique.biologie.ens.fr/eoulsan2/module-multiqc.html) | LOG | HTML |
+| Merge expression matrices (1 per cell) into one "genes x cells" matrix | [matrixcreator](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Matrix-Creator) | TSV | TSV |
 | Extract cells' metadata | [reducer](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) | TXT | TSV |
 | Extract features' metadata | [featuresmetadataextractor](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Features-Metadata-Extractor) | GFF, GFF3, or GTF | TSV |
 | Filter bad quality cells | [saturation-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) | TSV | TSV |
@@ -274,14 +274,14 @@ A genome viewer software can also be used to check if the reads align mainly to 
 ### Step 3.10: Prepare files for downstream analysis 
 ```XML
 <!-- Merge expression matrices -->
-    <step discardoutput="NO" id="mergeMatrices" skip="false">
+    <step discardoutput="NO" id="step10aMergeMatrices" skip="false">
       <name>matrixcreator</name>
       <inputs/>
       <parameters/>
     </step>
 
 <!-- Extract cellular metadata -->
-    <step discardoutput="NO" id="extractCellMetadata" skip="false">
+    <step discardoutput="NO" id="step10bExtractCellMetadata" skip="false">
       <name>reducer</name>
       <inputs/>
       <parameters/>
@@ -291,7 +291,7 @@ A genome viewer software can also be used to check if the reads align mainly to 
 The parameters set here should correspond to the ones set for expression counting.
 ```XML
 <!-- Extract feature metadata -->
-    <step discardoutput="NO" id="extractFeatureMetadata" skip="false">
+    <step discardoutput="NO" id="step10cExtractFeatureMetadata" skip="false">
       <name>featuresmetadataextractor</name>
       <inputs/>
       <parameters>
@@ -318,3 +318,23 @@ The parameters set here should correspond to the ones set for expression countin
       </parameters>
     </step>
 ```
+
+### Step 3.11: Filter bad quality cell (saturation curve)
+[More parameters](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) are available for the model fitting and threshold setting (minimum number of reads for a feature to be considered unique, saturation level, proportion of reads mapping to mitochondrial DNA or exogenous DNA).
+```XML
+<!-- Merge expression matrices -->
+    <step discardoutput="NO" id="step11filterCells" skip="false">
+      <name>saturation-filtering</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+          <name>n_cores</name>
+          <value>8</value>
+        </parameter>
+      </parameters>
+    </step>
+```
+
+The outputs of the two last steps will be used for the subsequent normalization and downstream analysis which require fine-tuning (eg, in the absence of spike-in RNA, step 12 can be completed), hence their absence from the present workflow.
+
+### Step 3.12: normalization on pooled counts for multiple cells
