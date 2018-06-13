@@ -80,10 +80,10 @@ mkdir data
 cat fastqs/hgmm_100_S1_L00?_R1_001.fastq.gz > data/hgmm_R1.fastq.gz;
 cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
 ```
-Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26bp. This corresponds to the cell barcode's 16bp, followed by the UMI's 10 bp. In the R2, you will find reads that are 98bp long. See [10x Genomics support](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) for more information on these reads length. 
+Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26 bases. This corresponds to the cell barcode's 16 bases, followed by the UMI's 10 bases. In the R2, you will find reads that are 98 bases long. See [10x Genomics support](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) for more information on these reads length. 
 
 ```bash
-# R1: cell barcodes (16bp) + UMI (10bp)
+# R1: cell barcodes (16 nt) + UMI (10 nt)
 $ zcat hgmm_R1.fastq.gz | head -n 4
 @ST-K00126:308:HFLYFBBXX:1:1101:25834:1173 1:N:0:NACCACCA
 NGGGTCAGTCTAGTGTGGCGATTCAC                                
@@ -92,7 +92,7 @@ NGGGTCAGTCTAGTGTGGCGATTCAC
 ```
 
 ```bash
-# R2: read (98 bp)
+# R2: read (98 nt)
 $ zcat hgmm_R2.fastq.gz | head -n 4
 @ST-K00126:308:HFLYFBBXX:1:1101:25834:1173 2:N:0:NACCACCA
 NGAAGCTGCATGAATGTAATCAACATTCCAACTGGAGCTCTCATTTGCTTGTCCTCTTTGCCTTCGGTAATATGTATAAACTTACATCACGACTTTCT
