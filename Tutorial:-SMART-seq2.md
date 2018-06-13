@@ -7,7 +7,7 @@ The following is required before going any further:
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
 *  An installed copy of [Eoulsan](http://outils.genomique.biologie.ens.fr/eoulsan/installing.html).
 
-Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). The normalization and cell quality control steps as well as the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with the [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now [12th June, 2018], the 10x expression files aren't compatible yet with the tools implemented in Eoulsan).
+Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). The normalization and cell quality control steps as well as the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with the [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now [12th June, 2018], the 10x-derived expression files aren't compatible yet with the tools implemented in Eoulsan, downstream analysis should be done directly in R).
 
 | Step | Module used | Inputs | Output |
 | -------- | -------- | --------  | -------- |
@@ -319,10 +319,10 @@ The parameters set here should correspond to the ones set for expression countin
     </step>
 ```
 
-### Step 3.11: Filter bad quality cell (saturation curve)
+### Step 3.11: Filter bad quality cells (saturation curve)
 [More parameters](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) are available for the model fitting and threshold setting (minimum number of reads for a feature to be considered unique, saturation level, proportion of reads mapping to mitochondrial DNA or exogenous DNA).
 ```XML
-<!-- Merge expression matrices -->
+<!-- Filter bad quality cells -->
     <step discardoutput="NO" id="step11filterCells" skip="false">
       <name>saturation-filtering</name>
       <inputs/>
@@ -335,6 +335,27 @@ The parameters set here should correspond to the ones set for expression countin
     </step>
 ```
 
-The outputs of the two last steps will be used for the subsequent normalization and downstream analysis which require fine-tuning (eg, in the absence of spike-in RNA, step 12 can be completed), hence their absence from the present workflow.
+The outputs of the two last steps (10abc and 11) will be used for the subsequent normalization and downstream analysis which require fine-tuning depending on the analysis' objective and the experimental conditions (eg, in the absence of spike-in RNA, step 12 can be completed), hence their absence from the present workflow. They should be included in the second workflow file if the analysis is completed with Eoulsan
 
 ### Step 3.12: normalization on pooled counts for multiple cells
+```XML
+<!-- Filter bad quality cells -->
+    <step discardoutput="NO" id="step12pooledNormalization" skip="false">
+      <name>scpoolednormalization</name>
+      <inputs/>
+      <parameters>
+        <parameter>
+           <name>mode</name>
+           <value>Endogenous</value>
+         </parameter>
+         <parameter>
+           <name>precluster</name>
+           <value>False</value>
+         </parameter>
+         <parameter>
+           <name>cell_cycle</name>
+           <value>False</value>
+         </parameter>
+      </parameters>
+    </step>
+```
