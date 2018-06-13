@@ -9,6 +9,9 @@ Before starting, you may want to check:
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
+
+You can find a [10x Genomics workflow demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo) in the [single cell dedicated GitHub](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq). 
+
 There are some requirements to run a full workflow (you can download those files by following the instructions in this tutorial). You would need:
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
@@ -34,8 +37,6 @@ Here is a concise view of the steps of the workflow:
 | [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-311-count-unique-reads-per-genes-and-per-cell) | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) | BAM | TSV | 
 
 \* Optional steps
-
-You can find a [10x Genomics workflow demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo) in the [single cell dedicated GitHub](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq). 
 
 
 # Short version
