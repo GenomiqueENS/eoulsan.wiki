@@ -62,7 +62,7 @@ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2
 wget ???
 
 # Step 4: launch the analysis
-eoulsan.sh exec workflow-local.xml design.txt
+eoulsan.sh exec workflow.xml design.txt
 ```
 
 # Long version
@@ -301,7 +301,7 @@ Step 4: launch the analysis
 ---------------------------
 Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
 ```bash
-eoulsan.sh exec workflow-local.xml design.txt
+eoulsan.sh exec workflow.xml design.txt
 ```
 
 Before starting the analysis, Eoulsan will check if:
