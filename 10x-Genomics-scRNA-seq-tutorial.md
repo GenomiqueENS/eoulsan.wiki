@@ -121,6 +121,7 @@ This step returns a HTML report on the sequencing reads quality. FastQC provides
 You can add this step before and after any step that manipulate raw sequencing reads (FASTQ, BAM, SAM) to check the data quality (before or after filtering). To get a typical output of this report within Eoulsan workflow, see the [demo fastqc](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step1fastqc_output) folder.
 
 ### Step 3.2: Filter reads
+This step filters sequencing reads taken as inputs. It can trim polyN read tails, remove reads with a short length and discard reads with bad base quality mean. For more information, see the [filterreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html) module documentation.
 ```XML
 <!-- Filter reads: remove low quality reads -->
 <step id="step2filterreads"  skip="false" discardoutput="asap">
@@ -137,8 +138,11 @@ You can add this step before and after any step that manipulate raw sequencing r
               		</parameters>
 </step>
 ```
+In this example, the parameter _illumnaid_ means that you will remove all reads that do not pass the Illumina filters. The _quality.threshold_ parameters refers to the minimal [phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score) allowed to keep the reads (considered as good quality reads). A phred score of 30, such as in this example, means that there is a probability of 1/1000 for a base to be incorrectly identified.  
 
 ### Step 3.3: Find cell barcodes whitelist
+The 10x Genomics protocol uses cell barcodes (CB) to identify single cells. Those barcodes are short nucleotide sequences (16 bases long). In the experiment there will be much more CB than there are cells (factor *10 to *1000). We thus need a way to identify the "true" CB, to identify those that can be assigned to real cells. UMI-tools whitelist detect these "true" CB with the common "knee" method, by taking the top most abundant CB. Knee-plots are produced as output. For more details on this method, see this [blog post](https://cgatoxford.wordpress.com/2017/05/18/estimating-the-number-of-true-cell-barcodes-in-single-cell-rna-seq/). 
+
 ```XML
 <!-- Extract cell barcodes and identify the most likely true barcodes using the 'knee' method. -->
 <step id="step3whitelist" skip="false" requiredprocs="8">
