@@ -24,7 +24,7 @@ Here is a concise view of the steps of the workflow:
 
 | Step | Module | Inputs | Output |
 | -------- | -------- | -------- | -------- |  
-| [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | [fastqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-fastqc.html) | FASTQ (R1, R2)  | _none_ |
+| [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | [fastqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-fastqc.html) | FASTQ (R1, R2)  | HTML |
 | [Filter reads](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-32-filter-reads)* | [filterreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html) | FASTQ (R1, R2)| FASTQ (R1, R2) | 
 | [Find cell barcodes whitelist](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-33-find-cell-barcodes-whitelist) | [umiwhitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-whitelist) | FASTQ (R1)  | TXT | 
 | [Extract CB/UMI from R1 to R2](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-34-extract-cell-barcodes-and-umi-from-r1-to-r2) | [umiextract](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-extract) |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
