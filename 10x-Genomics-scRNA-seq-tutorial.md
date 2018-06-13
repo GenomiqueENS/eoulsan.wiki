@@ -23,15 +23,15 @@ Here is a concise view of the steps of the workflow:
 | -------- | -------- | -------- | -------- |  
 | [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-31-fastqc)* | [fastqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-fastqc.html) | FASTQ (R1, R2)  | HTML |
 | [Filter reads](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-32-filter-reads)* | [filterreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html) | FASTQ (R1, R2)| FASTQ (R1, R2) | 
-| [Find cell barcodes whitelist](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-33-find-cell-barcodes-whitelist) | [umiwhitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-whitelist) | FASTQ (R1)  | TXT | 
-| [Extract CB/UMI from R1 to R2](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-34-extract-cell-barcodes-and-umi-from-r1-to-r2) | [umiextract](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-extract) |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
-| [Create STAR index](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-35-create-star-index)* | [starindexgenerator](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-createstarmapperindex.html)| FASTQ (R2) | Star index | 
-| [Reads mapping](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-36-reads-mapping) | [mapreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-mapreads.html) | FASTQ (R2) | BAM |
+| [Find cell barcodes whitelist](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-33-find-cell-barcodes-whitelist) | [umiwhitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-whitelist) | FASTQ (R1)  | TXT | 
+| [Extract CB/UMI from R1 to R2](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-34-extract-cell-barcodes-and-umi-from-r1-to-r2) | [umiextract](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-extract) |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
+| [Create STAR index](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-35-create-star-index)* | [starindexgenerator](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-createstarmapperindex.html)| FASTQ (R2) | Star index | 
+| [Reads mapping](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-36-reads-mapping) | [mapreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-mapreads.html) | FASTQ (R2) | BAM |
 | [Multiqc](http://multiqc.info/)* | [multiqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-multiqc.html) | Log files | HTML | 
-| [Filter SAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-37-filter-sam-files)* | [filtersam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filteralignments.html) | SAM | SAM | 
-| [Assign reads to genes](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-38-assign-reads-to-genes) | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) | BAM + GTF | BAM | 
-| [Convert SAM to BAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-310-convert-sam-to-bam-files) | [sam2bam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-sam2bam.html) | SAM | BAM | 
-| [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics#step-311-count-unique-reads-per-genes-and-per-cell) | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) | BAM | TSV | 
+| [Filter SAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-37-filter-sam-files)* | [filtersam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filteralignments.html) | SAM | SAM | 
+| [Assign reads to genes](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-38-assign-reads-to-genes) | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) | BAM + GTF | BAM | 
+| [Convert SAM to BAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-310-convert-sam-to-bam-files) | [sam2bam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-sam2bam.html) | SAM | BAM | 
+| [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-311-count-unique-reads-per-genes-and-per-cell) | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) | BAM | TSV | 
 
 \* Optional steps
 
@@ -118,7 +118,7 @@ This step returns a HTML report on the sequencing reads quality. FastQC provides
        <module>fastqc</module>
 </step>
 ```
-You can add this step before and after any step that manipulate raw sequencing reads (FASTQ, BAM, SAM) to check the data quality (before or after filtering). To get a typical output of this report within Eoulsan workflow, see the [demo fastqc folder](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step1fastqc_output)
+You can add this step before and after any step that manipulate raw sequencing reads (FASTQ, BAM, SAM) to check the data quality (before or after filtering). To get a typical output of this report within Eoulsan workflow, see the [demo fastqc](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step1fastqc_output) folder.
 
 ### Step 3.2: Filter reads
 ```XML
