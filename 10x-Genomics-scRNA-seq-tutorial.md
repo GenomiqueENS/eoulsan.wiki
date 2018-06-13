@@ -62,7 +62,7 @@ eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/workflow-scnrnaseq-chromium.xml
 
 # Step 4: launch the analysis
-eoulsan.sh exec workflow.xml design.txt
+eoulsan.sh exec workflow-scnrnaseq-chromium.xml design.txt
 ```
 
 # Long version
@@ -311,7 +311,7 @@ Step 4: launch the analysis
 ---------------------------
 Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
 ```bash
-eoulsan.sh exec workflow.xml design.txt
+eoulsan.sh exec workflow-scnrnaseq-chromium.xml design.txt
 ```
 
 Before starting the analysis, Eoulsan will check if:
