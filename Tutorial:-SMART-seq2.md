@@ -28,12 +28,16 @@ Processing SMART-seq2 data (from read filtering to gene expression counting) is 
 ```bash
 
 # Step 1: download the data
-$ wget && \
-  wget genome.fasta.bz2 && \
-  wget annotation.gff.bz2
+$ mkdir data
+$ cd data
+$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-smartseq2/smartseq2.tar
+$ tar -xvf smartseq2.tar
+$ cd ..
+$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.fasta.bz2 && \
+  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.gtf.bz2
   
 # Step 2: create the design file
-$ eoulsan.sh createdesign *.fq.bz2 genome.fasta.bz2 annotation.gff.bz2
+$ eoulsan.sh createdesign ./data/*.fq.bz2 mm10ens91.fasta.bz2 mm10ens91.gtf.bz2
 
 # Step 3: create the workflow file or use an existing one
 $ wget 
@@ -44,18 +48,20 @@ $ eoulsan.sh exec workflow-local.xml design.txt
 
 # Long version
 
-Step 1: getting the data
+Step 1: downloading the data
 --------------------------
-We provide in this section some sample files to test an Eoulsan single-cell RNA-seq workflow on SMART-seq2 data. [INFO on DATASET]. To download it: 
+In this section, some sample files are provided to test an Eoulsan single-cell RNA-seq workflow on SMART-seq2 data. The data corresponds to mouse dendritic cells (including dendritic cells' precusors, macrophage and dendritic cells' precursors). To download it: 
 ```bash
 $ mkdir data
 $ cd data
-$ wget
+$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-smartseq2/smartseq2.tar
+$ tar -xvf smartseq2.tar
 $ cd ..
+$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.fasta.bz2 && \
+  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.gtf.bz2
 ```
 
 For clarity and less clutter, the reads are stored in a separate folder (named "data" here).
-
 
 Step 2: create the design file
 ------------------------------
@@ -63,7 +69,7 @@ You can create a design file with the following command:
 ```bash
 $ eoulsan.sh createdesign -p data/*.fastq.gz genome.fasta.bz2 annotation.gff.bz2 annotation.gtf.bz2
 ```
-You can modify the `design.txt` file to add additional information.
+You can modify the `design.txt` file to add additional information about known cell types or markers.
 Note: Eoulsan automatically handles compressed files.
 
 Step 3: create the workflow file
@@ -76,7 +82,6 @@ The workflow file contains the list of steps executed by Eoulsan. Each step has 
 
 ### Step 3.1: FastQC
 See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
-
 ```XML
 <!-- FastQC of unfiltered reads -->
     <step discardoutput="NO" id="step1unfilteredFastQC" skip="false">
