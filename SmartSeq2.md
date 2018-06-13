@@ -219,7 +219,7 @@ A genome viewer software can also be used to check if the reads align mainly to 
     </step>
 ```
 
-### Step 3.9: Expression couting 
+### Step 3.8: Expression couting 
 ```XML
 <!-- Expression counting with HTSeq-count -->
     <step discardoutput="NO" id="step8expression" skip="false">
