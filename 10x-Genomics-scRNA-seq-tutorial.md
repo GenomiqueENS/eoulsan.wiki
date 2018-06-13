@@ -67,7 +67,7 @@ eoulsan.sh exec workflow.xml design.txt
 
 # Long version
 
-Step 1: obtaining the data
+Step 1: get data
 --------------------------
 We provide in this section some samples files to test Eoulsan single-cell RNA seq workflow on 10x Genomics data. The dataset is from a 10x Genomics experiment of a mixture of 100 cells from human and mouse. To download it: 
 ```bash
@@ -83,11 +83,21 @@ cat fastqs/hgmm_100_S1_L00?_R2_001.fastq.gz > data/hgmm_R2.fastq.gz;
 Let's have a look at the content of the reads files.  In the R1, you will see that the reads have a length of 26bp. This corresponds to the cell barcode's 16bp, followed by the UMI's 10 bp. In the R2, you will find reads that are 98bp long. See [10x Genomics support](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&uact=8&ved=0ahUKEwj5ouDc8MvbAhVHKVAKHb4ZDrgQFghDMAE&url=https%3A%2F%2Fcommunity.10xgenomics.com%2Fitefe54628%2Fattachments%2Fitefe54628%2Fsingle-cell-forum%2F37%2F1%2FCG000080_10x_Technical%2520Note_Base%2520Composition%2520SC3%2520v2.pdf&usg=AOvVaw0UKZg1jCEIuSWDzvD8Z_uq) for more information on these reads length. 
 
 ```bash
-cd data
 # R1: cell barcodes (16bp) + UMI (10bp)
-zcat hgmm_R1.fastq.gz | head 
+$ zcat hgmm_R1.fastq.gz | head -n 4
+@ST-K00126:308:HFLYFBBXX:1:1101:25834:1173 1:N:0:NACCACCA
+NGGGTCAGTCTAGTGTGGCGATTCAC                                
++
+#AAFFJJJJJJJJJJJJJJJJJJJJJ
+```
+
+```bash
 # R2: read (98 bp)
-zcat hgmm_R2.fastq.gz | head 
+$ zcat hgmm_R2.fastq.gz | head -n 4
+@ST-K00126:308:HFLYFBBXX:1:1101:25834:1173 2:N:0:NACCACCA
+NGAAGCTGCATGAATGTAATCAACATTCCAACTGGAGCTCTCATTTGCTTGTCCTCTTTGCCTTCGGTAATATGTATAAACTTACATCACGACTTTCT
++
+#<-7AAAA7FF<JFJJFJJF-AJAJ----AAA<--A<77-7----7---7A<--7-7------7--77AFFJAA<A<F7F<7<FAJAFF<7FFF77<A
 ```
 
 Step 2: create the design file
