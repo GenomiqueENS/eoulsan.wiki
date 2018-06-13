@@ -141,7 +141,7 @@ This step filters sequencing reads taken as inputs. It can trim polyN read tails
 In this example, the parameter _illumnaid_ means that you will remove all reads that do not pass the Illumina filters. The _quality.threshold_ parameters refers to the minimal [phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score) allowed to keep the reads (considered as good quality reads). A phred score of 30, such as in this example, means that there is a probability of 1/1000 for a base to be incorrectly identified.  
 
 ### Step 3.3: Find cell barcodes whitelist
-The 10x Genomics protocol uses cell barcodes (CB) to identify single cells. Those barcodes are short nucleotide sequences (16 bases long). In the experiment there will be much more CB than there are cells (factor *10 to *1000). We thus need a way to identify the "true" CB, to identify those that can be assigned to real cells. UMI-tools whitelist detect these "true" CB with the common "knee" method, by taking the top most abundant CB. Knee-plots are produced as output. For more details on this method, see this [blog post](https://cgatoxford.wordpress.com/2017/05/18/estimating-the-number-of-true-cell-barcodes-in-single-cell-rna-seq/). 
+The 10x Genomics protocol uses cell barcodes (CB) to identify single cells. Those barcodes are short nucleotide sequences (16 bases long). In the experiment there will be much more CB than there are cells (factor x10 to x1000). We thus need a way to identify the "true" CB, to identify those that can be assigned to real cells. UMI-tools whitelist detect these "true" CB with the common knee method, by taking the top most abundant CB. For more details on this method, see this [blog post](https://cgatoxford.wordpress.com/2017/05/18/estimating-the-number-of-true-cell-barcodes-in-single-cell-rna-seq/). 
 
 ```XML
 <!-- Extract cell barcodes and identify the most likely true barcodes using the 'knee' method. -->
@@ -150,6 +150,21 @@ The 10x Genomics protocol uses cell barcodes (CB) to identify single cells. Thos
        <parameters></parameters>
 </step>
 ```
+As an output, you will get knee plots and a whitelist (text file). See the [demo whitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo/10xGenomics/output/step4whitelist_output) folder for an example output. 
+
+The whitelist contains a list of all the accepted CB. It has four columns:
+- Column 1: "True" CB
+- Column 2: list of CBs within a edit distance of the "True" CB (in column 1) 
+- Column 3: number of UMI (or reads) assigned to the corresponding "True" CB (in column 1)
+- Column 4: number of UMI (or reads) assigned to the others CBs (in column 2)
+
+E.g:
+```bash
+$ head -n 2 whitelist.txt
+AAAGATGAGAAACGAG     AAAAATGAGAAACGAG,AAACATGAGAAACGAG,...     46467	 4,5,...
+AAAGCAAGTACCTACA     AAAACAAGTACCTACA,AAACCAAGTACCTACA,...     31947     2,3,...
+```
+
 
 ### Step 3.4: Extract cell barcodes and UMI from R1 to R2
 ```XML
