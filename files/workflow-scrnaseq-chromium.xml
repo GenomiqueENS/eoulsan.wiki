@@ -120,7 +120,7 @@
             <parameters>
                 <parameter>
                     <name>reports</name>
-                    <value>fastqc,mapreads,expression</value>
+                    <value>fastqc,mapreads,featurecounts</value>
                 </parameter>
                 <parameter>
                     <name>use.docker</name>
