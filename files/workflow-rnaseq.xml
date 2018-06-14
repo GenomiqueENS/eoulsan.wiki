@@ -1,0 +1,368 @@
+<analysis>
+    <formatversion>1.0</formatversion>
+    
+    <!-- The steps of the workflow -->
+    <steps>
+
+        
+        <!-- Create a custom STAR index using feature annotation -->
+        <step skip="false">
+            <module>starindexgenerator</module>
+            <parameters>
+                
+                <!-- The overhang value must be greater than the length of the reads -->
+                <parameter>
+                    <name>overhang</name>
+                    <value>100</value>
+                </parameter>
+                
+                <!-- Use a feature annotation file -->
+                <parameter>
+                    <name>use.gtf.file</name>
+                    <value>true</value>
+                </parameter>
+                
+                <!-- The format of feature file is GFF -->
+                <parameter>
+                    <name>features.file.format</name>
+                    <value>gff</value>
+                </parameter>
+                
+                <!-- The name of the feature for exon is "exon" in the feature annotation file -->
+                <parameter>
+                    <name>gtf.feature.exon</name>
+                    <value>exon</value>
+                </parameter>
+                
+                <!-- For each exon feature we can get the transcript Id using the "Parent" tag -->
+                <parameter>
+                    <name>gtf.tag.exon.parent.transcript</name>
+                    <value>Parent</value>
+                </parameter>
+            </parameters>
+        </step>
+
+        
+        <!-- FastQC of raw reads -->
+        <step id="rawfastqc" skip="false">
+            <module>fastqc</module>
+        </step>
+
+        
+        <!-- Remove adapters with Trim Galore!/cutadapt -->
+        <!--step skip="false" discardoutput="asap">
+            <module>trimadapt</module>
+            <parameters>
+                <parameter>
+                    <name>quality</name>
+                    <value>20</value>
+                </parameter>
+                <parameter>
+                    <name>error</name>
+                    <value>0.1</value>
+                </parameter>
+                <parameter>
+                    <name>stringency</name>
+                    <value>1</value>
+                </parameter>
+                <parameter>
+                    <name>length</name>
+                    <value>20</value>
+                </parameter>
+                <parameter>
+                    <name>is.paired</name>
+                    <value>no</value>
+                </parameter>
+            </parameters>
+        </step-->
+
+        
+        <!-- Filter reads -->
+        <step skip="false" discardoutput="asap">
+            <module>filterreads</module>
+            <parameters>
+                
+                <!-- Remove all the read that do not pass Illumina QC -->
+                <parameter>
+                    <name>illuminaid</name>
+                    <value></value>
+                </parameter>
+                
+                <!-- Remove polyN tails of the reads -->
+                <parameter>
+                    <name>trimpolynend</name>
+                    <value></value>
+                </parameter>
+                
+                <!-- Remove reads with length lower than 40 -->
+                <parameter>
+                    <name>length.minimal.length.threshold</name>
+                    <value>40</value>
+                </parameter>
+                
+                <!-- Remove reads with mean QScore < 30 -->
+                <parameter>
+                    <name>quality.threshold</name>
+                    <value>30</value>
+                </parameter>
+            </parameters>
+        </step>
+
+        
+        <!-- Mapping of the reads -->
+        <step skip="false" discardoutput="asap">
+            <module>mapreads</module>
+            <parameters>
+                
+                <!-- Use use STAR as mapper -->
+                <parameter>
+                    <name>mapper</name>
+                    <value>star</value>
+                </parameter>
+
+                <!-- The version of STAR to use is 2.5.2b -->
+                <parameter>
+                    <name>mapper.version</name>
+                    <value>2.5.2b</value>
+                </parameter>
+                
+                <!-- We define here the additional STAR parameter (keep unmap read in SAM output) -->
+                <parameter>
+                    <name>mapper.arguments</name>
+                    <value>--outSAMunmapped Within</value>
+                </parameter>
+            </parameters>
+        </step>
+
+
+        <!-- Filtering of the SAM alignments -->
+        <step skip="false" discardoutput="asap">
+            <module>filtersam</module>
+            <parameters>
+                
+                <!-- Remove the unmap entries in the files -->
+                <parameter>
+                    <name>removeunmapped</name>
+                    <value>true</value>
+                </parameter>
+                
+                <!-- Remove the multimaches alignments -->
+                <parameter>
+                    <name>removemultimatches</name>
+                    <value>true</value>
+                </parameter>
+                
+            </parameters>
+        </step> 
+
+        
+        <!-- Convert SAM to BAM file and sort the BAM file by coordinate -->
+        <step skip="false">
+            <module>sam2bam</module>
+            <parameters>
+                
+                <!-- Compression level of the BAM file -->
+                <parameter>
+                    <name>compression.level</name>
+                    <value>5</value>
+                </parameter>
+                
+            </parameters>
+        </step>
+
+        
+        <!-- Create Bedgraph files from the BAM files -->
+        <step dataproduct="match" skip="false">
+            <module>bam2bedgraph</module>
+            <parameters/>
+        </step>
+
+        
+        <!-- Compute expression -->
+        <step skip="false">
+            <module>expression</module>
+            <parameters>
+                
+                <!-- We use the fast Java implementation of htseq-count to perform the counting -->
+                <parameter>
+                    <name>counter</name>
+                    <value>htseq-count</value>
+                </parameter>
+                
+                <!-- The input feature annotation file is in GTF format -->
+                <parameter>
+                    <name>features.file.format</name>
+                    <value>gtf</value>
+                </parameter>
+                
+                <!-- The feature type to use is "exon", we count by exon -->
+                <parameter>
+                    <name>genomic.type</name>
+                    <value>exon</value>
+                </parameter>
+                
+                <!-- We aggregate the counts by genes -->
+                <parameter>
+                    <name>attribute.id</name>
+                    <value>gene_id</value>
+                </parameter>
+                
+                <!-- The library was oriented -->
+                <parameter>
+                    <name>stranded</name>
+                    <value>yes</value>
+                </parameter>
+                
+                <!-- The use the union mode as overlap mode -->
+                <parameter>
+                    <name>overlap.mode</name>
+                    <value>union</value>
+                </parameter>
+                
+                <!-- We do not remove ambiguous cases -->
+                <parameter>
+                    <name>remove.ambiguous.cases</name>
+                    <value>false</value>
+                </parameter>
+                
+            </parameters>
+        </step>
+
+        
+        <!-- MultiQC -->
+        <step skip="false">
+            <module>multiqc</module>
+            <parameters>
+                
+                <!-- MultiQC will contain reports from FastQC, STAR and HTSeq-count -->
+                <parameter>
+                    <name>reports</name>
+                    <value>fastqc,mapreads,expression</value>
+                </parameter>
+                
+                <!-- Docker is required to launch this step -->
+                <parameter>
+                    <name>use.docker</name>
+                    <value>true</value>
+                </parameter>
+                
+            </parameters>
+        </step>
+
+        
+        <!-- Convert expression files to XLSX files -->
+        <step skip="false">
+            <module>expressionresultsannotation</module>
+            <parameters>
+                
+                <!-- Select the output of the step, ODS and TSV format are also supported -->
+                <parameter>
+                    <name>output.format</name>
+                    <value>xlsx</value>
+                </parameter>
+                
+            </parameters>
+        </step>
+
+        
+        <!-- Differential analysis with DESeq 1 -->
+        <!--step skip="false">
+            <module>normalization</module>
+            <parameters />
+        </step-->
+
+        
+        <!-- Differential analysis with DESeq 1 -->
+        <!--step skip="false">
+            <module>diffana</module>
+            <parameters>
+                <parameter>
+                    <name>disp.est.method</name>
+                    <value>pooled</value>
+                </parameter>
+                <parameter>
+                    <name>disp.est.sharing.mode</name>
+                    <value>maximum</value>
+                </parameter>
+                    <parameter>
+                    <name>disp.est.fit.type</name>
+                    <value>parametric</value>
+                </parameter>
+            </parameters>
+        </step-->
+
+        
+        <!-- Normalization and differential analysis with DESeq 2 -->
+        <step skip="false">
+            <module>deseq2</module>
+            <parameters>
+                
+                <!-- Define the size factor type to ratio -->
+                <parameter>
+                    <name>size.factors.type</name>
+                    <value>ratio</value>
+                </parameter>
+                
+                <!-- Use Wald as statistical test -->
+                <parameter>
+                    <name>statistical.test</name>
+                    <value>Wald</value>
+                </parameter>
+                
+                <!-- Use parametric as fit type -->
+                <parameter>
+                    <name>fit.type</name>
+                    <value>parametric</value>
+                </parameter>
+                
+                <!-- Use Docker to execute this step -->
+                <parameter>
+                    <name>r.execution.mode</name>
+                    <value>docker</value>
+                </parameter>
+            </parameters>
+        </step>
+
+        
+        <!-- Convert ourput of the differential analysis step to XLSX files -->
+        <step skip="false">
+            <module>diffanaresultsannotation</module>
+            <parameters>
+                
+                <!-- Select the output of the step, ODS and TSV format are also supported -->
+                <parameter>
+                    <name>output.format</name>
+                    <value>xlsx</value>
+                </parameter>
+
+            </parameters>
+        </step>
+ 
+        
+    </steps>
+
+    <!-- This section contains globals parameters that can also be define in a configuration file. -->   
+    <globals>
+
+        <!-- Define the location of the Galaxy tools/modules to use -->
+        <parameter>
+            <name>main.galaxy.tool.path</name>
+            <value>https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/galaxytools</value>
+        </parameter>
+
+        <!-- Define the location of additional formats to use -->
+        <parameter>
+            <name>main.format.path</name>
+            <value>https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats</value>
+        </parameter>
+
+        <!-- Define the location of the Docker connection --> 
+        <parameter>
+            <name>main.docker.uri</name>
+            <value>unix:///var/run/docker.sock</value>
+        </parameter>
+        
+    </globals>
+
+</analysis>
+
