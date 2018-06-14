@@ -376,7 +376,7 @@ Step 6: Perform the downstream analysis in R
 
 ```R
 
-sce <- readRDS('rsinglecellexperimentcreator_output/toto.rds')
+sce <- readRDS('step12singlecellexperiment_output/step12singlecellexperiment_output_sce_matrix.rds')
 summary(sce)
 
 ```
