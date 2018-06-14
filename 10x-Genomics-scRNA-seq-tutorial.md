@@ -2,6 +2,7 @@ This tutorial will guide you through a full analysis of single-cell RNA seq (scR
 
 Before starting, you may want to check: 
 - [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
+- **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [[http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz|dedicated version of Eoulsan]] to run this workflow
 - [[I use Eoulsan for the first time|Introduction]]
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
@@ -13,6 +14,7 @@ There are some requirements to run a full workflow (you can download those files
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
+*  A gene annotation file (TSV file) ;
 *  A workflow file (XML file) ;
 *  A design file (TXT file).
 
@@ -20,17 +22,18 @@ Here is a concise view of the steps of the workflow:
 
 | Step | Module | Inputs | Output |
 | -------- | -------- | -------- | -------- |  
-| [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-31-fastqc)* | [fastqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-fastqc.html) | FASTQ (R1, R2)  | HTML |
-| [Filter reads](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-32-filter-reads)* | [filterreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html) | FASTQ (R1, R2)| FASTQ (R1, R2) | 
+| [Fastqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-31-fastqc)\* | [fastqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-fastqc.html) | FASTQ (R1, R2)  | HTML |
+| [Filter reads](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-32-filter-reads)\* | [filterreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filterreads.html) | FASTQ (R1, R2)| FASTQ (R1, R2) | 
 | [Find cell barcodes whitelist](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-33-find-cell-barcodes-whitelist) | [umiwhitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-whitelist) | FASTQ (R1)  | TXT | 
 | [Extract CB/UMI from R1 to R2](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-34-extract-cell-barcodes-and-umi-from-r1-to-r2) | [umiextract](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-extract) |  FASTQ (R1, R2) + TXT | FASTQ (R2)|
-| [Create STAR index](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-35-create-star-index)* | [starindexgenerator](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-createstarmapperindex.html)| FASTQ (R2) | Star index | 
+| [Create STAR index](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-35-create-star-index)\* | [starindexgenerator](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-createstarmapperindex.html)| FASTQ (R2) | Star index | 
 | [Reads mapping](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-36-reads-mapping) | [mapreads](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-mapreads.html) | FASTQ (R2) | BAM |
-| [Multiqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-39-multiqc)* | [multiqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-multiqc.html) | Log files | HTML | 
-| [Filter SAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-37-filter-sam-files)* | [filtersam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filteralignments.html) | SAM | SAM | 
+| [Multiqc](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-39-multiqc)\* | [multiqc](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-multiqc.html) | Log files | HTML | 
+| [Filter SAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-37-filter-sam-files)\* | [filtersam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-filteralignments.html) | SAM | SAM | 
 | [Assign reads to genes](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-38-assign-reads-to-genes) | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) | BAM + GTF | BAM | 
 | [Convert SAM to BAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-310-convert-sam-to-bam-files) | [sam2bam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-sam2bam.html) | SAM | BAM | 
 | [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-311-count-unique-reads-per-genes-and-per-cell) | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) | BAM | TSV | 
+| Create a [[https://bioconductor.org/packages/release/bioc/html/SingleCellExperiment.html|Bioconductor SingleCellExperiment Object]]\* | rsinglecellexperimentcreator | TSV (matrix) + TSV (gene annotation) | RDS | 
 
 \* Optional steps
 
@@ -38,6 +41,9 @@ Here is a concise view of the steps of the workflow:
 # Short version
 
 ```bash
+
+# Step 0: get Eoulsan (Currently a dedicated version of Eoulsan is required for running this workflow)
+# wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz
 
 # Step 1: get data 
 
@@ -54,14 +60,19 @@ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/g
 ### Annotation files
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91.gtf.bz2
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91.gff.bz2
-  
+wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91.tsv.bz2
+
 # Step 2: create the design file
-eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2
+eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2 hg19ens91.tsv.bz2
 
 # Step 3: create the workflow file or use an existing one
-wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/workflow-scnrnaseq-chromium.xml
+wget https://github.com/GenomicParisCentre/eoulsan/wiki/Home/files/workflow-scnrnaseq-chromium.xml
 
-# Step 4: launch the analysis
+# Step 4: download already computed STAR index (optional)
+wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91-STAR-index.tar.bz2
+tar -xjf hg19ens91-STAR-index.tar.bz2
+
+# Step 5: launch the analysis
 eoulsan.sh exec workflow-scnrnaseq-chromium.xml design.txt
 ```
 
@@ -110,9 +121,9 @@ You can modify the design file (`design.txt`) to add additional information. Not
 
 Step 3: create the workflow file
 --------------------------------
-To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can either copy the workflow from the [10x Genomics Demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Demo/10xGenomics/workflow.xml) or download it with the following command:
+To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can either copy the workflow from the [10x Genomics Demo](https://github.com/genomicpariscentre/eoulsan/wiki/home/files/workflow-scnrnaseq-chromium.xml) or download it with the following command:
 ```bash
-wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-chromium/workflow-scnrnaseq-chromium.xml
+wget https://github.com/genomicpariscentre/eoulsan/wiki/home/files/workflow-scnrnaseq-chromium.xml
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
@@ -305,9 +316,45 @@ See [Multiqc](http://multiqc.info/)
                         <parameters></parameters>
 </step>
 ```
+### Step 3.12: Create a SingleCellExperiment Bioconductor
+This step allow to create a RDS file that contains a Bioconductor SingleCellExperiment object. This object contains the matrixes generated by the step 3.11 and the cell and gene annotations.
+
+The cell annotations is defined in the design file. User can add many columns to describes its cells. In this step, only the annotation which column names start with a prefix (e.g. "Cell.") will be add to the SingleCellExperiment object.
+
+The gene annotations is defined is defined in the `hg19ens91.tsv.bz2` file.
+ 
+```XML
+        <!-- Create a SingleCellExperiment Bioconductor Object in a RDS file -->
+        <step id="step12singlecellexperiment" skip="false">
+            <module>rsinglecellexperimentcreator</module>
+            <parameters>
+                <parameter>
+                    <name>input.matrices</name>
+                    <value>true</value>
+                </parameter>
+                <parameter>
+                    <name>design.prefix</name>
+                    <value>Cell.</value>
+                </parameter>
+                <parameter>
+                    <name>use.docker</name>
+                    <value>true</value>
+                </parameter>
+            </parameters>
+        </step>
+```
  
 
-Step 4: launch the analysis
+Step 4: download already computed STAR index (Optional)
+-------------------------------------------------------
+The computation of the STAR index is a very long step. To avoid waiting several hour, we already have computed this index. You just have to download and unpack it:
+```bash
+wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91-STAR-index.tar.bz2
+tar -xjf hg19ens91-STAR-index.tar.bz2
+```
+ 
+
+Step 5: launch the analysis
 ---------------------------
 Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
 ```bash
@@ -322,7 +369,15 @@ Before starting the analysis, Eoulsan will check if:
 - a genome mapper index is needed. In this case, a step to generate this index is automatically added.
 
 If successful, you will obtain a new directory named `eoulsan-YearMonthDay-Time` with log files about the analysis. Result files are stored in the current directory.
+ 
 
+Step 6: Perform the downstream analysis in R 
+--------------------------------------------
 
+```R
 
+sce <- readRDS('rsinglecellexperimentcreator_output/toto.rds')
+summary(sce)
+
+```
 
