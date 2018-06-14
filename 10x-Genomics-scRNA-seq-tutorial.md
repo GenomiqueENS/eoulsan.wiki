@@ -66,14 +66,14 @@ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/g
 eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2 hg19ens91.tsv.bz2
 
 # Step 3: create the workflow file or use an existing one
-wget https://github.com/GenomicParisCentre/eoulsan/wiki/files/workflow-scnrnaseq-chromium.xml
+wget https://github.com/GenomicParisCentre/eoulsan/wiki/files/workflow-scrnaseq-chromium.xml
 
 # Step 4: download already computed STAR index (optional)
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91-STAR-index.tar.bz2
 tar -xjf hg19ens91-STAR-index.tar.bz2
 
 # Step 5: launch the analysis
-eoulsan.sh exec workflow-scnrnaseq-chromium.xml design.txt
+eoulsan.sh exec workflow-scrnaseq-chromium.xml design.txt
 ```
 
 # Long version
@@ -117,13 +117,16 @@ In an empty directory, copy the reads, genome and annotation files, then you can
 ```bash
 eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2 hg19ens91.gff.bz2
 ```
-You can modify the design file (`design.txt`) to add additional information. Note that Eoulsan handles automatically compressed files. 
+You can modify the design file (`design.txt`) to add additional information. Note that Eoulsan handles automatically compressed files. The design file can be modify by any text editor or spreadsheet like Microsoft Excel or Libreoffice Calc.
+
+You can add additional columns to the design to describe your cells. In this workflow, all the annotations in column names starting with "Cell." will be automatically added to the Bioconductor SingleCellExperiment object generated at the end of the workflow. 
+ 
 
 Step 3: create the workflow file
 --------------------------------
-To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can either copy the workflow from the [10x Genomics Demo](https://github.com/genomicpariscentre/eoulsan/wiki/files/workflow-scnrnaseq-chromium.xml) or download it with the following command:
+To create a workflow file, the best solution is to reuse an existing workflow file and adapt it to your needs. You can either copy the workflow from the [10x Genomics Demo](https://github.com/genomicpariscentre/eoulsan/wiki/files/workflow-scrnaseq-chromium.xml) or download it with the following command:
 ```bash
-wget https://github.com/genomicpariscentre/eoulsan/wiki/files/workflow-scnrnaseq-chromium.xml
+wget https://github.com/genomicpariscentre/eoulsan/wiki/files/workflow-scrnaseq-chromium.xml
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
@@ -358,7 +361,7 @@ Step 5: launch the analysis
 ---------------------------
 Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
 ```bash
-eoulsan.sh exec workflow-scnrnaseq-chromium.xml design.txt
+eoulsan.sh exec workflow-scrnaseq-chromium.xml design.txt
 ```
 
 Before starting the analysis, Eoulsan will check if:
