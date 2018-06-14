@@ -51,7 +51,7 @@ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/g
 wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.tsv.bz2
 
 # Step 2: create the design file
-$ eoulsan.sh createdesign *.fastq.bz2 mm10ens91.fasta.bz2 mm10ens91.gff.bz2 mm10ens91.gtf.bz2 mm10ens91.tsv.bz2
+eoulsan.sh createdesign *.fastq.bz2 mm10ens91.fasta.bz2 mm10ens91.gff.bz2 mm10ens91.gtf.bz2 mm10ens91.tsv.bz2
 
 # Step 3: create the workflow file or use/modify one
 wget https://github.com/GenomicParisCentre/eoulsan/wiki/files/workflow-scrnaseq-smartseq2.xml
@@ -61,7 +61,7 @@ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/g
 tar -xjf mm10ens91-STAR-index.tar.bz2
 
 # Step 5: launch the analysis
-$ eoulsan.sh exec workflow-local.xml design.txt
+eoulsan.sh exec workflow-local.xml design.txt
 ```
 
 # Long version
