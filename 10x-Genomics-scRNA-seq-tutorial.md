@@ -1,9 +1,10 @@
 This tutorial will guide you through a full analysis of single-cell RNA seq (scRNA-seq) data obtained from 10x Genomics protocol. 
 
 Before starting, you may want to check: 
-- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html)
-- **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [[http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz|dedicated version of Eoulsan]] to run this workflow
+- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html). **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [[http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz|dedicated version of Eoulsan]] to run this workflow;
+- If you have a functionnal installation of [[http://docker.com|Docker]]. Docker allow us to easilly deploy complex packages like Bioconductor in a reproducible way;
 - [[I use Eoulsan for the first time|Introduction]]
+
 
 This tutorial uses an example dataset, supplied by 10x Genomics. You can find other public datasets on their [webpage](https://support.10xgenomics.com/single-cell-gene-expression/datasets). This tool is inspired from [UMI-tools](https://github.com/CGATOxford/UMI-tools/blob/master/doc/Single_cell_tutorial.md) single cell workflow.
 
@@ -11,11 +12,11 @@ This tutorial uses an example dataset, supplied by 10x Genomics. You can find ot
 You can find a [10x Genomics workflow demo](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/tree/master/Demo) in the [single cell dedicated GitHub](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq). 
 
 There are some requirements to run a full workflow (you can download those files by following the instructions in this tutorial). You would need:
-*  A dataset (FASTQ files) ;
-*  A reference genome (FASTA file) ;
-*  A transcriptome annotation (GFF, GFF3, or GTF file) ;
-*  A gene annotation file (TSV file) ;
-*  A workflow file (XML file) ;
+*  A dataset (FASTQ files);
+*  A reference genome (FASTA file);
+*  A transcriptome annotation (GFF, GFF3, or GTF file);
+*  A gene annotation file (TSV file);
+*  A workflow file (XML file);
 *  A design file (TXT file).
 
 Here is a concise view of the steps of the workflow:

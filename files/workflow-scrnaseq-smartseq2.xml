@@ -44,13 +44,13 @@
 
         
         <!-- FastQC of raw reads -->
-        <step id="rawfastqc" skip="false">
+        <step id="step1rawfastqc" skip="false">
             <module>fastqc</module>
         </step>
 
         
         <!-- Filter reads -->
-        <step skip="false" discardoutput="asap">
+        <step id="step2filterread" skip="false" discardoutput="asap">
             <module>filterreads</module>
             <parameters>
                 
@@ -77,12 +77,13 @@
                     <name>quality.threshold</name>
                     <value>30</value>
                 </parameter>
+
             </parameters>
         </step>
 
         
         <!-- Mapping of the reads -->
-        <step skip="false" discardoutput="asap">
+        <step id="step3mapreads" skip="false" discardoutput="asap">
             <module>mapreads</module>
             <parameters>
                 
@@ -108,7 +109,7 @@
 
 
         <!-- Filtering of the SAM alignments -->
-        <step skip="false" discardoutput="asap">
+        <step id="step4filtersam" skip="false" discardoutput="asap">
             <module>filtersam</module>
             <parameters>
                 
@@ -129,7 +130,7 @@
 
         
         <!-- Convert SAM to BAM file and sort the BAM file by coordinate -->
-        <step skip="false">
+        <step id="step5sam2bam" skip="false">
             <module>sam2bam</module>
             <parameters>
                 
@@ -144,7 +145,7 @@
 
 
         <!-- Compute expression -->
-        <step skip="false">
+        <step id="step6expression" skip="false">
             <module>expression</module>
             <parameters>
                 
@@ -195,7 +196,7 @@
 
         
         <!-- MultiQC -->
-        <step skip="false">
+        <step id="step7multiqc" skip="false">
             <module>multiqc</module>
             <parameters>
                 
@@ -216,7 +217,7 @@
         
         
         <!-- Create a SingleCellExperiment Bioconductor Object in a RDS file -->                        
-        <step id="singlecellexperiment" skip="false">
+        <step id="step8singlecellexperiment" skip="false">
             <module>rsinglecellexperimentcreator</module>
             <parameters>
                 
