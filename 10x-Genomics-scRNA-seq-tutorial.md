@@ -70,11 +70,7 @@ eoulsan.sh createdesign -p data/*.fastq.gz hg19ens91.fasta.bz2 hg19ens91.gtf.bz2
 # Step 3: create the workflow file or use an existing one
 wget https://github.com/GenomicParisCentre/eoulsan/wiki/files/workflow-scrnaseq-chromium.xml
 
-# Step 4: download already computed STAR index (optional)
-wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91-STAR-index.tar.bz2
-tar -xjf hg19ens91-STAR-index.tar.bz2
-
-# Step 5: launch the analysis
+# Step 4: launch the analysis
 eoulsan.sh exec workflow-scrnaseq-chromium.xml design.txt
 ```
 
@@ -350,16 +346,7 @@ The gene annotations is defined is defined in the `hg19ens91.tsv.bz2` file.
 ```
  
 
-Step 4: download already computed STAR index (Optional)
--------------------------------------------------------
-The computation of the STAR index is a very long step. To avoid waiting several hour, we already have computed this index. You just have to download and unpack it:
-```bash
-wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/hg19ens91-STAR-index.tar.bz2
-tar -xjf hg19ens91-STAR-index.tar.bz2
-```
- 
-
-Step 5: launch the analysis
+Step 4: launch the analysis
 ---------------------------
 Once your design file and workflow file are ready, you can launch Eoulsan analysis with the following command:
 ```bash
@@ -376,7 +363,7 @@ Before starting the analysis, Eoulsan will check if:
 If successful, you will obtain a new directory named `eoulsan-YearMonthDay-Time` with log files about the analysis. Result files are stored in the current directory.
  
 
-Step 6: Perform the downstream analysis in R 
+Step 5: Perform the downstream analysis in R 
 --------------------------------------------
 
 ```R
