@@ -1,0 +1,1 @@
+The design file contains all the information and descriptions of the different experiments and samples. Two versions of the design file are available in Eoulsan. Usually the design file is named `design.txt`, but another name can be used.
