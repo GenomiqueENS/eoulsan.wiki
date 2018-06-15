@@ -1,6 +1,3 @@
-## How do I add spike-in sequences in the genome and annotation files?
-Some sequencing experiments use exogenous RNA (External RNA Controls Consortium or ERCC spike-ins) to normalize gene expression values across cells. This requires adding the spike-in sequences to your annotation file. This can be done by running [this script]() with the text file provided by the ERCC containing [the sequences](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/cms_095047.txt).
-
 ## How do I get info on Eoulsan?
  - Check Eoulsan path:
 ```bash
