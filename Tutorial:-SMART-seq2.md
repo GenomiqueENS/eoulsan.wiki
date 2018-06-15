@@ -2,13 +2,13 @@ Single-cell RNA-seq (scRNA-seq) tutorial: SMART-seq2 data
 ====================
 
 Before starting, you may want to check:
-- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html). **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [[http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz|dedicated version of Eoulsan]] to run this workflow;
-- If you have a functionnal installation of [[http://docker.com|Docker]]. Docker allow us to easilly deploy complex packages like Bioconductor in a reproducible way;
+- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html). **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [dedicated version of Eoulsan](http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz) to run this workflow;
+- If you have a functional installation of [Docker](http://docker.com). Docker allows us easily deploy complex packages like Bioconductor in a reproducible way;
 - [[I use Eoulsan for the first time|Introduction]]
 
 Processing SMART-seq2 data (from read filtering to gene expression counting) is similar to [bulk RNA-seq analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/RNASeq). The normalization and cell quality control steps as well as the downstream "biological" analysis require methods specific to scRNA-seq. These methods are shared with the [10x Genomics Chromium data analysis](https://github.com/GenomicParisCentre/eoulsan/wiki/10XGenomics) (as of now [12th June, 2018], the 10x-derived expression files aren't compatible yet with the tools implemented in Eoulsan, downstream analysis should be done directly in R).
 
-There are some requirements to run a full workflow (you can download those files by following the instructions in this tutorial). You would need:
+There are some requirements to run a full workflow (you can download those files by following the instructions in this tutorial). You will need:
 *  A dataset (FASTQ files) ;
 *  A reference genome (FASTA file) ;
 *  A transcriptome annotation (GFF, GFF3, or GTF file) ;
@@ -68,7 +68,7 @@ eoulsan.sh exec workflow-local.xml design.txt
 
 Step 1: downloading the data
 --------------------------
-In this section, some sample files are provided to test an Eoulsan single-cell RNA-seq workflow on SMART-seq2 data. The data corresponds to mouse dendritic cells (including dendritic cells' precusors, macrophage and dendritic cells' precursors). To download it: 
+In this section, some sample files are provided to test an Eoulsan single-cell RNA-seq workflow on SMART-seq2 data. The data corresponds to mouse dendritic cells (including dendritic cells' precursors, precursors common to macrophages and dendritic cells). To download it: 
 ```bash
 $ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/scrnaseq-smartseq2/smartseq2.tar
 $ tar -xvf smartseq2.tar
@@ -76,7 +76,6 @@ $ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples
 $ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.gtf.bz2
 $ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.tsv.bz2
 ```
-
 For clarity and less clutter, the reads are stored in a separate folder (named "data" here).
 
 Step 2: create the design file
@@ -128,7 +127,7 @@ As we want handling exon-exon junctions while mapping reads, we need to create a
                     <value>exon</value>
                 </parameter>
 
-                <!-- For each exon feature we can get the transcript Id using the "Parent" tag -->
+                <!-- For each exon feature we can get the transcript ID using the "Parent" tag -->
                 <parameter>
                     <name>gtf.tag.exon.parent.transcript</name>
                     <value>Parent</value>
@@ -189,7 +188,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
             <module>mapreads</module>
             <parameters>
 
-                <!-- Use use STAR as mapper -->
+                <!-- Use STAR as mapper -->
                 <parameter>
                     <name>mapper</name>
                     <value>star</value>
@@ -201,7 +200,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
                     <value>2.5.2b</value>
                 </parameter>
 
-                <!-- We define here the additional STAR parameter (keep unmap read in SAM output) -->
+                <!-- Additional STAR parameter (keep unmapped reads in SAM output) -->
                 <parameter>
                     <name>mapper.arguments</name>
                     <value>--outSAMunmapped Within</value>
@@ -217,13 +216,13 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
             <module>filtersam</module>
             <parameters>
 
-                <!-- Remove the unmap entries in the files -->
+                <!-- Remove the unmapped entries in the files -->
                 <parameter>
                     <name>removeunmapped</name>
                     <value>true</value>
                 </parameter>
 
-                <!-- Remove the multimaches alignments -->
+                <!-- Remove the multimatches alignments -->
                 <parameter>
                     <name>removemultimatches</name>
                     <value>true</value>
@@ -257,7 +256,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
             <module>expression</module>
             <parameters>
 
-                <!-- We use the fast Java implementation of htseq-count to perform the counting -->
+                <!-- We use the fast Java implementation of HTSeq-count to perform the counting -->
                 <parameter>
                     <name>counter</name>
                     <value>htseq-count</value>
@@ -287,7 +286,7 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
                     <value>yes</value>
                 </parameter>
 
-                <!-- The use the union mode as overlap mode -->
+                <!-- Use "union mode" as overlap mode -->
                 <parameter>
                     <name>overlap.mode</name>
                     <value>union</value>
@@ -327,11 +326,11 @@ See [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
 ```
 
 ### Step 3.8: Create a SingleCellExperiment Bioconductor
-This step allow to create a RDS file that contains a Bioconductor SingleCellExperiment object. This object contains the matrixes generated by the step 3.11 and the cell and gene annotations.
+This step allow to create a RDS file that contains a Bioconductor SingleCellExperiment object. This object contains the matrices generated by the step 3.11 and the cell and gene annotations.
 
-The cell annotations is defined in the design file. User can add many columns to describes its cells. In this step, only the annotation which column names start with a prefix (e.g. "Cell.") will be add to the SingleCellExperiment object.
+The cell annotations are defined in the design file. Users can add many columns to describe their cells. In this step, only the annotation which column names start with a prefix (e.g. "Cell.") will be added to the SingleCellExperiment object.
 
-The gene annotations is defined is defined in the `mm10ens91.tsv.bz2` file.
+The gene annotations are defined in the `mm10ens91.tsv.bz2` file.
 
 ```XML
         <!-- Create a SingleCellExperiment Bioconductor Object in a RDS file -->
@@ -374,7 +373,7 @@ eoulsan.sh exec workflow-scrnaseq-smartseq2.xml design.txt
 Before starting the analysis, Eoulsan will check if:
 - the design file and workflow file are valid
 - the input files are valid (fasta and annotation files)
-- modules called in the workflow do exist
+- modules called in the workflow exist
 - the order of the steps is correct (in terms of inputs / outputs needed for each step)
 - a genome mapper index is needed. In this case, a step to generate this index is automatically added.
 
