@@ -1,7 +1,7 @@
 This tutorial will guide you through a full analysis of single-cell RNA seq (scRNA-seq) data obtained from 10x Genomics protocol. 
 
 Before starting, you may want to check: 
-- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html). **WARNING:** Until the next official release of Eoulsan 2.3, you need to download a [dedicated version of Eoulsan](http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz) to run this workflow;
+- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html).
 - [[How to use Eoulsan for the first time|Introduction]]
 - If you have a functional installation of [Docker](http://docker.com). Docker allows us to easilly deploy complex packages (e.g. Bioconductor) in a reproducible way. __If you don't have Docker__, you will need to install:
     - [UMI-tools](https://github.com/CGATOxford/UMI-tools#installation)
