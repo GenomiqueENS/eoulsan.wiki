@@ -3,64 +3,66 @@
 
     <!-- The steps of the workflow -->
     <steps>
-      
-        
-        <!-- Create Minimap2 index  -->
-        <step skip="false" discardoutput="false">
+
+
+        <!-- Create a custom Minimap2 index feature annotation -->
+        <step skip="false">
             <module>minimap2indexgenerator</module>
             <parameters>
-                
+
                 <!-- Create an index for splicing mode of Minimap2 -->
                 <parameter>
                     <name>indexer.arguments</name>
-                    <value>-x splice</value>
+                    <value>-x splice</value>               <!-- cDNA       -->
+                    <!--value>-x splice -uf -k14</value--> <!-- Direct RNA -->
                 </parameter>
             </parameters>
         </step>
 
-        
+
         <!-- FastQC of raw reads -->
         <step id="rawfastqc" skip="false">
             <module>fastqc</module>
         </step>
 
-        
+
         <!-- Filter reads -->
         <step skip="false" discardoutput="asap">
             <module>filterreads</module>
             <parameters>
-                
+
                 <!-- Remove polyN tails of the reads -->
                 <parameter>
                     <name>trimpolynend</name>
                     <value></value>
                 </parameter>
-                
+
             </parameters>
         </step>
 
-        
+
         <!-- Mapping of the reads -->
         <step skip="false" discardoutput="asap">
             <module>mapreads</module>
             <parameters>
-                
+
                 <!-- Use use Minimap2 as mapper -->
                 <parameter>
                     <name>mapper</name>
                     <value>minimap2</value>
                 </parameter>
-                
-                <!-- The version of Minimap2 to use is 2.8 -->
+
+                <!-- The version of Minimap2 to use is 2.12 -->
                 <parameter>
                     <name>mapper.version</name>
-                    <value>2.8</value>
+                    <value>2.12</value>
                 </parameter>
-                
+
                 <!-- We use Minimap2 in splice mode -->
                 <parameter>
                     <name>mapper.arguments</name>
-                    <value>-x splice</value>
+                    <value>-x splice</value>               <!-- cDNA       -->
+                    <!--value>-x splice -uf -k14</value--> <!-- Direct RNA -->
                 </parameter>
             </parameters>
         </step>
@@ -70,210 +72,225 @@
         <step skip="false" discardoutput="asap">
             <module>filtersam</module>
             <parameters>
-                
+
                 <!-- Remove the unmap entries in the files -->
                 <parameter>
                     <name>removeunmapped</name>
                     <value>true</value>
                 </parameter>
-                
+
                 <!-- Remove alignmments with poor quality -->
                 <parameter>
                     <name>quality.threshold</name>
                     <value>1</value>
                 </parameter>
-                
+
                 <!-- Remove supplementary alignments -->
                 <parameter>
                     <name>removesupplementary</name>
                     <value>true</value>
                 </parameter>
-                
+
                 <!-- Remove the multimaches alignments -->
                 <parameter>
                     <name>removemultimatches</name>
                     <value>true</value>
                 </parameter>
-                
+
             </parameters>
         </step>
 
-        
+
         <!-- Convert SAM to BAM file and sort the BAM file by coordinate -->
         <step skip="false">
             <module>sam2bam</module>
             <parameters>
-                
+
                 <!-- Compression level of the BAM file -->
                 <parameter>
                     <name>compression.level</name>
                     <value>5</value>
                 </parameter>
-                
+
             </parameters>
         </step>
 
-        
-        <!-- Create Bedgraph files -->
+
+        <!-- Create Bedgraph files from the BAM files -->
         <step dataproduct="match" skip="false">
             <module>bam2bedgraph</module>
             <parameters/>
         </step>
-        
+
+
+        <!-- Create Bed files from the SAM files -->
+        <step dataproduct="match" skip="false">
+            <module>splice2bed</module>
+            <parameters/>
+        </step>
+
 
         <!-- Compute expression -->
         <step skip="false">
             <module>expression</module>
             <parameters>
-                
+
                 <!-- We use the fast Java implementation of htseq-count to perform the counting -->
                 <parameter>
                     <name>counter</name>
                     <value>htseq-count</value>
                 </parameter>
-                
+
+                <!-- The output file file will be in TSV format -->
+                <parameter>
+                    <name>output.file.format</name>
+                    <value>tsv</value>
+                </parameter>
+
                 <!-- The input feature annotation file is in GFF format -->
                 <parameter>
                     <name>features.file.format</name>
                     <value>gff</value>
                 </parameter>
-                
+
                 <!-- The feature type to use is "exon", we count by exon -->
                 <parameter>
                     <name>genomic.type</name>
                     <value>exon</value>
                 </parameter>
-                
+
                 <!-- We aggregate the counts by transcript -->
                 <parameter>
                     <name>attribute.id</name>
                     <value>Parent</value>
                 </parameter>
-                
+
                 <!-- The library was not oriented -->
                 <parameter>
                     <name>stranded</name>
                     <value>no</value>
                 </parameter>
-                
+
                 <!-- The use the union mode as overlap mode -->
                 <parameter>
                     <name>overlap.mode</name>
                     <value>union</value>
                 </parameter>
-                
-                <!-- We do not remove ambiguous cases -->                
+
+                <!-- We do not remove ambiguous cases -->
                 <parameter>
                     <name>remove.ambiguous.cases</name>
                     <value>false</value>
+
                 </parameter>
             </parameters>
         </step>
 
-        
+
+        <!-- Convert expression files to XLSX files -->
+        <step skip="false">
+            <module>expressionresultsannotation</module>
+            <parameters>
+
+                <!-- Select the output of the step, ODS and TSV format are also supported -->
+                <parameter>
+                    <name>output.format</name>
+                    <value>xlsx</value>
+                </parameter>
+
+            </parameters>
+        </step>
+
+
         <!-- MultiQC -->
         <step skip="false">
             <module>multiqc</module>
             <parameters>
-                
+
                 <!-- MultiQC will contain reports from FastQC, STAR and HTSeq-count -->
                 <parameter>
                     <name>reports</name>
                     <value>fastqc,mapreads,expression</value>
                 </parameter>
-                
+
                 <!-- Docker is required to launch this step -->
                 <parameter>
                     <name>use.docker</name>
                     <value>true</value>
                 </parameter>
-                
+
             </parameters>
         </step>
 
-        
-        <!-- Convert expression files to XLSX files -->
-        <step skip="false">
-            <module>expressionresultsannotation</module>
-            <parameters>
-                
-                <!-- Select the output of the step, ODS and TSV format are also supported -->
-                <parameter>
-                    <name>output.format</name>
-                    <value>xlsx</value>
-                </parameter>
-                
-            </parameters>
-        </step>
 
-        
+        <!-- Normalization and differential analysis with DESeq 2 -->
         <step skip="false">
-            <name>DESeq2</name>
+            <module>deseq2</module>
             <parameters>
-                
+
                 <!-- Generate normalization plots -->
                 <parameter>
                     <name>norm.fig</name>
                     <value>true</value>
                     </parameter>
-                    
-                <!-- Genearte differential analysis plots -->    
+
+                <!-- Genearte differential analysis plots -->
                 <parameter>
                     <name>diffana.fig</name>
                     <value>true</value>
                 </parameter>
-                
+
                 <!-- Enable Normalization -->
                 <parameter>
                     <name>norm.diffana</name>
                     <value>true</value>
                 </parameter>
-                
+
                 <!-- Enable differential analysis -->
                 <parameter>
                     <name>diffana</name>
                     <value>true</value>
                 </parameter>
-                
-                <!-- Set the size factors type to "ratio" -->
+
+                <!-- Set the size factor type to "ratio" -->
                 <parameter>
                     <name>size.factors.type</name>
                     <value>ratio</value>
                 </parameter>
-                
+
                 <!-- Set the fit type to "parametric" -->
                 <parameter>
                     <name>fit.type</name>
                     <value>parametric</value>
                 </parameter>
-                
+
                 <!-- Use Wald as statistical test -->
                 <parameter>
                     <name>statistical.test</name>
                     <value>Wald</value>
                 </parameter>
-                
-                <!-- Execute the step using Docker -->
+
+                <!-- Use Docker to execute this step -->
                 <parameter>
                     <name>r.execution.mode</name>
                     <value>docker</value>
                 </parameter>
-                
+
                 <!-- Define the Docker image to use (optional) -->
                 <parameter>
                     <name>docker.image</name>
                     <value>bioconductor/release_sequencing:3.1</value>
                 </parameter>
-                
+
             </parameters>
         </step>
 
-        
+
         <!-- Convert ourput of the differential analysis step to XLSX files -->
         <step skip="false">
             <module>diffanaresultsannotation</module>
             <parameters>
-                
+
                 <!-- Select the output of the step, ODS and TSV format are also supported -->
                 <parameter>
                     <name>output.format</name>
@@ -283,10 +300,10 @@
             </parameters>
         </step>
 
-        
+
     </steps>
 
-    
+    <!-- This section contains globals parameters that can also be define in a configuration file. -->
     <globals>
 
         <!-- Define the location of the Galaxy tools/modules to use -->
@@ -301,12 +318,12 @@
             <value>https://raw.githubusercontent.com/GenomicParisCentre/eoulsan-tools/master/formats</value>
         </parameter>
 
-        <!-- Define the location of the Docker connection --> 
+        <!-- Define the location of the Docker connection -->
         <parameter>
             <name>main.docker.uri</name>
             <value>unix:///var/run/docker.sock</value>
         </parameter>
-        
+
     </globals>
 
 </analysis>

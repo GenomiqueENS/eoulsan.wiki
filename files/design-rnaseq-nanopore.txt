@@ -1,0 +1,15 @@
+[Header]
+DesignFormatVersion=2
+GenomeFile=mm10ens91.fasta.bz2
+GffFile=mm10ens91.gff.bz2
+AdditionalAnnotationFile=mm10ens91.tsv.bz2
+
+[Experiments]
+Exp.exp1.name=Experiment1
+
+[Columns]
+SampleId	SampleName	Reads	Date	FastqFormat	RepTechGroup	Exp.exp1.Condition	Exp.exp1.Reference	UUID
+SRR5286960	SRR5286960	SRR5286960.fastq.bz2	2018-12-21	fastq-sanger	SRR5286960	condition1	false	6ffbc9d9-e260-4330-8fd0-e56f6a39eaa3
+SRR5286961	SRR5286961	SRR5286961.fastq.bz2	2018-12-21	fastq-sanger	SRR5286961	condition1	false	1f6fd6a7-0422-4720-a793-3840ba875c4a
+SRR5286962	SRR5286962	SRR5286962.fastq.bz2	2018-12-21	fastq-sanger	SRR5286962	condition2	false	1a8da933-6f34-45f3-89a4-8972572cc8c0
+SRR5286963	SRR5286963	SRR5286963.fastq.bz2	2018-12-21	fastq-sanger	SRR5286963	condition2	false	70c02912-5d92-44e8-9646-c4ac2b058c5f
