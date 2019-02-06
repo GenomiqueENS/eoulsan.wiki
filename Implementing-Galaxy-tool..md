@@ -4,11 +4,11 @@
 
 Galaxy is an open, web-based platform for data intensive biomedical research. Whether on the free public server or your own instance, you can perform, reproduce, and share complete analyses. 
 
-Eoulsan can interpret a galaxytools xml file to create step in a pipeline. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
+Eoulsan can interpret a galaxytools XML file to create a step in a workflow. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
 
 ## Galaxy tools tags
 
-The following code define a xml example for galaxy in eoulsan:
+The following code defines an XML example for Galaxy in Eoulsan:
 ```xml
 <tool id="bam2bedgraph" name="bam2bedgraph">
   <description>Convert bam files to bigwig file</description>
@@ -37,7 +37,7 @@ Here is a list of the supported galaxy tools tags by eoulsan:
 
 ## Limitations
 
-Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
+Eoulsan currently only supports the previously defined tags from galaxy tools XML files.
 
 `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] for more informations.
 
@@ -55,7 +55,7 @@ It is also possible to launch the value of the command tag as a command when Doc
 
 ## Files locations
 
-The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
+The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] XML files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
 
