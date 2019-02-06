@@ -42,7 +42,7 @@ Eoulsan currently only supports the previously defined tags from galaxy tools xm
 
 # Galaxy tools using a Docker image
 Eoulsan also implements additional function to manage docker images.
-You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag. When you use Docker as interpreter, you can also define a fallback interpreter if Docker is not installed on the system (e.g. `interpreter="docker,bash"`).
+You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag. When you use Docker as interpreter, you can also define a fallback interpreter if Docker is not installed on the system (e.g. `interpreter="docker,bash"`). It is also possible to launch the value of the command tag as a command when Docker isn't available (ie, `interpreter="docker,"`).
 
 Here is an example:
 ```xml
