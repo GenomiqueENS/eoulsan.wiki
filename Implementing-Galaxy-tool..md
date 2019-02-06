@@ -42,7 +42,7 @@ Eoulsan currently only supports the previously defined tags from galaxy tools xm
 
 # Galaxy tools using a Docker image
 Eoulsan also implements additional function to manage docker images.
-You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag. When you use Docker as interpreter, you can also define a fallback interpreter if Docker is not installed on the system (e.g. `interpreter="docker,bash"`). It is also possible to launch the value of the command tag as a command when Docker isn't available (ie, `interpreter="docker,"`).
+You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag. When you use Docker as interpreter, you can also define a fallback interpreter if Docker is not installed on the system (e.g. `interpreter="docker,bash"`).
 
 Here is an example:
 ```xml
@@ -50,7 +50,10 @@ Here is an example:
    bamCoverage -b $input_bam -bai $input_bai -o $output_bedgraph -of bedgraph
 </command>
 ```
+It is also possible to launch the value of the command tag as a command when Docker isn't available (ie, `interpreter="docker,"`).
+
 # Files locations
+
 The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
 
 Either add to `.eoulsan` file in your home folder:
