@@ -1,12 +1,12 @@
 # Implementing a Galaxy tool
 
-# Introduction
+## Introduction
 
 Galaxy is an open, web-based platform for data intensive biomedical research. Whether on the free public server or your own instance, you can perform, reproduce, and share complete analyses. 
 
 Eoulsan can interpret a galaxytools xml file to create step in a pipeline. For more information about galaxy tools: [[The Galaxy Project website|https://galaxyproject.org/]]
 
-# Galaxy tools tags
+## Galaxy tools tags
 
 The following code define a xml example for galaxy in eoulsan:
 ```xml
@@ -35,12 +35,13 @@ Here is a list of the supported galaxy tools tags by eoulsan:
 - `<conditional>` tag is a container for conditional parameters (must contain `<when>` tag and command line is then wrapped in an if-else statement).
 
 
-# Limitations
+## Limitations
+
 Eoulsan currently only supports the previously defined tags from galaxy tools xml files.
 
 `dataformat` also need to be defined. See the [[Eoulsan dataformat wiki section|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] for more informations.
 
-# Galaxy tools using a Docker image
+## Galaxy tools using a Docker image
 Eoulsan also implements additional function to manage docker images.
 You can execute a command through an available docker image, using `interpreter="docker"` and `dockerimage` elements in `command` tag. When you use Docker as interpreter, you can also define a fallback interpreter if Docker is not installed on the system (e.g. `interpreter="docker,bash"`).
 
@@ -52,7 +53,7 @@ Here is an example:
 ```
 It is also possible to launch the value of the command tag as a command when Docker isn't available (ie, `interpreter="docker,"`).
 
-# Files locations
+## Files locations
 
 The location of galaxy tools and [[formats|https://github.com/GenomicParisCentre/eoulsan/wiki/Implementing-a-Galaxy-format]] xml files need to be specified to Eoulsan.
 
