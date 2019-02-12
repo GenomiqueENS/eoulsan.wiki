@@ -97,4 +97,4 @@ Then run eoulsan adding this new information with `eoulsan -conf conf.txt exec w
 Error while executing eoulsan: The "additionalannotation" port (additional_annotation_tsv format) of step "step12singlecellexperiment" is not linked
 ```
 This message refers to an additional annotation file you may use when building a R SingleCellExperiment object ("step12singlecellexperiment"). You have the possibility to add any information available in BioMart (https://www.ensembl.org/biomart/martview/). Select all what you need and extract the information to a TSV file (select the options you need, click on "results", and then "go"). Eoulsan will add those data directly to the output (SingleCellExperiment object). 
-In case you do not have any additional annotation file, you can just add `AdditionalAnnotationFile=/dev/null` in the design file ("Header" section). 
+In case you do not have any additional annotation file, you can just add `AdditionalAnnotationFile=/dev/null` in the design file ("Header" section). You can also set the "use.gene.annotation" parameter (in the workflow file) to "false". 
