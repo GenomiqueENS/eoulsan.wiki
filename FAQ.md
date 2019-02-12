@@ -87,6 +87,14 @@ This error is due to either not providing the right gff file or not providing th
 === Eoulsan Error ===
 Cannot run program "xxx/STAR/2.5.2b/STAR" (in directory "xxx"): error=13, Permission non accordée
 ```
-If the path where you run eoulsan if not executable, you may encounter some right permissions issues. If that's the case, you can add to your configuration file (conf.txt): main.executables.tmp.dir=/executable/path
+If the path where you run eoulsan if not executable, you may encounter some right permissions issues. If that's the case, you can add to your configuration file (i.e. conf.txt): `main.executables.tmp.dir=/executable/path`
 Then run eoulsan adding this new information with `eoulsan -conf conf.txt exec workflow.xml design.txt`
 
+
+## Additional annotation port
+```
+=== Eoulsan Error ===
+Error while executing eoulsan: The "additionalannotation" port (additional_annotation_tsv format) of step "step12singlecellexperiment" is not linked
+```
+This message refers to an additional annotation file you may use when building a R SingleCellExperiment object ("step12singlecellexperiment"). You have the possibility to add any information available in BioMart (https://www.ensembl.org/biomart/martview/). Select all what you need and extract the information to a TSV file (select the options you need, click on "results", and then "go"). Eoulsan will add those data directly to the output (SingleCellExperiment object). 
+In case you do not have any additional annotation file, you can just add `AdditionalAnnotationFile=/dev/null` in the design file ("Header" section). 
