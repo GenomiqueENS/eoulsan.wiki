@@ -225,10 +225,10 @@
                     <value>gene_id</value>
                 </parameter>
 
-                <!-- The library was oriented -->
+                <!-- The library was oriented. For TruSeq library preparation kit, "reverse" mode must be used instead of "yes" -->
                 <parameter>
                     <name>stranded</name>
-                    <value>yes</value>
+                    <value>reverse</value>
                 </parameter>
 
                 <!-- The use the union mode as overlap mode -->

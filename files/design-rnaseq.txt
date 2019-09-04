@@ -1,0 +1,18 @@
+[Header]
+DesignFormatVersion=2
+GenomeFile=mm10ens91.fasta.bz2
+GffFile=mm10ens91.gff.bz2
+GtfFile=mm10ens91.gtf.bz2
+AdditionalAnnotationFile=mm10ens91.tsv.bz2
+
+[Experiments]
+Exp.exp1.name=demo-mouse-rnaseq
+
+[Columns]
+SampleId	SampleName	Reads	Date	FastqFormat	RepTechGroup	Exp.exp1.Condition	Exp.exp1.Reference	UUID
+20130267	KO1	2013_0267_S1_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	KO1	KO	0	7a392c56-3018-471f-8d39-8f1b03669c35
+20130268	KO2	2013_0268_S2_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	KO2	KO	0	68a87e5b-1022-4288-914e-eb3f13985a7f
+20130269	KO3	2013_0269_S3_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	KO3	KO	0	1dd4f0ab-6b31-41d5-93f6-69fd2a474697
+20130270	WT1	2013_0270_S4_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	WT1	WT	1	36995c69-2685-4f29-822c-b3ee5bd423b4
+20130271	WT2	2013_0271_S5_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	WT2	WT	1	7355ddc7-2426-48fc-aa1d-a88eefc8e5c2
+20130272	WT3	2013_0272_S6_L001_R1_001.fastq.bz2	2015-10-04	fastq-sanger	WT3	WT	1	004b53eb-e77f-4267-bf1d-98ef21cd5119
