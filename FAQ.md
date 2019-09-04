@@ -88,7 +88,10 @@ This error is due to either not providing the right gff file or not providing th
 Cannot run program "xxx/STAR/2.5.2b/STAR" (in directory "xxx"): error=13, Permission non accordée
 ```
 If the path where you run eoulsan if not executable, you may encounter some right permissions issues. If that's the case, you can add to your configuration file (i.e. conf.txt): `main.executables.tmp.dir=/executable/path`
-Then run eoulsan adding this new information with `eoulsan -conf conf.txt exec workflow.xml design.txt`
+Then run eoulsan adding this new information with the following command:
+```bash
+$ eoulsan -conf conf.txt exec workflow.xml design.txt
+```
 
 
 ## Additional annotation port
