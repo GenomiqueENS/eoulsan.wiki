@@ -1,5 +1,5 @@
 Before starting, you may want to check:
-- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html). **WARNING:** Until the official release of Eoulsan 2.3, you need to download a [dedicated version of Eoulsan](http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz) to run this workflow;
+- [How to install Eoulsan](http://www.outils.genomique.biologie.ens.fr/eoulsan/installing.html);
 - If you have a functional installation of [Docker](http://docker.com). Docker allows us easily deploy complex packages like Bioconductor in a reproducible way;
 - [[I use Eoulsan for the first time|Introduction]]
 
