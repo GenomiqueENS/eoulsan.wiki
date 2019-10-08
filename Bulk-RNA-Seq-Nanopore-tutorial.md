@@ -39,10 +39,10 @@ TL;DR
 ```bash
 
 # Step 1: get data (Raw 
-$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/nanopore/SRR5286960.fastq.bz2 && \
-  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/nanopore/SRR5286961.fastq.bz2 && \
-  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/nanopore/SRR5286962.fastq.bz2 && \
-  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/nanopore/SRR5286963.fastq.bz2 && \
+$ wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/rnaseq-nanopore/SRR5286960.fastq.bz2 && \
+  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/rnaseq-nanopore/SRR5286961.fastq.bz2 && \
+  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/rnaseq-nanopore/SRR5286962.fastq.bz2 && \
+  wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/rnaseq-nanopore/SRR5286963.fastq.bz2 && \
   wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.fasta.bz2 && \
   wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.gff.bz2 && \
   wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/genomes/mm10ens91.tsv.bz2
