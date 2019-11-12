@@ -44,9 +44,6 @@ Here is a concise view of the steps of the workflow:
 
 ```bash
 
-# Step 0: get Eoulsan (Currently a dedicated version of Eoulsan is required for running this workflow)
-# wget http://outils.genomique.biologie.ens.fr/leburon/downloads/eoulsan-samples/singlecell/eoulsan-2.2.tar.gz
-
 # Step 1: get data 
 
 ### FASTQ files
