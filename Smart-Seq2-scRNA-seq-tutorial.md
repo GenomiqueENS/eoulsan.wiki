@@ -339,8 +339,8 @@ The gene annotations are defined in the `mm10ens91.tsv.bz2` file.
                     <value>Cell.</value>
                 </parameter>
                 <parameter>
-                    <name>use.docker</name>
-                    <value>true</value>
+                    <name>r.execution.mode</name>
+                    <value>docker</value>
                 </parameter>
             </parameters>
         </step>
