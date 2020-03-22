@@ -235,8 +235,8 @@
                 
                 <!-- We use Docker to execute this step -->
                 <parameter>
-                    <name>use.docker</name>
-                    <value>true</value>
+                    <name>r.execution.mode</name>
+                    <value>docker</value>
                 </parameter>
             </parameters>
         </step>
