@@ -335,8 +335,8 @@ The gene annotations is defined is defined in the `hg19ens91.tsv.bz2` file.
                     <value>Cell.</value>
                 </parameter>
                 <parameter>
-                    <name>use.docker</name>
-                    <value>true</value>
+                    <name>r.execution.mode</name>
+                    <value>docker</value>
                 </parameter>
             </parameters>
         </step>
