@@ -125,8 +125,6 @@ wget https://github.com/genomicpariscentre/eoulsan/wiki/files/workflow-scrnaseq-
 ```
 The workflow file contains the list of the steps that will be executed by Eoulsan. Each step have parameters and is related to a module to be executed. For each step you can change, add or remove parameters. Parameters are specific to a module, consult the documentation of the built-in steps for the list of available parameters of each step.
 
-_As of June 12th 2018, this part is in construction_
-
 ### Step 3.1: Fastqc
 This step returns a HTML report on the sequencing reads quality. FastQC provides a simple way to do some quality control checks on raw sequence data coming from high throughput sequencing pipelines. It provides a modular set of analyses which you can use to give a quick impression of whether your data has any problems of which you should be aware before doing any further analysis. For more information, see the [Fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) website. 
 
