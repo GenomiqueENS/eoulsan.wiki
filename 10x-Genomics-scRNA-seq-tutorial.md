@@ -20,6 +20,8 @@ There are some requirements to run a full workflow (you can download those files
 *  A workflow file (XML file);
 *  A design file (TXT file).
 
+
+
 Here is a concise view of the steps of the workflow:
 
 | Step | Module | Inputs | Output |
