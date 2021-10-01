@@ -23,7 +23,7 @@ Here is a concise view of the steps of the workflow:
 | Remove unmapped and multimapped reads | [filtersam](http://outils.genomique.biologie.ens.fr/eoulsan2/module-filteralignments.html) | SAM  | SAM |
 | Count alignments with HTSeq-count | [expression](http://outils.genomique.biologie.ens.fr/eoulsan2/module-expression.html) | SAM | TSV |
 | Aggregate quality checking with MultiQC | [multiqc](http://outils.genomique.biologie.ens.fr/eoulsan2/module-multiqc.html) | LOG | HTML |
-| Create a [Bioconductor SingleCellExperiment Object](https://bioconductor.org/packages/release/bioc/html/SingleCellExperiment.html)\* | [rsinglecellexperimentcreator]([rsinglecellexperimentcreator](https://www.outils.genomique.biologie.ens.fr/eoulsan2/module-rsinglecellexperimentcreator.html)) | TSV (matrix) + TSV (gene annotation) | RDS | 
+| Create a [Bioconductor SingleCellExperiment Object](https://bioconductor.org/packages/release/bioc/html/SingleCellExperiment.html)\* | [rsinglecellexperimentcreator](https://www.outils.genomique.biologie.ens.fr/eoulsan2/module-rsinglecellexperimentcreator.html) | TSV (matrix) + TSV (gene annotation) | RDS | 
 
 # Short version
 
