@@ -37,7 +37,7 @@ Here is a concise view of the steps of the workflow:
 | [Convert SAM to BAM files](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-310-convert-sam-to-bam-files) | [sam2bam](http://www.outils.genomique.biologie.ens.fr/eoulsan/module-sam2bam.html) | SAM | BAM | 
 | [Assign reads to genes](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-38-assign-reads-to-genes) | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) | BAM + GTF | BAM | 
 | [Count unique reads per genes per cell](https://github.com/GenomicParisCentre/eoulsan/wiki/10x-Genomics-scRNA-seq-tutorial#step-311-count-unique-reads-per-genes-and-per-cell) | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) | BAM | TSV | 
-| Create a [Bioconductor SingleCellExperiment Object](https://bioconductor.org/packages/release/bioc/html/SingleCellExperiment.html)\* | rsinglecellexperimentcreator | TSV (matrix) + TSV (gene annotation) | RDS | 
+| Create a [Bioconductor SingleCellExperiment Object](https://bioconductor.org/packages/release/bioc/html/SingleCellExperiment.html)\* | [rsinglecellexperimentcreator](https://www.outils.genomique.biologie.ens.fr/eoulsan2/module-rsinglecellexperimentcreator.html) | TSV (matrix) + TSV (gene annotation) | RDS | 
 
 \* Optional steps
 
